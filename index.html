@@ -1,111 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MoreLogix</title>
-  <meta name="description" content="MoreLogix publishes practical software: Logix SimPanel, Logix Timeliner, Logix ShieldMail, and Logix Text Editor.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoreLogix — Engineering the future of integrated solutions</title>
+  <meta name="description" content="MoreLogix brings hardware, software, and systems management together. Project planning, desktop and industrial software, and Android development.">
+  <style>
+    :root {
+      --bg-dark: #e7eef8;
+      --bg-page: #f4f7fc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f7fd;
+      --border-color: #c9d7ee;
+      --border-strong: #8eafd8;
+      --text-main: #10233f;
+      --text-body: #1e3352;
+      --text-muted: #5b6f8c;
+      --text-dim: #64748b;
+      --heading: #0c2f5c;
+      --accent: #1565c0;
+      --accent-deep: #0d47a1;
+      --accent-emerald: #059669;
+      --accent-purple: #5e35b1;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      margin: 0;
+      background: linear-gradient(165deg, #d5e4f6 0%, var(--bg-dark) 28%, var(--bg-page) 62%, #eef3fa 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
+    a:hover { color: #1e88e5; text-decoration: underline; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 0;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+    .nav-badge-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+      border-radius: 8px;
+      box-shadow: 0 0 16px rgba(21, 101, 192, 0.35);
+    }
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-strong);
+      padding: 6px 16px; border-radius: 9999px;
+      font-size: 0.85rem; color: var(--accent); font-weight: 600;
+      margin-bottom: 24px; box-shadow: 0 4px 12px rgba(12, 47, 92, 0.08);
+    }
+    .hero-pill-dot {
+      width: 8px; height: 8px; background: var(--accent-emerald); border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-emerald); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 20px; color: var(--heading);
+    }
+    .hero-title-highlight {
+      background: linear-gradient(135deg, #1565c0 0%, #0d47a1 55%, #5e35b1 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--text-muted);
+      max-width: 820px; margin: 0 auto 36px; line-height: 1.6;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn-primary, .btn-secondary {
+      padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 1rem;
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+      color: #fff !important; border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 4px 20px rgba(21, 101, 192, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); text-decoration: none; box-shadow: 0 6px 24px rgba(21, 101, 192, 0.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.9); border: 1px solid var(--border-strong); color: var(--heading) !important;
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .badges-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .badge-chip {
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border-strong);
+      padding: 8px 16px; border-radius: 6px; font-size: 0.85rem; font-weight: 500;
+      color: var(--text-body); display: inline-flex; align-items: center; gap: 8px;
+    }
+    .section { padding: 68px 0; border-top: 1px solid rgba(201, 215, 238, 0.95); }
+    .section-header { text-align: center; max-width: 780px; margin: 0 auto 48px; }
+    .section-eyebrow {
+      color: var(--accent); font-size: 0.85rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800;
+      letter-spacing: -0.02em; color: var(--heading); margin-bottom: 16px; line-height: 1.2;
+    }
+    .section-desc { font-size: 1.05rem; color: var(--text-muted); }
+    .card-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 32px 24px; transition: all 0.25s ease;
+    }
+    .card:hover {
+      background: var(--bg-card-hover); border-color: var(--border-strong);
+      transform: translateY(-3px); box-shadow: 0 12px 24px rgba(12, 47, 92, 0.1);
+    }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+      background: rgba(21, 101, 192, 0.1); border: 1px solid rgba(21, 101, 192, 0.2);
+    }
+    .card h3 { font-size: 1.3rem; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+    .card ul { margin-top: 16px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .card ul li { font-size: 0.88rem; color: var(--text-body); display: flex; align-items: flex-start; gap: 8px; }
+    .card ul li::before { content: "•"; color: var(--accent); font-weight: bold; }
+    .snapshot-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .snapshot-tab-btn {
+      background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text-muted);
+      padding: 12px 18px; border-radius: 8px; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .snapshot-tab-btn:hover { background: var(--bg-card-hover); color: var(--heading); border-color: var(--accent); }
+    .snapshot-tab-btn.active {
+      background: rgba(21, 101, 192, 0.12); border-color: var(--accent); color: var(--accent);
+      box-shadow: 0 0 16px rgba(21, 101, 192, 0.16);
+    }
+    .snapshot-display-card {
+      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 16px;
+      padding: 24px; box-shadow: 0 16px 32px rgba(12, 47, 92, 0.1); display: none;
+    }
+    .snapshot-display-card.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .snapshot-grid-layout { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 900px) {
+      .snapshot-grid-layout { grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    }
+    .snapshot-frame {
+      background: #0b1220; border-radius: 12px; border: 1px solid var(--border-strong);
+      padding: 8px; position: relative; overflow: hidden; cursor: pointer;
+    }
+    .snapshot-frame img {
+      width: 100%; height: auto; max-height: min(72vh, 640px); object-fit: cover;
+      display: block; border-radius: 8px; background: #0b1220;
+    }
+    .snapshot-zoom-tag {
+      position: absolute; bottom: 16px; right: 16px;
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border-strong);
+      color: var(--accent); font-size: 0.75rem; padding: 6px 12px; border-radius: 6px; font-weight: 600;
+      pointer-events: none;
+    }
+    .snapshot-details { display: flex; flex-direction: column; gap: 16px; }
+    .snapshot-badge {
+      display: inline-block; align-self: flex-start; padding: 4px 12px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .badge-phone { background: rgba(21, 101, 192, 0.12); color: var(--accent); border: 1px solid rgba(21, 101, 192, 0.35); }
+    .badge-files { background: rgba(94, 53, 177, 0.12); color: var(--accent-purple); border: 1px solid rgba(94, 53, 177, 0.35); }
+    .badge-settings { background: rgba(5, 150, 105, 0.12); color: var(--accent-emerald); border: 1px solid rgba(5, 150, 105, 0.35); }
+    .snapshot-details h3 { font-size: 1.6rem; font-weight: 700; color: var(--heading); }
+    .snapshot-details p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.65; }
+    .snapshot-specs { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .snapshot-specs li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: var(--text-body); }
+    .snapshot-specs li strong { color: var(--heading); min-width: 132px; flex: 0 0 132px; }
+    .policy-box {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 32px; max-width: 760px; margin: 0 auto;
+    }
+    .policy-box h3 { font-size: 1.2rem; color: var(--heading); margin-bottom: 12px; }
+    .policy-box p { color: var(--text-body); font-size: 0.95rem; line-height: 1.65; margin-bottom: 8px; }
+    .modal {
+      display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+      background: rgba(12, 47, 92, 0.5); backdrop-filter: blur(10px);
+      justify-content: center; align-items: center; padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      max-width: 960px; width: 100%; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; position: relative;
+      box-shadow: 0 25px 50px -12px rgba(12, 47, 92, 0.28);
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.95);
+      border: 1px solid var(--border-strong); color: var(--heading);
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+    }
+    .modal-img { width: 100%; max-height: 70vh; object-fit: contain; background: #0b1220; display: block; }
+    .modal-footer { padding: 20px 24px; background: #f3f7fd; border-top: 1px solid var(--border-color); }
+    .modal-footer h4 { font-size: 1.15rem; color: var(--heading); margin-bottom: 6px; }
+    .modal-footer p { font-size: 0.9rem; color: var(--text-muted); }
+    .footer {
+      background: rgba(255,255,255,0.55); border-top: 1px solid var(--border-color);
+      padding: 28px 0; margin-top: 72px; font-size: 0.88rem; color: var(--text-dim);
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .snapshot-specs li { flex-direction: column; gap: 2px; }
+      .snapshot-specs li strong { min-width: 0; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="6" fill="#1c1915"/>
-        <path d="M7 23V9h3.2l5.8 9.2L21.8 9H25v14h-2.8v-8.6L17.2 23h-2.4l-4.9-8.6V23H7z" fill="#f3efe6"/>
-      </svg>
-      MORELOGIX
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span></span>
-    </button>
-    <nav class="nav" id="site-nav">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <div class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="nav-badge-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 18V6h2.6l4.4 7.2L16.4 6H19v12h-2.2v-7.2L13.2 18h-2.4l-3.6-7.2V18H5z" fill="#fff"/>
+          </svg>
+        </div>
+        <span>MoreLogix</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        <span>Hardware, software, and systems</span>
+      </div>
+      <h1 class="hero-title">
+        Engineering the future<br>
+        <span class="hero-title-highlight">of integrated solutions</span>
+      </h1>
+      <p class="hero-desc">
+        Engineering the synergy between hardware, software, and systems management to bring more logic to your projects.
+      </p>
+      <div class="hero-actions">
+        <a href="#pictures" class="btn-primary">See the pictures</a>
+        <a href="mailto:morelogix1@gmail.com" class="btn-secondary">Write to us</a>
+      </div>
+      <div class="badges-bar">
+        <div class="badge-chip">Project planning</div>
+        <div class="badge-chip">Systems engineering</div>
+        <div class="badge-chip">Desktop software</div>
+        <div class="badge-chip">Android apps</div>
+        <div class="badge-chip">Hardware integration</div>
+      </div>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <p class="kicker">Software with a clear job</p>
-        <h1>Tools that stay close to the work.</h1>
-        <p class="lede">MoreLogix publishes focused applications for planning, writing, mail, and the cockpit. Each one does a specific job, and most of them run on your own machine or inside the account you already use.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="products.html">See the products</a>
-          <a class="button ghost" href="contact.html">Write to us</a>
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Overview</div>
+        <h2 class="section-title">About MoreLogix</h2>
+        <p class="section-desc">MoreLogix is a multi-disciplinary technology venture providing high-end, end-to-end solutions across the entire technological spectrum. We offer a comprehensive suite of services that bridges the gap between initial strategy and final execution—ranging from strategic project planning and management to advanced software and hardware engineering.</p>
+      </div>
+      <div class="policy-box">
+        <h3>More Logic</h3>
+        <p>Our philosophy is rooted in “More Logic.” We believe that every complex challenge—whether it involves hardware architecture, server-side efficiency, or user interface requirements—can be solved through precise engineering and innovative thinking.</p>
+        <p>At MoreLogix, we don't just provide a service. We build the logical and technical backbone of your next innovation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="expertise">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">What we do</div>
+        <h2 class="section-title">Our core expertise</h2>
+        <p class="section-desc">From the plan, to the software, to the device in someone’s hand.</p>
+      </div>
+      <div class="card-grid-3">
+        <div class="card">
+          <div class="card-icon">◈</div>
+          <h3>Project management and systems</h3>
+          <p>We guide projects from the conceptual stage to a finished product, so every component aligns with the broader business and technical goals.</p>
+          <ul>
+            <li>Milestones, timelines, and resource allocation</li>
+            <li>Structural design for industrial and commercial systems</li>
+            <li>Circuits, electronic hardware, and troubleshooting</li>
+            <li>Hardware that talks cleanly to its software</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon">{ }</div>
+          <h3>Desktop and industrial software</h3>
+          <p>Robust software for professional, industrial, and specialized environments, built for stability and speed.</p>
+          <ul>
+            <li>Custom desktop applications</li>
+            <li>Tools that cut manual work out of a workflow</li>
+            <li>Interfaces that make complex data usable</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon">▣</div>
+          <h3>Android development</h3>
+          <p>Mobile apps with a focus on hardware interaction and performance, laid out for a modern professional user.</p>
+          <ul>
+            <li>Native Android applications</li>
+            <li>Bluetooth, USB, and Wi-Fi device links</li>
+            <li>Responsive layouts for phones and tablets</li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="products">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Four products.</h2>
-          <p>Simulation panels, project timelines, inbox civility, and a phone text editor. Open a product for what it actually does.</p>
-        </div>
-        <div class="grid">
-          <a class="card" href="products.html#simpanel">
-            <span class="index">01 · Simulation</span>
-            <h3>Logix SimPanel</h3>
-            <p>Spare tablets and side monitors become cockpit decks, bound to the simulator and run on your local network.</p>
-            <span class="tag">Offline-first · MSFS and GeoFS</span>
-          </a>
-          <a class="card" href="products.html#timeliner">
-            <span class="index">02 · Planning</span>
-            <h3>Logix Timeliner</h3>
-            <p>A task grid, Gantt timeline, and PERT network in one browser workspace. No server to install.</p>
-            <span class="tag">Single-file planner</span>
-          </a>
-          <a class="card" href="products.html#shieldmail">
-            <span class="index">03 · Mail</span>
-            <h3>Logix ShieldMail</h3>
-            <p>A civility check inside Gmail. Hostile mail from people you watch can be quarantined before it sits in the inbox.</p>
-            <span class="tag">Runs in your Google account</span>
-          </a>
-          <a class="card" href="products.html#editor">
-            <span class="index">04 · Writing</span>
-            <h3>Logix Text Editor</h3>
-            <p>An Android editor for code and data files, built for a phone screen with a full editing surface.</p>
-            <span class="tag">Android · com.morelogix.logixtexteditor</span>
-          </a>
+  <section class="section" id="pictures">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">In practice</div>
+        <h2 class="section-title">Where the work shows up</h2>
+        <p class="section-desc">Hardware beside the software, a plan you can see, and an app on a phone. Select a picture. Tap it to enlarge.</p>
+      </div>
+      <div class="snapshot-tabs" id="snapshotTabs">
+        <button type="button" class="snapshot-tab-btn active" data-tab="systems">Hardware</button>
+        <button type="button" class="snapshot-tab-btn" data-tab="planning">Planning</button>
+        <button type="button" class="snapshot-tab-btn" data-tab="android">Android</button>
+      </div>
+
+      <div id="tab-systems" class="snapshot-display-card active">
+        <div class="snapshot-grid-layout">
+          <div class="snapshot-frame" data-title="Hardware and software together" data-desc="The board and the program are one job: design the circuit, then the software that drives it." onclick="openLightboxFrom(this)">
+            <img src="images/systems.jpg" alt="A circuit board on a bench beside a laptop showing code">
+            <div class="snapshot-zoom-tag">Click to enlarge</div>
+          </div>
+          <div class="snapshot-details">
+            <span class="snapshot-badge badge-phone">Hardware</span>
+            <h3>The board and the program</h3>
+            <p>Physical components and the software that controls them, designed so they communicate without a gap in the middle.</p>
+            <ul class="snapshot-specs">
+              <li><strong>Electronics:</strong> Circuits and hardware you can build and troubleshoot.</li>
+              <li><strong>Software:</strong> The controller that sits on the other side of the connector.</li>
+              <li><strong>Together:</strong> One system, not two vendors guessing at each other.</li>
+            </ul>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="band">
-      <div class="wrap">
-        <h2>Built to be used, not hosted.</h2>
-        <p>The products share a preference for staying near the files, the mail, or the simulator — instead of adding another online account.</p>
-        <div class="points">
-          <article>
-            <h3>Local when it can be</h3>
-            <p>SimPanel runs on your PC and LAN. Timeliner opens as a file in the browser. The editor lives on the phone.</p>
-          </article>
-          <article>
-            <h3>One job each</h3>
-            <p>A cockpit deck, a project plan, an inbox filter, a text editor. The scope stays narrow so the tool stays usable.</p>
-          </article>
-          <article>
-            <h3>Direct support</h3>
-            <p>Questions go to the publisher mailbox. There is no ticket portal on this site.</p>
-          </article>
+      <div id="tab-planning" class="snapshot-display-card">
+        <div class="snapshot-grid-layout">
+          <div class="snapshot-frame" data-title="From a sketch to a schedule" data-desc="A plan on paper becomes a timeline you can follow from concept to a finished product." onclick="openLightboxFrom(this)">
+            <img src="images/planning.jpg" alt="A desk with a sketched flowchart and a monitor showing a blue timeline">
+            <div class="snapshot-zoom-tag">Click to enlarge</div>
+          </div>
+          <div class="snapshot-details">
+            <span class="snapshot-badge badge-files">Planning</span>
+            <h3>From a sketch to a schedule</h3>
+            <p>Projects start as a structure and become milestones, timelines, and a clear path to delivery.</p>
+            <ul class="snapshot-specs">
+              <li><strong>Structure:</strong> What depends on what, before the dates are filled in.</li>
+              <li><strong>Timeline:</strong> Milestones and the work that sits between them.</li>
+              <li><strong>Delivery:</strong> The plan stays tied to the technical goal.</li>
+            </ul>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <span>© 2026 MoreLogix</span>
-    <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a>
+      <div id="tab-android" class="snapshot-display-card">
+        <div class="snapshot-grid-layout">
+          <div class="snapshot-frame" data-title="An app that can reach the hardware" data-desc="Native Android apps, including ones that talk to devices over Bluetooth, USB, or Wi-Fi." onclick="openLightboxFrom(this)">
+            <img src="images/android.jpg" alt="An Android phone showing a blue app with a chart and controls">
+            <div class="snapshot-zoom-tag">Click to enlarge</div>
+          </div>
+          <div class="snapshot-details">
+            <span class="snapshot-badge badge-settings">Android</span>
+            <h3>An app close to the hardware</h3>
+            <p>Native Android work, including apps that reach a device over Bluetooth, USB, or Wi-Fi.</p>
+            <ul class="snapshot-specs">
+              <li><strong>Native:</strong> Built for the Android system, not a thin wrapper.</li>
+              <li><strong>Devices:</strong> Phones and tablets talking to something beside them.</li>
+              <li><strong>Layout:</strong> Clear screens for a professional user.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Why MoreLogix</div>
+        <h2 class="section-title">Bits and atoms, in one place</h2>
+        <p class="section-desc">A range of work that stays connected, from the plan to the circuit to the application.</p>
+      </div>
+      <div class="card-grid-3">
+        <div class="card">
+          <div class="card-icon">⬡</div>
+          <h3>The full stack</h3>
+          <p>We can develop the physical circuit board and the application that controls it.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">▣</div>
+          <h3>A variety of solutions</h3>
+          <p>Project management, electronics, and high-level software, across more than one field.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3>Reliability and innovation</h3>
+          <p>Systems engineering, with current practice in Python, data collection, and modern interfaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="section-title">Bring more logic to the next project</h2>
+        <p class="section-desc">Ready to talk? Send a note. Serving clients globally with precision engineering.</p>
+      </div>
+      <div class="policy-box">
+        <h3>MoreLogix</h3>
+        <p>Email: <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></p>
+        <p>Include the subject of the work so the message is easy to place.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>© 2026 MoreLogix</div>
+      <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a>
+    </div>
   </footer>
-  <script src="js/site.js"></script>
+
+  <div id="lightboxModal" class="modal" onclick="closeLightbox(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <img id="lightboxImg" class="modal-img" alt="">
+      <div class="modal-footer">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchSnapshot(id, btn) {
+      var cards = document.querySelectorAll(".snapshot-display-card");
+      var tabs = document.querySelectorAll(".snapshot-tab-btn");
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove("active");
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove("active");
+      var card = document.getElementById("tab-" + id);
+      if (card) card.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+    function openLightboxFrom(frame) {
+      var img = frame.querySelector("img");
+      document.getElementById("lightboxImg").src = img.src;
+      document.getElementById("lightboxImg").alt = img.alt;
+      document.getElementById("lightboxTitle").textContent = frame.getAttribute("data-title") || img.alt;
+      document.getElementById("lightboxDesc").textContent = frame.getAttribute("data-desc") || "";
+      document.getElementById("lightboxModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox(event) {
+      if (event && event.target && event.target.id !== "lightboxModal") return;
+      document.getElementById("lightboxModal").classList.remove("open");
+      document.body.style.overflow = "auto";
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        document.getElementById("lightboxModal").classList.remove("open");
+        document.body.style.overflow = "auto";
+      }
+    });
+    var tabButtons = document.querySelectorAll(".snapshot-tab-btn");
+    for (var t = 0; t < tabButtons.length; t++) {
+      tabButtons[t].addEventListener("click", function () {
+        switchSnapshot(this.getAttribute("data-tab"), this);
+      });
+    }
+  </script>
 </body>
 </html>
