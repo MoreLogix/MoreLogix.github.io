@@ -1,0 +1,869 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help - Logix Timeliner (v2.0.05+)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,1,0" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --line: #dbe4f0;
+      --text: #1f2937;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-2: #1d4ed8;
+      --pert: #7c3aed;
+      --nav-h: 56px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .section { scroll-margin-top: calc(var(--nav-h) + 18px); }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { color: var(--accent); font-size: 28px; }
+    h2 {
+      color: var(--accent-2);
+      font-size: 19px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h2.pert-title { color: var(--pert); border-bottom-color: #ddd6fe; }
+    h3 { color: #0f172a; font-size: 14px; }
+    p, li { font-size: 13px; }
+    .muted { color: var(--muted); }
+    .lead { font-size: 14px; color: #334155; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .sub {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fbfdff;
+    }
+    .sub.pert { background: #faf5ff; border-color: #e9d5ff; }
+    code {
+      background: #eef3fb;
+      border: 1px solid #d7e2f3;
+      border-radius: 4px;
+      padding: 0 4px;
+      font-size: 12px;
+    }
+    ul, ol { margin: 8px 0 0 18px; }
+    li { margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #eef4ff; font-weight: 700; }
+
+    .nav-pills {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-height: var(--nav-h);
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    a.pill {
+      display: inline-block;
+      background: #e8f0ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    a.pill:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    a.pill.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+    a.pill.pert { background: #ede9fe; color: #6d28d9; border-color: #ddd6fe; }
+    a.pill.pert:hover { background: #ddd6fe; border-color: #c4b5fd; }
+    a.pill.pert.active { background: #7c3aed; color: #fff; border-color: #6d28d9; }
+
+    .help-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-right: 5px;
+      color: var(--icon-fg, var(--accent-2));
+      background: var(--icon-bg, #dbeafe);
+      border: 1px solid var(--icon-border, #bfdbfe);
+      border-radius: 7px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      vertical-align: -4px;
+      font-family: "Material Symbols Rounded";
+      font-size: 19px;
+      font-weight: normal;
+      font-style: normal;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+    .new-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #15803d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .see-also { font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .see-also a { color: var(--accent-2); font-weight: 600; }
+  </style>
+  <link rel="icon" href="../assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site-nav.css">
+</head>
+<body>
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="../index.html">
+        <img src="../assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="../index.html">Home</a>
+        <a href="../simpanel/index.html">SimPanel</a>
+        <a href="../timeliner/index.html" class="mlx-active">Timeliner</a>
+        <a href="../notes/index.html">Logix Notes</a>
+        <a href="../text-editor/index.html">Logix Editor</a>
+        <a href="../visidrive/index.html">visiDrive</a>
+        <a href="../visitune/index.html">visiTune</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>Logix Timeliner — Help</h1>
+      <p class="muted">Feature reference for <strong>v2.0.05 and later</strong> (July 2026). Open the app’s <code>help.html</code> beside your build or use the toolbar <code>help</code> link.</p>
+    </div>
+
+    <nav class="card nav-pills" id="top-nav" aria-label="Help topics">
+      <a href="#tasks" class="pill" data-section="tasks">Tasks</a>
+      <a href="#gantt" class="pill" data-section="gantt">Gantt</a>
+      <a href="#pert" class="pill pert" data-section="pert">PERT / CPM</a>
+      <a href="#dependencies" class="pill" data-section="dependencies">Dependencies</a>
+      <a href="#summary-tasks" class="pill" data-section="summary-tasks">Summary Tasks</a>
+      <a href="#timeline-view" class="pill" data-section="timeline-view">Timeline View</a>
+      <a href="#settings" class="pill" data-section="settings">Settings</a>
+      <a href="#snapshots" class="pill" data-section="snapshots">Snapshots</a>
+      <a href="#json-xlsx" class="pill" data-section="json-xlsx">JSON / XLSX</a>
+    </nav>
+
+    <div class="card section" id="overview">
+      <h2>Overview</h2>
+      <p class="lead">Single-file planning workspace: task grid, Gantt timeline, and PERT/CPM network diagram. Plan in the grid and Gantt, analyze critical-path logic in PERT, export PNG snapshots and structured data for reports.</p>
+      <p class="lead"><strong>v2.0.05+:</strong> Gantt dependency routing (<strong>Std</strong> / <strong>Spread</strong> / <strong>Between</strong> / <strong>Corner</strong>), shared line bend (<strong>Corner</strong> sharp vs <strong>Arc</strong> smooth) on Gantt and PERT, <a href="#settings">Settings</a> for startup panes, summary-task policies, and line routing. Summary bars draggable on Gantt and Timeline with configurable group-move rules.</p>
+      <p class="lead"><strong>v2.0.03:</strong> Flexible <strong>Duration</strong> entry, PERT routing Standard/Between, diagram locks, column filtering, status bar.</p>
+      <p class="see-also">Jump to a topic with the tabs above · <a href="#shortcuts">Keyboard shortcuts</a></p>
+    </div>
+
+    <!-- ===================== TASKS ===================== -->
+    <div class="card section" id="tasks">
+      <h2>Tasks</h2>
+      <p class="muted">Task grid columns, task toolbar actions, filtering, and row editing.</p>
+
+      <h3>Task Grid Columns</h3>
+      <p>ID, Task Name, Bucket, Status, Priority, Start, Finish, Pred, <strong>Duration</strong>, %, Assignee, Resources, Notes, Link. (<code>TL ROW</code> appears in <a href="#timeline-view">Timeline View</a>.)</p>
+      <ul>
+        <li><strong>Duration <span class="new-tag">v2.0.03</span>:</strong> Enter days, weeks, or months — e.g. <code>10</code>, <code>10d</code>, <code>3w</code>, <code>1.5m</code>. Plain numbers are days. Finish recalculates from Start; changing Start or Finish clears the typed unit and shows day count.</li>
+        <li><strong>Units:</strong> 1 week = 7 days · 1 month = 30 days. Invalid input reverts with a red highlight.</li>
+        <li><strong>Start / Finish:</strong> Type a date or use the calendar icon (<code>Today</code>, cancel <code>X</code>).</li>
+        <li><strong>Bucket, Status, Priority, Assignee, Resources:</strong> Dropdown lists with <code>+ Add New...</code> and <code>Edit...</code> (Dropdown Configurations).</li>
+      </ul>
+
+      <h3>Main Toolbar — Tasks Group</h3>
+      <table>
+        <thead><tr><th>Button</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>vertical_align_top</code> / <code>vertical_align_bottom</code> Insert Sibling</td><td>Insert sibling above/below first selected task.</td></tr>
+          <tr><td><code>subdirectory_arrow_right</code> Insert Subtask</td><td>Insert child under first selected — see <a href="#summary-tasks">Summary Tasks</a>.</td></tr>
+          <tr><td><code>arrow_upward</code> / <code>arrow_downward</code></td><td>Move selected tasks up/down as a group.</td></tr>
+          <tr><td><code>content_copy</code> / <code>delete</code></td><td>Duplicate or delete selected tasks.</td></tr>
+          <tr><td><code>task_alt</code> / <code>priority_high</code> Bulk Status / Priority</td><td>Set one value for all selected tasks.</td></tr>
+          <tr><td>0% / 25% / 50% / 75% / 100%</td><td>Quick progress presets.</td></tr>
+          <tr><td><code>flag</code> Mark Milestone</td><td>Convert selected rows to milestones.</td></tr>
+          <tr><td><code>lock</code> Lock</td><td>Prevent accidental Gantt drag/resize.</td></tr>
+          <tr><td><code>format_clear</code> Clear Formatting</td><td>Reset label styling on selected tasks.</td></tr>
+          <tr><td><code>call_split</code> Split Task</td><td>Split into phases — see <a href="#summary-tasks">Summary Tasks</a>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Column Filtering <span class="new-tag">v1.3.20+</span></h3>
+      <ul>
+        <li>Filter icon on column header → Excel-style checklist.</li>
+        <li><code>Search values...</code> narrows checklist; <code>Filter text (contains)...</code> for partial match.</li>
+        <li>Active filters show a badge on the header; multiple filters use AND logic.</li>
+        <li>Clear all via Gantt toolbar <code>filter_alt_off</code> or check the status bar.</li>
+      </ul>
+
+      <h3>Status Bar</h3>
+      <ul>
+        <li>Line count, selected count, visible columns, zoom level.</li>
+        <li><code>Filter: Active (N columns) | Showing X of Y rows</code> or <code>Filter: Off</code>.</li>
+        <li><code>PERT: Standard · Corner</code> or <code>Between · Arc</code> — routing mode and bend style when PERT pane is active <span class="new-tag">v2.0.05+</span>.</li>
+        <li><code>Gantt: Between · Arc</code> — same for Gantt when Gantt pane is active <span class="new-tag">v2.0.05+</span>.</li>
+        <li>Legacy text <code>PERT Lines: Standard</code> updated to the format above in current builds.</li>
+      </ul>
+
+      <h3>Task Right-Click Menu</h3>
+      <div class="grid">
+        <div class="sub">
+          <h3>DATA Tab</h3>
+          <ul>
+            <li>Insert Sibling Above / Below, Insert Subtask</li>
+            <li>Duplicate, Up / Down, Progress presets, Delete</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3>STYLE Tab</h3>
+          <ul>
+            <li>Label position: Above, Left, Inside, Right, Below</li>
+            <li>Bold, Italic, Font family, Font size</li>
+            <li>Label color: Auto, White, Black · Bar color picker</li>
+          </ul>
+        </div>
+      </div>
+      <p class="see-also">Bar drag and grid edit: <a href="#gantt">Gantt</a> · Links and Pred: <a href="#dependencies">Dependencies</a></p>
+    </div>
+
+    <!-- ===================== GANTT ===================== -->
+    <div class="card section" id="gantt">
+      <h2>Gantt</h2>
+      <p class="muted">Gantt pane layout, timeline toolbar, scope, zoom, and bar interactions.</p>
+
+      <h3>Workspace Layout</h3>
+      <div class="grid">
+        <div class="sub">
+          <h3>Pane Toggles (View group)</h3>
+          <ul>
+            <li><code>Gantt</code> — task grid + timeline pane.</li>
+            <li><code>PERT</code> — network diagram pane (<a href="#pert">PERT / CPM</a>).</li>
+            <li>At least one pane must stay visible.</li>
+            <li><code>Columns (N)</code> — show/hide grid columns.</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3>Gantt + PERT Splitter</h3>
+          <ul>
+            <li>Drag splitter to resize; double-click for 50/50.</li>
+            <li><code>PERT Max</code>, <code>50/50</code>, <code>Gantt Max</code>.</li>
+            <li>Toolbar splitter: <code>Workspace Max</code>, <code>Reset</code>, <code>Toolbar Max</code>.</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3>Horizontal Scrollbars <span class="new-tag">v2.0.02</span></h3>
+          <ul>
+            <li>Task list and timeline scrollbars at the <strong>bottom of the Gantt pane</strong> (not below PERT).</li>
+            <li>Synchronized with grid and timeline content.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Gantt Diagram Toolbar</h3>
+      <table>
+        <thead><tr><th>Control</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>undo</code> / <code>redo</code></td><td>See <a href="#shortcuts">Keyboard Shortcuts</a>.</td></tr>
+          <tr><td><code>add</code> Add New</td><td>New task row.</td></tr>
+          <tr><td><code>content_copy</code> Duplicate</td><td>Duplicate selected task(s).</td></tr>
+          <tr><td><code>select_all</code> All / <code>deselect</code> None</td><td>Select all visible / clear selection.</td></tr>
+          <tr><td><code>manage_search</code> Find</td><td>Search name/notes and select matches.</td></tr>
+          <tr><td><code>filter_alt_off</code> Clear Filters</td><td>Remove all column filters — see <a href="#tasks">Tasks</a>.</td></tr>
+          <tr><td>START / END + <code>fit_screen</code> Scope Auto</td><td>Visible date window or auto-fit to project span.</td></tr>
+          <tr><td>Day / Week / Month / Quarter / Year</td><td>Timeline scale.</td></tr>
+          <tr><td><code>fit_screen</code> Auto View</td><td>Readable scale for current window.</td></tr>
+          <tr><td><code>remove</code> / <code>add</code> Zoom</td><td>Zoom timeline in/out.</td></tr>
+          <tr><td>Reveal / Collapse / L1 L2 L3</td><td>Summary outline — see <a href="#summary-tasks">Summary Tasks</a>.</td></tr>
+          <tr><td><strong>Std</strong> / <strong>Spread</strong> / <strong>Between</strong> / <strong>Corner</strong> <span class="new-tag">v2.0.05+</span></td><td>Gantt dependency <strong>routing</strong> (path topology). See <a href="#dependencies">Dependencies</a> and <a href="#settings">Settings</a>.</td></tr>
+          <tr><td><strong>∟</strong> / <strong>⌒</strong> <span class="new-tag">v2.0.05+</span></td><td>Line <strong>bend</strong>: sharp corners (∟) or smooth arcs (⌒). Applies to all Gantt routing modes and matches PERT bend.</td></tr>
+          <tr><td><code>lock</code> Lock Gantt / Lock Timeline <span class="new-tag">v2.0.03</span></td><td>Freeze bar drag, resize, and link edits on Gantt or Timeline view. Saved in project JSON.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Bar &amp; Row Interactions</h3>
+      <table>
+        <thead><tr><th>Interaction</th><th>What It Does</th></tr></thead>
+        <tbody>
+          <tr><td>Click bar</td><td>Select task. Ctrl/Cmd+click for multi-select.</td></tr>
+          <tr><td>Drag bar center</td><td>Move in time (keeps duration). Locked tasks blocked.</td></tr>
+          <tr><td>Drag bar edge</td><td>Resize start or finish on first click.</td></tr>
+          <tr><td>Drag bar vertically</td><td>Reorder rows (drop line preview).</td></tr>
+          <tr><td>Multi-select drag</td><td>Moves whole selected group.</td></tr>
+          <tr><td>Drag link dot</td><td>Create dependency — see <a href="#dependencies">Dependencies</a>.</td></tr>
+          <tr><td>Drag row handle</td><td>Reorder from task list.</td></tr>
+          <tr><td>Double-click cell</td><td>Inline edit (name, notes, dates, duration).</td></tr>
+          <tr><td>Right-click bar</td><td>Task menu — see <a href="#tasks">Tasks</a>.</td></tr>
+          <tr><td>Right-click dependency line</td><td>Line menu — see <a href="#dependencies">Dependencies</a>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Gantt ↔ PERT Independence <span class="new-tag">v2.0.02</span></h3>
+      <p>Gantt date edits <strong>do not</strong> move PERT nodes. Layout (<code>pertX</code>, <code>pertY</code>) stays until you reset or re-arrange in <a href="#pert">PERT / CPM</a>.</p>
+      <p class="see-also">Roadmap layout: <a href="#timeline-view">Timeline View</a> · PNG export: <a href="#snapshots">Snapshots</a></p>
+    </div>
+
+    <!-- ===================== PERT ===================== -->
+    <div class="card section" id="pert">
+      <h2 class="pert-title">PERT / CPM</h2>
+      <p class="muted">Network diagram with Critical Path Method calculations, manual layout, and dependency visualization.</p>
+
+      <h3>What PERT Shows</h3>
+      <p>Each task is a node (card) with dependency arrows. Early/late dates and slack come from your schedule and logic. Zero slack = critical path (red highlight).</p>
+
+      <h3>PERT Toolbar</h3>
+      <table>
+        <thead><tr><th>Control</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>undo</code> / <code>redo</code></td><td>See <a href="#shortcuts">Keyboard Shortcuts</a>.</td></tr>
+          <tr><td><code>add</code> Add New</td><td>New task node on canvas.</td></tr>
+          <tr><td><code>content_copy</code> Duplicate</td><td>Duplicate node(s) with offset.</td></tr>
+          <tr><td><code>refresh</code> Apply</td><td>Re-apply arrange mode (all nodes, or selection if 2+).</td></tr>
+          <tr><td><code>select_all</code> Arrange Sel</td><td>Auto-arrange selected node(s) only.</td></tr>
+          <tr><td><code>view_column</code> Lanes On/Off</td><td><em>Removed in v2.0.05</em> — bucket lanes are no longer toggled from the toolbar.</td></tr>
+          <tr><td><code>delete</code> Delete Link</td><td>Remove selected dependency line.</td></tr>
+          <tr><td><code>palette</code> Color / <code>delete</code> Delete</td><td>Color or delete selected node(s).</td></tr>
+          <tr><td><strong>Standard</strong> / <strong>Between</strong></td><td>PERT dependency <strong>routing</strong>. <strong>Between</strong> routes through row/column gaps; click again to re-spread. Shift+click <strong>Between</strong> toggles routing debug log.</td></tr>
+          <tr><td><strong>Corner</strong> / <strong>Arc</strong> <span class="new-tag">v2.0.05+</span></td><td>PERT line <strong>bend</strong> — ∟ sharp or ⌒ smooth. <strong>Independent</strong> from Gantt bend (v2.0.10+).</td></tr>
+          <tr><td><code>lock</code> Lock PERT <span class="new-tag">v2.0.03</span></td><td>Lock diagram — blocks moving nodes and changing links (view-only). Saved in project JSON.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Diagram Lock <span class="new-tag">v2.0.03</span></h3>
+      <p>Separate from per-task <strong>Lock</strong> in the Tasks toolbar. <strong>Lock PERT</strong>, <strong>Lock Gantt</strong>, and <strong>Lock Timeline</strong> freeze diagram editing on that pane while you still edit the grid. Lock state restores on Save / Load.</p>
+
+      <h3>Arrange Modes</h3>
+      <table>
+        <thead><tr><th>Mode</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>Horiz</code></td><td>Columns by dependency level, left to right.</td></tr>
+          <tr><td><code>Vert</code></td><td>Rows by dependency level, top to bottom.</td></tr>
+          <tr><td><code>Dense</code></td><td>Wrapped horizontal rows.</td></tr>
+          <tr><td><code>Straight</code></td><td>Single horizontal row.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Changing arrange mode or toggling lanes re-layouts nodes. Manual drag saves positions on Save.</p>
+
+      <h3>Block Display (Card Size)</h3>
+      <table>
+        <thead><tr><th>Mode</th><th>Shows</th></tr></thead>
+        <tbody>
+          <tr><td><code>Min</code></td><td>Task #, name, <strong>PS</strong> / <strong>PE</strong>.</td></tr>
+          <tr><td><code>Std</code></td><td>Header + PS/PE, ES/EF, DUR/SLK.</td></tr>
+          <tr><td><code>Max</code></td><td>Header + PS/PE, ES/EF, LS/LF, DUR/SLK.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Node Label Reference</h3>
+      <table>
+        <thead><tr><th>Label</th><th>Meaning</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PS</strong></td><td>Planned Start</td><td>Gantt Start</td></tr>
+          <tr><td><strong>PE</strong></td><td>Planned End</td><td>Gantt Finish</td></tr>
+          <tr><td><strong>ES</strong> / <strong>EF</strong></td><td>Early Start / Finish</td><td>CPM forward pass</td></tr>
+          <tr><td><strong>LS</strong> / <strong>LF</strong></td><td>Late Start / Finish</td><td>CPM backward pass (Max)</td></tr>
+          <tr><td><strong>DUR</strong></td><td>Duration (display string or days)</td><td>Task — same formats as grid <strong>Duration</strong> column</td></tr>
+          <tr><td><strong>SLK</strong></td><td>Slack / float</td><td>0 = critical (red)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>PERT Interactions</h3>
+      <div class="grid">
+        <div class="sub pert">
+          <h3>Node Drag &amp; Select</h3>
+          <ul>
+            <li><strong>Grab cursor</strong> — drag header or body.</li>
+            <li>Ctrl/Cmd+click; Shift+click range; marquee on empty canvas.</li>
+            <li>Selection syncs with task grid (single select).</li>
+          </ul>
+        </div>
+        <div class="sub pert">
+          <h3>Dependency Links</h3>
+          <ul>
+            <li>Drag port to port to add link — see <a href="#dependencies">Dependencies</a>.</li>
+            <li>Orthogonal routing through gaps; choose <strong>Standard</strong> / <strong>Between</strong> plus <strong>Corner</strong> or <strong>Arc</strong> bend on toolbar. Critical links red when slack = 0.</li>
+          </ul>
+        </div>
+        <div class="sub pert">
+          <h3>Lanes &amp; Zoom</h3>
+          <ul>
+            <li>Lanes: bucket headers, drag to reorder, <code>add</code> Task per lane.</li>
+            <li>Zoom 50%–150%; <code>100%</code> reset (not saved in JSON).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>PERT Right-Click (Node)</h3>
+      <ul>
+        <li>Edit name, bucket, predecessors · Link from selection</li>
+        <li><code>restart_alt</code> Reset Node Position · Duplicate · Delete</li>
+        <li>DATA and STYLE tabs (same as Gantt bars)</li>
+      </ul>
+
+      <h3>Saved in Project JSON</h3>
+      <table>
+        <thead><tr><th>Saved</th><th>UI only (not saved)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Dependencies, line styling, <code>pertX</code>/<code>pertY</code>, task fields, <code>displaySettings</code> (locks, routing, bend, summary policies)</td>
+            <td>PERT zoom, card mode, arrange mode, pane split ratio</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="see-also">Export PERT PNG: <a href="#snapshots">Snapshots</a></p>
+    </div>
+
+    <!-- ===================== DEPENDENCIES ===================== -->
+    <div class="card section" id="dependencies">
+      <h2>Dependencies</h2>
+      <p class="muted">Predecessors, link types, automation, and line styling on Gantt and PERT.</p>
+
+      <h3>Pred Column</h3>
+      <p>Type predecessor IDs with optional relationship and lag/lead, e.g. <code>3FS</code>, <code>2SS+1d</code>, <code>4FF-2d</code>.</p>
+      <ul>
+        <li><strong>FS</strong> Finish-to-Start · <strong>SS</strong> Start-to-Start</li>
+        <li><strong>FF</strong> Finish-to-Finish · <strong>SF</strong> Start-to-Finish</li>
+        <li>Lag/lead: <code>+Nd</code> or <code>-Nd</code> days</li>
+      </ul>
+
+      <h3>Toolbar — Dependency Actions</h3>
+      <table>
+        <thead><tr><th>Button</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>device_hub</code> Auto Link</td><td>Link selected tasks in list order.</td></tr>
+          <tr><td><code>linear_scale</code> Auto Spreading</td><td>Sequence selected tasks in time without overlap.</td></tr>
+          <tr><td><code>schedule_send</code> / <code>event_repeat</code> Reschedule</td><td>Apply typed dependencies to selected or all tasks.</td></tr>
+          <tr><td><code>stairs</code> Shift Pack</td><td>Move tasks 2..N after first selected, keep spacing.</td></tr>
+          <tr><td><code>link_off</code> Unlink Selected</td><td>Remove links among selection.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Creating Links</h3>
+      <ul>
+        <li><strong>Gantt:</strong> drag link dot on source bar to target task.</li>
+        <li><strong>PERT:</strong> drag from node connection port to another node.</li>
+        <li><strong>Grid:</strong> edit <strong>Pred</strong> column, then run Reschedule if needed.</li>
+      </ul>
+
+      <h3>Line Routing &amp; Bend <span class="new-tag">v2.0.05+</span></h3>
+      <p>Dependency lines have two independent controls:</p>
+      <table>
+        <thead><tr><th>Control</th><th>Gantt</th><th>PERT</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Routing</strong> (path topology)</td><td><strong>Std</strong> — classic orthogonal<br><strong>Spread</strong> — parallel lanes<br><strong>Between</strong> — row/date gaps<br><strong>Corner</strong> — wide corner offsets</td><td><strong>Standard</strong> — direct/L paths<br><strong>Between</strong> — block gaps</td></tr>
+          <tr><td><strong>Bend</strong> (corner style)</td><td><strong>Gantt:</strong> ∟ / ⌒ on Gantt toolbar<br><strong>PERT:</strong> ∟ / ⌒ on PERT toolbar<br>Each pane has its <strong>own</strong> bend setting (v2.0.10+).</td></tr>
+        </tbody>
+      </table>
+      <p>Gantt: toolbar buttons on the diagram strip. PERT: <strong>Lines</strong> + <strong>Bend</strong> toggles. All options also under <a href="#settings">Settings → Line routing</a>. Saved in browser preferences and project <code>displaySettings</code>.</p>
+
+      <h3>Dependency Line Menu (Gantt &amp; PERT)</h3>
+      <ul>
+        <li>Type: FS, SS, FF, SF + lag/lead days</li>
+        <li>Style: Solid, Dashed, Dotted · Thickness · Color</li>
+        <li>Remove Connection</li>
+      </ul>
+      <p class="see-also">Critical path on diagram: <a href="#pert">PERT / CPM</a> · Saved in JSON: <a href="#json-xlsx">JSON / XLSX</a></p>
+    </div>
+
+    <!-- ===================== SUMMARY TASKS ===================== -->
+    <div class="card section" id="summary-tasks">
+      <h2>Summary Tasks</h2>
+      <p class="muted">WBS hierarchy, summary rollups, outline controls, and phased splits.</p>
+
+      <h3>Outline &amp; Summary</h3>
+      <table>
+        <thead><tr><th>Button</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>format_indent_increase</code> / <code>format_indent_decrease</code></td><td>Indent / outdent outline level.</td></tr>
+          <tr><td><code>account_tree</code> Make Summary</td><td>MS Project-style summary from selection.</td></tr>
+          <tr><td><code>format_list_numbered</code> Renumber</td><td>Rebuild WBS IDs (1, 1.1, 1.1.1).</td></tr>
+          <tr><td><code>call_split</code> Split Task</td><td>Split into phases with dependency continuity.</td></tr>
+          <tr><td><code>percent</code> Summary Progress</td><td>Toggle rollup % vs manual parent value.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Gantt Toolbar — Outline</h3>
+      <ul>
+        <li><strong>Reveal</strong> — expand all summary children.</li>
+        <li><strong>Collapse</strong> — collapse all summaries.</li>
+        <li><strong>L1 / L2 / L3</strong> — show outline to that depth only.</li>
+      </ul>
+
+      <h3>Summary Drag &amp; Group Move <span class="new-tag">v2.0.05+</span></h3>
+      <p>Summary (parent) bars can be dragged on <strong>Gantt</strong> and <strong>Timeline</strong> when enabled in <a href="#settings">Settings → Summary tasks</a>. Optional behaviors:</p>
+      <ul>
+        <li><strong>Move subordinates with summary</strong> — child tasks shift by the same delta.</li>
+        <li><strong>Skip subtasks with progress &gt; 0%</strong> — in-progress children stay put (default on).</li>
+        <li><strong>Allow move when completion &gt; 0%</strong> — override skip rule (default off).</li>
+        <li><strong>Summary end connection point</strong> — link dot on summary bar end for dependencies.</li>
+        <li><strong>Block resize handles on summary</strong> — hide edge drag on summary bars.</li>
+      </ul>
+      <p>After a summary move, dates roll up from children automatically.</p>
+
+      <h3>Insert Subtask</h3>
+      <p>Main toolbar <code>subdirectory_arrow_right</code> Insert Subtask or right-click DATA tab — creates a child under the first selected task.</p>
+      <p class="see-also">Task list editing: <a href="#tasks">Tasks</a> · Gantt bars: <a href="#gantt">Gantt</a></p>
+    </div>
+
+    <!-- ===================== TIMELINE VIEW ===================== -->
+    <div class="card section" id="timeline-view">
+      <h2>Timeline View</h2>
+      <p class="muted">Roadmap-style chart using TL ROW lanes — best for executive snapshots.</p>
+
+      <h3>Switching Views</h3>
+      <ul>
+        <li>Main toolbar View group: chart toggle <code>Gantt</code> vs <code>Timeline</code>.</li>
+        <li><strong>Gantt view:</strong> one task per row, full bar editing — see <a href="#gantt">Gantt</a>.</li>
+        <li><strong>Timeline view:</strong> lane-based roadmap layout.</li>
+      </ul>
+
+      <h3>TL ROW Column</h3>
+      <ul>
+        <li>Assigns each task to a lane row (visible in Timeline view).</li>
+        <li>Show/hide checkbox per row — not zero-based hiding.</li>
+        <li>Milestone labels appear above icons in Timeline view.</li>
+      </ul>
+
+      <h3>Timeline Summary Bars <span class="new-tag">v2.0.05+</span></h3>
+      <p>Summary bars on the roadmap lanes follow the same drag and group-move rules as Gantt (see <a href="#summary-tasks">Summary Tasks</a>). Enable <strong>Allow summary drag (Timeline)</strong> in Settings if the bar does not move.</p>
+
+      <h3>Apply Default Layout</h3>
+      <p>Gantt toolbar <code>refresh</code> <strong>Apply</strong> sets default timeline rows: milestones row 1, tasks row 2.</p>
+      <p class="see-also">Export roadmap PNG: <a href="#snapshots">Snapshots</a> (Complete or Gantt)</p>
+    </div>
+
+    <!-- ===================== SETTINGS ===================== -->
+    <div class="card section" id="settings">
+      <h2>Settings</h2>
+      <p class="muted">Main toolbar <code>settings</code> hub — preferences persist in the browser and in saved project JSON (<code>displaySettings</code>).</p>
+
+      <table>
+        <thead><tr><th>Section</th><th>Options</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Columns</strong></td>
+            <td>Show/hide task grid columns; adjusts task pane width when toggling.</td>
+          </tr>
+          <tr>
+            <td><strong>Set Date Format</strong></td>
+            <td>EU, US, ISO, and month-name variants for all date fields.</td>
+          </tr>
+          <tr>
+            <td><strong>Startup &amp; UI</strong> <span class="new-tag">v2.0.05+</span></td>
+            <td>
+              <strong>Hover help</strong> — styled toolbar tooltips (Tippy).<br>
+              <strong>Panes on startup</strong> — Both (Tasks + PERT), Tasks only, or PERT only.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Summary tasks</strong> <span class="new-tag">v2.0.05+</span></td>
+            <td>Summary drag on Gantt/Timeline, group move, progress skip rules, summary link point, resize block, roll up progress. See <a href="#summary-tasks">Summary Tasks</a>.</td>
+          </tr>
+          <tr>
+            <td><strong>Line routing</strong> <span class="new-tag">v2.0.05+</span></td>
+            <td>
+              <strong>Gantt routing:</strong> Standard, Spread, Between rows, Corner routing.<br>
+              <strong>PERT routing:</strong> Standard, Between blocks.<br>
+              <strong>Gantt bend:</strong> ∟ Corner or ⌒ Arc.<br>
+              <strong>PERT bend:</strong> ∟ Corner or ⌒ Arc (separate from Gantt).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="see-also">Routing detail: <a href="#dependencies">Dependencies</a> · Summary behavior: <a href="#summary-tasks">Summary Tasks</a></p>
+    </div>
+
+    <!-- ===================== SNAPSHOTS ===================== -->
+    <div class="card section" id="snapshots">
+      <h2>Snapshots</h2>
+      <p class="muted">PNG exports from the main toolbar Snapshot group.</p>
+
+      <table>
+        <thead><tr><th>Mode</th><th>Captures</th><th>Use when</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>image</code> <strong>Complete</strong></td>
+            <td>Task grid + Gantt timeline</td>
+            <td>Full planning screenshot for reviews</td>
+          </tr>
+          <tr>
+            <td><code>timeline</code> <strong>Gantt</strong></td>
+            <td>Timeline area only</td>
+            <td>Compact schedule visual for slides/email</td>
+          </tr>
+          <tr>
+            <td><code>schema</code> <strong>PERT</strong></td>
+            <td>Full PERT canvas at current zoom</td>
+            <td>Critical-path review (PERT pane must be visible). v2.0.02: labels export without clipping.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>After Capture</h3>
+      <ul>
+        <li><strong>Copy</strong> — clipboard for paste into deck or email.</li>
+        <li><strong>Save</strong> — download PNG file.</li>
+        <li><strong>Cancel</strong> — close preview without exporting.</li>
+        <li><strong>Escape</strong> — cancel area selection if active.</li>
+      </ul>
+      <p class="see-also">Structured data export: <a href="#json-xlsx">JSON / XLSX</a></p>
+    </div>
+
+    <!-- ===================== JSON / XLSX ===================== -->
+    <div class="card section" id="json-xlsx">
+      <h2>JSON / XLSX</h2>
+      <p class="muted">Save, load, import, export, and project metadata.</p>
+
+      <div class="grid">
+        <div class="sub">
+          <h3>Project Save / Load</h3>
+          <ul>
+            <li><code>save</code> / <code>save_as</code> — full capsule JSON (<code>schemaVersion: 2.0.03-capsule</code>; older <code>2.0-capsule</code> files still load).</li>
+            <li>Tasks, metadata, dependency lines, display settings, selection libraries.</li>
+            <li>Each task: <code>duration</code> (days, number) and optional <code>durationInput</code> (e.g. <code>"3w"</code>) for display round-trip.</li>
+            <li><code>folder_open</code> Load — capsule or legacy JSON.</li>
+            <li><code>history</code> Recent — up to 10 browser entries · <code>play_arrow</code> Demo.</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3>Import / Export (Data group)</h3>
+          <ul>
+            <li>Import: JSON, CSV, XLSX</li>
+            <li>Export: JSON, CSV, XLSX</li>
+            <li>XLSX sheets: <strong>ProjectData</strong>, <strong>TasksData</strong>, <strong>DependencyLines</strong></li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3>Project Information</h3>
+          <ul>
+            <li>Name, Description, Manager, Client, Start Date, Budget, Status, Tags</li>
+            <li>Metadata: ID, Created, Last Modified, Task count</li>
+            <li>Changing start date shifts all task dates by delta</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <h3>Date Format (main toolbar)</h3>
+          <ul>
+            <li>dd/mm/yyyy, mm/dd/yyyy, yyyy-mm-dd</li>
+            <li>Abbreviated month variants (EU/US/ISO styles)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Capsule Includes (v2.0.03)</h3>
+      <ul>
+        <li>Task fields including <code>duration</code>, <code>durationInput</code>, and optional <code>pertX</code> / <code>pertY</code> — see <a href="#pert">PERT / CPM</a></li>
+        <li>Styled dependency lines with from/to display IDs</li>
+        <li>Column widths, order, visibility, zoom, window scope, date format</li>
+        <li><code>displaySettings.diagramLocks</code> — PERT / Gantt / Timeline lock flags</li>
+        <li><code>displaySettings.pertLineRouting</code> — <code>standard</code> or <code>between</code></li>
+        <li><code>displaySettings.ganttLineRouting</code> — <code>standard</code>, <code>spread</code>, <code>between</code>, or <code>corner</code> <span class="new-tag">v2.0.05+</span></li>
+        <li><code>displaySettings.ganttLineBendStyle</code> — <code>corner</code> or <code>arc</code> (Gantt only) <span class="new-tag">v2.0.10+</span></li>
+        <li><code>displaySettings.pertLineBendStyle</code> — <code>corner</code> or <code>arc</code> (PERT only) <span class="new-tag">v2.0.10+</span></li>
+        <li><code>displaySettings.lineBendStyle</code> — legacy shared bend (migrated on load) <span class="new-tag">v2.0.05+</span></li>
+        <li><code>displaySettings.summaryTaskSettings</code> — summary drag/group-move toggles <span class="new-tag">v2.0.05+</span></li>
+        <li><code>displaySettings.hoverHelpEnabled</code>, <code>displaySettings.startupPanes</code> — UI prefs <span class="new-tag">v2.0.05+</span></li>
+      </ul>
+
+      <h3>Duration in Import / Export <span class="new-tag">v2.0.03</span></h3>
+      <ul>
+        <li>Grid column and XLSX/CSV: <strong>Duration</strong> (primary); legacy <strong>Days</strong> column still accepted on import.</li>
+        <li>Supported values: <code>10</code>, <code>10d</code>, <code>3w</code>, <code>1.5m</code> — stored as days internally; display string preserved when saved to JSON.</li>
+        <li>JSON load accepts numeric <code>duration</code> only (older files) or <code>duration</code> + <code>durationInput</code> together.</li>
+      </ul>
+      <p class="see-also">Note: XLSX export does not include PERT coordinates — use full JSON Save for layout backup.</p>
+    </div>
+
+    <div class="card section" id="shortcuts">
+      <h2>Keyboard Shortcuts</h2>
+      <table>
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Ctrl+Z / Cmd+Z</td><td>Undo</td></tr>
+          <tr><td>Ctrl+Y / Cmd+Shift+Z</td><td>Redo</td></tr>
+          <tr><td>Escape</td><td>Cancel screenshot area selection (if active)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <p class="muted">Logix Timeliner · JD MoreLogix · <strong>v2.0.05+</strong> help · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const directIcons = new Set([
+        'note_add', 'folder_open', 'save', 'save_as', 'science', 'play_arrow', 'history', 'history_toggle_off',
+        'help', 'fit_screen', 'table_rows', 'timeline', 'today', 'zoom_out', 'zoom_in', 'remove', 'add',
+        'view_column', 'info', 'undo', 'redo', 'add_task', 'vertical_align_top',
+        'vertical_align_bottom', 'subdirectory_arrow_right', 'format_indent_increase',
+        'format_indent_decrease', 'account_tree', 'expand_more', 'expand_less',
+        'unfold_more', 'unfold_less', 'flag', 'call_split', 'format_list_numbered',
+        'arrow_upward', 'arrow_downward', 'content_copy', 'delete', 'device_hub',
+        'linear_scale', 'stairs', 'schedule_send', 'event_repeat', 'link_off',
+        'task_alt', 'priority_high', 'percent', 'manage_search', 'lock', 'lock_open',
+        'format_clear', 'upload_file', 'download', 'photo_camera', 'image', 'schema',
+        'filter_alt_off', 'deselect', 'select_all', 'palette', 'refresh', 'restart_alt'
+      ]);
+
+      const labelIcons = new Map([
+        ['New', 'note_add'], ['Load', 'folder_open'], ['Save', 'save'], ['Save As', 'save_as'],
+        ['Demo', 'play_arrow'], ['Recent (N)', 'history'], ['Clear All Recent', 'history_toggle_off'],
+        ['?', 'help'], ['AUTO', 'fit_screen'], ['Gantt', 'table_rows'], ['Timeline', 'timeline'],
+        ['PERT', 'schema'], ['Columns (N)', 'view_column'], ['Project Information', 'info'],
+        ['Undo', 'undo'], ['Redo', 'redo'], ['Find Select', 'manage_search'], ['Find', 'manage_search'],
+        ['Lock/Unlock', 'lock'], ['Clear Filters', 'filter_alt_off'], ['All', 'select_all'],
+        ['None', 'deselect'], ['Complete', 'image'], ['Apply', 'refresh']
+      ]);
+
+      const iconColors = new Map([
+        ['note_add', ['#334155', '#e2e8f0', '#cbd5e1']],
+        ['folder_open', ['#2563eb', '#dbeafe', '#93c5fd']],
+        ['save', ['#15803d', '#dcfce7', '#86efac']],
+        ['save_as', ['#059669', '#d1fae5', '#6ee7b7']],
+        ['play_arrow', ['#4338ca', '#e0e7ff', '#a5b4fc']],
+        ['history', ['#c2410c', '#ffedd5', '#fdba74']],
+        ['help', ['#2563eb', '#dbeafe', '#93c5fd']],
+        ['fit_screen', ['#0369a1', '#e0f2fe', '#7dd3fc']],
+        ['table_rows', ['#0f766e', '#ccfbf1', '#5eead4']],
+        ['timeline', ['#0f766e', '#ccfbf1', '#5eead4']],
+        ['schema', ['#7c3aed', '#ede9fe', '#c4b5fd']],
+        ['view_column', ['#475569', '#f3f4f6', '#d1d5db']],
+        ['info', ['#7c3aed', '#ede9fe', '#c4b5fd']],
+        ['undo', ['#475569', '#f1f5f9', '#cbd5e1']],
+        ['redo', ['#475569', '#f1f5f9', '#cbd5e1']],
+        ['add_task', ['#2563eb', '#dbeafe', '#93c5fd']],
+        ['device_hub', ['#7c3aed', '#ede9fe', '#c4b5fd']],
+        ['manage_search', ['#c026d3', '#fae8ff', '#f0abfc']],
+        ['filter_alt_off', ['#ea580c', '#ffedd5', '#fdba74']],
+        ['select_all', ['#2563eb', '#dbeafe', '#93c5fd']],
+        ['deselect', ['#64748b', '#f1f5f9', '#cbd5e1']],
+        ['palette', ['#db2777', '#fce7f3', '#f9a8d4']],
+        ['refresh', ['#0891b2', '#cffafe', '#67e8f9']],
+        ['restart_alt', ['#ea580c', '#ffedd5', '#fdba74']],
+        ['image', ['#0f766e', '#ccfbf1', '#5eead4']],
+        ['upload_file', ['#2563eb', '#dbeafe', '#93c5fd']],
+        ['download', ['#059669', '#d1fae5', '#6ee7b7']],
+        ['delete', ['#dc2626', '#fee2e2', '#fca5a5']],
+        ['content_copy', ['#15803d', '#dcfce7', '#86efac']],
+        ['add', ['#2563eb', '#dbeafe', '#93c5fd']],
+        ['remove', ['#334155', '#e2e8f0', '#cbd5e1']]
+      ]);
+
+      for (const code of document.querySelectorAll('code')) {
+        const label = code.textContent.trim();
+        const iconName = directIcons.has(label) ? label : labelIcons.get(label);
+        if (!iconName) continue;
+        if (code.previousElementSibling && code.previousElementSibling.classList.contains('help-icon')) continue;
+        const icon = document.createElement('span');
+        icon.className = 'help-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = iconName;
+        const palette = iconColors.get(iconName);
+        if (palette) {
+          icon.style.setProperty('--icon-fg', palette[0]);
+          icon.style.setProperty('--icon-bg', palette[1]);
+          icon.style.setProperty('--icon-border', palette[2]);
+        }
+        code.parentNode.insertBefore(icon, code);
+      }
+
+      const pills = Array.from(document.querySelectorAll('#top-nav a.pill'));
+      const sections = pills.map(p => document.getElementById(p.dataset.section)).filter(Boolean);
+
+      const setActive = (id) => {
+        pills.forEach(p => p.classList.toggle('active', p.dataset.section === id));
+      };
+
+      const onScroll = () => {
+        const y = window.scrollY + calcNavOffset();
+        let current = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.offsetTop <= y) current = sec.id;
+        }
+        if (current) setActive(current);
+      };
+
+      function calcNavOffset() {
+        const nav = document.getElementById('top-nav');
+        return (nav?.offsetHeight || 56) + 24;
+      }
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', (e) => {
+          const target = document.getElementById(pill.dataset.section);
+          if (!target) return;
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.scrollY - calcNavOffset() + 8;
+          window.scrollTo({ top, behavior: 'smooth' });
+          history.replaceState(null, '', '#' + pill.dataset.section);
+          setActive(pill.dataset.section);
+        });
+      });
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      if (location.hash) {
+        const id = location.hash.slice(1);
+        if (sections.some(s => s.id === id)) setActive(id);
+      } else {
+        onScroll();
+      }
+    })();
+  </script>
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>

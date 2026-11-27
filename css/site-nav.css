@@ -1,0 +1,285 @@
+/* Unified MoreLogix Global Navigation Bar */
+.mlx-topbar {
+  background: #0c2f5c;
+  color: #e7eef8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  z-index: 9999;
+}
+
+.mlx-topbar * {
+  box-sizing: border-box;
+}
+
+.mlx-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mlx-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mlx-topbar-brand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: block;
+}
+
+.mlx-topbar-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mlx-topbar-nav a {
+  color: #cfe0f5 !important;
+  text-decoration: none !important;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.mlx-topbar-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+}
+
+.mlx-topbar-nav a.mlx-active {
+  background: #1565c0;
+  color: #ffffff !important;
+}
+
+.mlx-topbar-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+@media (max-width: 920px) {
+  .mlx-topbar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mlx-topbar-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0c2f5c;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 10px 16px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .mlx-topbar-nav.mlx-open {
+    display: flex;
+  }
+
+  .mlx-topbar-nav a {
+    padding: 9px 12px;
+  }
+}
+
+/* Shared clean document layout for legal / manual / subpages */
+.mlx-doc-body {
+  margin: 0;
+  background: linear-gradient(165deg, #d5e4f6 0%, #e7eef8 28%, #f4f7fc 62%, #eef3fa 100%);
+  background-attachment: fixed;
+  color: #10233f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mlx-doc-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+.mlx-doc-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mlx-doc-subnav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #c9d7ee;
+  color: #0c2f5c;
+  transition: all 0.15s ease;
+}
+
+.mlx-doc-subnav a:hover,
+.mlx-doc-subnav a.active {
+  background: #1565c0;
+  border-color: #1565c0;
+  color: #ffffff;
+}
+
+.mlx-doc-card {
+  background: #ffffff;
+  border: 1px solid #c9d7ee;
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 12px 32px rgba(12, 47, 92, 0.07);
+}
+
+.mlx-doc-card h1 {
+  color: #0c2f5c;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.mlx-doc-card h2 {
+  color: #0c2f5c;
+  font-size: 1.35rem;
+  margin: 28px 0 10px;
+  padding-top: 16px;
+  border-top: 1px solid #e2eaf6;
+}
+
+.mlx-doc-card h3 {
+  color: #1565c0;
+  font-size: 1.08rem;
+  margin: 20px 0 8px;
+}
+
+.mlx-doc-card p {
+  margin: 0 0 14px;
+  color: #1e3352;
+}
+
+.mlx-doc-card ul, .mlx-doc-card ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+  color: #1e3352;
+}
+
+.mlx-doc-card li {
+  margin-bottom: 6px;
+}
+
+.mlx-doc-card a {
+  color: #1565c0;
+}
+
+.mlx-doc-card pre {
+  background: #f4f7fc;
+  border: 1px solid #c9d7ee;
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #10233f;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mlx-doc-card code {
+  background: #eef4fc;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.92em;
+  color: #0d47a1;
+}
+
+.mlx-doc-card pre code {
+  background: none;
+  padding: 0;
+}
+
+.mlx-doc-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 20px;
+  font-size: 14px;
+}
+
+.mlx-doc-card th, .mlx-doc-card td {
+  border: 1px solid #c9d7ee;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.mlx-doc-card th {
+  background: #edf3fc;
+  color: #0c2f5c;
+  font-weight: 700;
+}
+
+.mlx-doc-footer {
+  max-width: 960px;
+  margin: 28px auto 0;
+  padding: 20px 4px 0;
+  border-top: 1px solid #c9d7ee;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #5b6f8c;
+}
+
+.mlx-doc-footer a {
+  color: #1565c0;
+  text-decoration: none;
+}
+
+.mlx-doc-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .mlx-doc-card {
+    padding: 22px 18px;
+  }
+}

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Manual — Logix Timeliner | MoreLogix</title>
+  <meta name="description" content="Complete User Manual for Logix Timeliner (Interactive Gantt Timeline Assistant &amp; PERT/CPM).">
+  <link rel="icon" href="../assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site-nav.css">
+</head>
+<body class="mlx-doc-body">
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="../index.html">
+        <img src="../assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="../index.html">Home</a>
+        <a href="../simpanel/index.html">SimPanel</a>
+        <a href="../timeliner/index.html" class="mlx-active">Timeliner</a>
+        <a href="../notes/index.html">Logix Notes</a>
+        <a href="../text-editor/index.html">Logix Editor</a>
+        <a href="../visidrive/index.html">visiDrive</a>
+        <a href="../visitune/index.html">visiTune</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="mlx-doc-wrap">
+    <div class="mlx-doc-subnav">
+      <a href="index.html">Overview</a>
+      <a href="app.html">Launch App (v2.0.11)</a>
+      <a href="manual.html" class="active">User Manual</a>
+      <a href="help.html">Quick Help</a>
+    </div>
+    <article class="mlx-doc-card">
+<h1 id="interactive-gantt-timeline-assistant-igta-user-manual">Interactive Gantt Timeline Assistant (IGTA) — User Manual</h1>
+<h2 id="version-2003">Version 2.0.03</h2>
+<p><strong>Document baseline:</strong> verified against <code>Logix Timeliner v2.0.03 work version.html</code></p>
+<p><strong>Quick reference:</strong> <code>help.html</code> (same version)</p>
+<p><strong>Release date:</strong> June 2026</p>
+<p><strong>Publisher:</strong> JD MoreLogix</p>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-executive-abstract">Executive Abstract</a></li>
+<li><a href="#2-whats-new-in-v2003">What&#x27;s New in v2.0.03</a></li>
+<li><a href="#3-application-description">Application Description</a></li>
+<li><a href="#4-interface-architecture">Interface Architecture</a></li>
+<li><a href="#5-tasks--gantt">Tasks &amp; Gantt</a></li>
+<li><a href="#6-pert-diagram--cpm">PERT Diagram &amp; CPM</a></li>
+<li><a href="#7-toolbar-reference">Toolbar Reference</a></li>
+<li><a href="#8-right-click-menus">Right-Click Menus</a></li>
+<li><a href="#9-bar-and-grid-interactions">Bar and Grid Interactions</a></li>
+<li><a href="#10-styling-capabilities">Styling Capabilities</a></li>
+<li><a href="#11-data-save--load">Data, Save &amp; Load</a></li>
+<li><a href="#12-snapshots--export">Snapshots &amp; Export</a></li>
+<li><a href="#13-operational-workflows">Operational Workflows</a></li>
+<li><a href="#14-project-json-structure">Project JSON Structure</a></li>
+<li><a href="#15-xlsx-csv--json-export">XLSX, CSV &amp; JSON Export</a></li>
+<li><a href="#16-dropdown-libraries">Dropdown Libraries</a></li>
+<li><a href="#17-troubleshooting">Troubleshooting</a></li>
+<li><a href="#18-keyboard-shortcuts">Keyboard Shortcuts</a></li>
+<li><a href="#19-best-practices">Best Practices</a></li>
+<li><a href="#20-closing-notes">Closing Notes</a></li>
+<li><a href="#21-detailed-control-walkthroughs">Detailed Control Walkthroughs</a></li>
+</ol>
+<hr>
+<h2 id="1-executive-abstract">1. Executive Abstract</h2>
+<p>Interactive Gantt Timeline Assistant is a dynamic project management visualization platform that combines a structured <strong>task grid</strong>, an interactive <strong>Gantt timeline</strong>, and a <strong>PERT/CPM network diagram</strong> in one workspace. Teams can build schedules, analyze critical-path float, adjust dependencies, and produce presentation-quality PNG snapshots and structured exports (JSON, CSV, XLSX) for governance and reporting.</p>
+<p>The application bridges deep operational planning and executive communication. One JSON project capsule holds tasks, metadata, dependency styling, display settings, and (when set) PERT node positions. The same plan can be edited in the grid, refined on the Gantt, reviewed on the PERT diagram, and exported for stakeholders without manual rework.</p>
+<p>Version 2.0.03 adds flexible <strong>Duration</strong> entry (days, weeks, months) with JSON round-trip, PERT dependency line routing (<strong>Standard</strong> / <strong>Between</strong>), and diagram lock buttons for PERT, Gantt, and Timeline panes. It builds on v2.0.02: independent PERT layout, planned dates on PERT cards, collision-aware dependency routing, improved PERT PNG export, dual-pane layout controls, Excel-style column filtering, a bottom status bar, and dedicated Gantt/PERT toolbars.</p>
+<hr>
+<h2 id="2-whats-new-in-v2003">2. What&#x27;s New in v2.0.03</h2>
+<table><thead><tr><th>Area</th><th>Change</th></tr></thead><tbody>
+<tr><td><strong>Duration column</strong></td><td>Renamed from <strong>Days</strong> to <strong>Duration</strong>; accepts <code>10</code>, <code>10d</code>, <code>3w</code>, <code>1.5m</code> (plain number = days)</td></tr>
+<tr><td><strong>Duration storage</strong></td><td><code>duration</code> = days (number); optional <code>durationInput</code> = display string (e.g. <code>&quot;3w&quot;</code>) saved in JSON</td></tr>
+<tr><td><strong>Duration rules</strong></td><td>1 week = 7 days · 1 month = 30 days; invalid input reverts; editing Start/Finish clears typed unit</td></tr>
+<tr><td><strong>Import / export</strong></td><td><strong>Duration</strong> column in CSV/XLSX/JSON export; import accepts <strong>Duration</strong>, <strong>Days</strong>, or <strong>DUR</strong></td></tr>
+<tr><td><strong>JSON schema</strong></td><td>New saves use <code>schemaVersion: &quot;2.0.03-capsule&quot;</code>; older <code>2.0-capsule</code> files still load</td></tr>
+<tr><td><strong>PERT line routing</strong></td><td>Toolbar toggle <strong>Standard</strong> / <strong>Between</strong>; status bar shows active mode</td></tr>
+<tr><td><strong>Between mode</strong></td><td>Routes lines through row/column gaps; click again to re-spread; Shift+click toggles debug log</td></tr>
+<tr><td><strong>Diagram locks</strong></td><td><strong>Lock PERT</strong>, <strong>Lock Gantt</strong>, <strong>Lock Timeline</strong> — freeze diagram edits; saved in <code>displaySettings.diagramLocks</code></td></tr>
+<tr><td><strong>Version</strong></td><td>App toolbar shows <strong>v2.0.03</strong></td></tr>
+</tbody></table>
+<h3 id="carried-forward-from-v2002">Carried forward from v2.0.02</h3>
+<table><thead><tr><th>Area</th><th>Change</th></tr></thead><tbody>
+<tr><td><strong>PERT pane</strong></td><td>Full network diagram with CPM calculations, manual layout, lanes, arrange modes</td></tr>
+<tr><td><strong>Gantt ↔ PERT</strong></td><td>Schedule edits do <strong>not</strong> reset or move PERT node positions (<code>pertX</code> / <code>pertY</code> preserved)</td></tr>
+<tr><td><strong>PERT cards</strong></td><td><strong>PS</strong> / <strong>PE</strong> (planned start/end from Gantt) on all card sizes including Min mode</td></tr>
+<tr><td><strong>PERT lines</strong></td><td>Orthogonal routing that avoids passing through nodes</td></tr>
+<tr><td><strong>PERT export</strong></td><td>PNG snapshot via Snapshot → PERT; card text clipping fix (#100018)</td></tr>
+<tr><td><strong>Layout</strong></td><td>Gantt + PERT pane toggles, resizable splitter, horizontal scrollbars inside Gantt pane only</td></tr>
+<tr><td><strong>Gantt toolbar</strong></td><td>In-pane toolbar: Add, Duplicate, Select All/None, Find, Clear Filters, scope, zoom</td></tr>
+<tr><td><strong>Filtering</strong></td><td>Excel-style per-column filters with checklist + &quot;contains&quot; text search</td></tr>
+<tr><td><strong>Status bar</strong></td><td>Line count, selection, columns, zoom, filter state at bottom of workspace</td></tr>
+</tbody></table>
+<hr>
+<h2 id="3-application-description">3. Application Description</h2>
+<p>IGTA is designed for environments where schedules change frequently but must still be explained clearly. It provides:</p>
+<ul>
+<li>Editable task grid with inline fields, dropdown libraries, and column visibility control</li>
+<li>Interactive Gantt with drag, resize, vertical reorder, and link creation</li>
+<li>Timeline view for roadmap-style communication using TL ROW lanes</li>
+<li>PERT diagram with early/late dates, slack, critical-path highlighting, and manual node placement</li>
+<li>Bulk task operations, summary/WBS hierarchy, milestones, and dependency automation</li>
+<li>Context-aware styling for bars, labels, and dependency lines</li>
+<li>Multi-format import/export and PNG snapshots</li>
+</ul>
+<p>The structured JSON capsule preserves both business data and working context (columns, zoom, window scope, date format). PERT coordinates are stored per task when nodes have been placed or arranged, so diagram layout survives save/reload.</p>
+<hr>
+<h2 id="4-interface-architecture">4. Interface Architecture</h2>
+<p>IGTA contains these working layers:</p>
+<table><thead><tr><th>Layer</th><th>Description</th></tr></thead><tbody>
+<tr><td><strong>Top toolbar</strong></td><td>Project, View (pane toggles, columns), Project Info, Date Format, Tasks, Data, Snapshots, Undo</td></tr>
+<tr><td><strong>Toolbar / workspace splitter</strong></td><td>Drag to resize toolbar vs planning area; Workspace Max / Reset / Toolbar Max</td></tr>
+<tr><td><strong>Gantt pane</strong></td><td>Gantt Diagram Tools toolbar + task grid + timeline canvas + horizontal scrollbars</td></tr>
+<tr><td><strong>Gantt / PERT splitter</strong></td><td>Drag to resize; PERT Max / 50/50 / Gantt Max; double-click for 50/50</td></tr>
+<tr><td><strong>PERT pane</strong></td><td>PERT Diagram Tools toolbar + network canvas with nodes and dependency lines</td></tr>
+<tr><td><strong>Status bar</strong></td><td>Lines, selection, columns, zoom, filter state</td></tr>
+<tr><td><strong>Context menus</strong></td><td>Right-click on task bars, PERT nodes, and dependency lines</td></tr>
+</tbody></table>
+<p>At least one of <strong>Gantt</strong> or <strong>PERT</strong> panes must remain visible (View group toggles).</p>
+<hr>
+<h2 id="5-tasks-gantt">5. Tasks &amp; Gantt</h2>
+<h3 id="51-task-grid-columns">5.1 Task Grid Columns</h3>
+<table><thead><tr><th>Column</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><strong>TL ROW</strong></td><td>Timeline lane row (Timeline view only); show/hide via checkbox</td></tr>
+<tr><td><strong>ID</strong></td><td>Display / WBS-style task number</td></tr>
+<tr><td><strong>Task Name</strong></td><td>Task title; double-click to edit</td></tr>
+<tr><td><strong>Bucket</strong></td><td>Phase or stream grouping (dropdown library)</td></tr>
+<tr><td><strong>Status</strong></td><td>Workflow state (dropdown library)</td></tr>
+<tr><td><strong>Priority</strong></td><td>Urgency (dropdown library)</td></tr>
+<tr><td><strong>Start / Finish</strong></td><td>Planned dates; calendar popup with <strong>Today</strong> and cancel <strong>X</strong></td></tr>
+<tr><td><strong>Pred</strong></td><td>Predecessor list with optional type and lag/lead (e.g. <code>3FS+2d</code>)</td></tr>
+<tr><td><strong>Duration</strong></td><td>Task length; accepts <code>10</code>, <code>10d</code>, <code>3w</code>, <code>1.5m</code> (plain number = days). Editing Duration updates Finish from Start.</td></tr>
+<tr><td><strong>%</strong></td><td>Percent complete</td></tr>
+<tr><td><strong>Assignee / Resources</strong></td><td>People and resource tags (dropdown libraries)</td></tr>
+<tr><td><strong>Notes / Link</strong></td><td>Free text and URL</td></tr>
+</tbody></table>
+<p>Status, Priority, and % columns use colored backgrounds for quick scanning.</p>
+<h3 id="52-duration-entry-v2003">5.2 Duration Entry (v2.0.03)</h3>
+<p>The <strong>Duration</strong> column replaces the former <strong>Days</strong> column. You can type durations in several formats:</p>
+<table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>10</code> or <code>10d</code></td><td>10 days</td></tr>
+<tr><td><code>3w</code></td><td>3 weeks (21 days)</td></tr>
+<tr><td><code>1.5m</code></td><td>1.5 months (45 days)</td></tr>
+</tbody></table>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>Internally, duration is stored as <strong>days</strong> (number) in <code>task.duration</code>.</li>
+<li>When you use a unit suffix, the display string is stored in <code>task.durationInput</code> (e.g. <code>&quot;3w&quot;</code>) and round-trips through Save / Load.</li>
+<li>Editing <strong>Start</strong> or <strong>Finish</strong> recalculates duration in days and clears <code>durationInput</code>.</li>
+<li>Invalid values revert on blur with a red highlight.</li>
+<li><strong>Mark Milestone</strong> sets duration to zero.</li>
+</ul>
+<p>Import and export accept column headers <strong>Duration</strong>, <strong>Days</strong>, or <strong>DUR</strong>. JSON capsule files store both <code>duration</code> and optional <code>durationInput</code> per task.</p>
+<h3 id="53-gantt-diagram-toolbar">5.3 Gantt Diagram Toolbar</h3>
+<p>Shown above the task grid when the Gantt pane is visible:</p>
+<table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+<tr><td>Undo / Redo</td><td>Ctrl+Z / Ctrl+Y</td></tr>
+<tr><td>Add New</td><td>Create task row</td></tr>
+<tr><td>Duplicate</td><td>Copy selected task(s)</td></tr>
+<tr><td>All / None</td><td>Select all visible / clear selection</td></tr>
+<tr><td>Find</td><td>Search name/notes and select matches</td></tr>
+<tr><td>Clear Filters</td><td>Remove all active column filters</td></tr>
+<tr><td>Apply</td><td>Apply default timeline row layout (milestones → row 1, tasks → row 2 in Timeline view)</td></tr>
+<tr><td>START / END + Scope Auto</td><td>Visible date window</td></tr>
+<tr><td>Day … Year</td><td>Timeline scale</td></tr>
+<tr><td>Auto View</td><td>Fit scale to window</td></tr>
+<tr><td>Zoom − / +</td><td>Cell width</td></tr>
+<tr><td>Reveal / Collapse / L1 L2 L3</td><td>Summary outline controls</td></tr>
+</tbody></table>
+<h3 id="54-chart-views">5.4 Chart Views</h3>
+<ul>
+<li><strong>Gantt</strong> — one task per row; full scheduling and dependency editing</li>
+<li><strong>Timeline</strong> — roadmap layout; uses <strong>TL ROW</strong> for lane placement; milestone labels above icons</li>
+</ul>
+<p>Switch via the chart toggle in the main toolbar View group.</p>
+<h3 id="55-column-filtering">5.5 Column Filtering</h3>
+<ol>
+<li>Click the filter icon on any column header.</li>
+<li>Use <strong>Search values…</strong> to narrow the checklist.</li>
+<li>Use <strong>Filter text (contains)…</strong> for case-insensitive partial match on that column.</li>
+<li>Active filters show a highlighted badge on the header.</li>
+<li>Status bar shows <code>Filter: Active (N columns) | Showing X of Y rows</code>.</li>
+<li>Clear all via Gantt toolbar <strong>Clear Filters</strong> or by resetting each column.</li>
+</ol>
+<p>Multiple column filters combine with AND logic.</p>
+<h3 id="56-horizontal-scrollbars">5.6 Horizontal Scrollbars</h3>
+<p>Task list and Gantt timeline each have a dedicated horizontal scrollbar at the <strong>bottom of the Gantt pane</strong> (not below the PERT pane). They stay synchronized with grid and timeline content.</p>
+<h3 id="57-status-bar">5.7 Status Bar</h3>
+<p>Bottom of workspace shows:</p>
+<ul>
+<li><strong>lines:</strong> total task count</li>
+<li><strong>Selected:</strong> count of selected tasks</li>
+<li><strong>Columns:</strong> visible data column count</li>
+<li><strong>Zoom:</strong> current Gantt cell width</li>
+<li><strong>Filter:</strong> Active (with column count and row ratio) or Off</li>
+<li><strong>PERT Lines:</strong> Standard or Between (when PERT pane is visible; v2.0.03)</li>
+</ul>
+<h3 id="58-main-toolbar-tasks-group">5.8 Main Toolbar — Tasks Group</h3>
+<table><thead><tr><th>Button</th><th>Action</th></tr></thead><tbody>
+<tr><td>Insert Sibling Above / Below</td><td>Same outline level as first selected task</td></tr>
+<tr><td>Insert Subtask</td><td>Child under first selected task</td></tr>
+<tr><td>Indent / Outdent</td><td>Change hierarchy depth</td></tr>
+<tr><td>Make Summary</td><td>MS Project-style summary from selection</td></tr>
+<tr><td>Renumber</td><td>Rebuild WBS display IDs (1, 1.1, 1.1.1)</td></tr>
+<tr><td>Move Up / Down</td><td>Move selected group in list</td></tr>
+<tr><td>Duplicate / Delete</td><td>Bulk copy or remove</td></tr>
+<tr><td>Auto Link</td><td>Chain selected tasks in order</td></tr>
+<tr><td>Auto Spreading</td><td>Sequence selected tasks in time without overlap</td></tr>
+<tr><td>Reschedule Selected / All</td><td>Apply typed dependencies (FS/SS/FF/SF + lag/lead)</td></tr>
+<tr><td>Shift Pack</td><td>Move tasks 2..N after first selected, preserving spacing</td></tr>
+<tr><td>Unlink Selected</td><td>Remove links among selection</td></tr>
+<tr><td>Bulk Status / Priority</td><td>One value for all selected</td></tr>
+<tr><td>0% … 100%</td><td>Quick progress presets</td></tr>
+<tr><td>Mark Milestone</td><td>Zero-duration checkpoints</td></tr>
+<tr><td>Lock</td><td>Prevent Gantt drag/resize</td></tr>
+<tr><td>Clear Formatting</td><td>Reset label styles</td></tr>
+<tr><td>Split Task</td><td>Divide into phases</td></tr>
+<tr><td>Summary % Toggle</td><td>Rollup vs manual parent percent</td></tr>
+<tr><td>Find Select</td><td>Search and select (also on Gantt toolbar)</td></tr>
+</tbody></table>
+<h3 id="59-gantt-pert-independence">5.9 Gantt ↔ PERT Independence</h3>
+<p>Moving, resizing, or editing Gantt dates <strong>does not</strong> move PERT nodes. Layout coordinates (<code>pertX</code>, <code>pertY</code>) change only when you:</p>
+<ul>
+<li>Drag nodes on the PERT canvas</li>
+<li>Use PERT <strong>Apply</strong> / <strong>Arrange Sel</strong></li>
+<li>Toggle <strong>Lanes</strong> (full re-layout)</li>
+<li>Choose <strong>Reset Node Position</strong> on a node</li>
+</ul>
+<p>This keeps the network diagram stable while you refine the schedule.</p>
+<hr>
+<h2 id="6-pert-diagram-cpm">6. PERT Diagram &amp; CPM</h2>
+<h3 id="61-purpose">6.1 Purpose</h3>
+<p>The PERT pane shows each task as a <strong>node</strong> (card) connected by <strong>dependency arrows</strong>. The app runs <strong>Critical Path Method (CPM)</strong> calculations from your Gantt dates and dependency logic. Tasks and links with <strong>zero slack</strong> are highlighted as critical (red).</p>
+<h3 id="62-pert-toolbar">6.2 PERT Toolbar</h3>
+<table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+<tr><td>Undo / Redo</td><td>Same undo stack as Gantt</td></tr>
+<tr><td>Add New</td><td>New task node on canvas</td></tr>
+<tr><td>Duplicate</td><td>Copy selected node(s) with offset</td></tr>
+<tr><td>Apply</td><td>Re-apply current arrange mode (all nodes, or selection if 2+)</td></tr>
+<tr><td>Arrange Sel</td><td>Auto-arrange selected node(s) only</td></tr>
+<tr><td>Lanes On/Off</td><td>Show/hide bucket lane headers (toggle re-layouts all)</td></tr>
+<tr><td>Delete Link</td><td>Remove selected dependency line</td></tr>
+<tr><td>Color / Delete</td><td>Style or remove selected node(s)</td></tr>
+<tr><td><strong>Standard</strong> / <strong>Between</strong></td><td>Dependency line routing mode (v2.0.03). <strong>Between</strong> spreads lines through gaps; Shift+click <strong>Between</strong> toggles debug log</td></tr>
+<tr><td><strong>Lock PERT</strong></td><td>Freeze node drag and link edits on the PERT canvas (v2.0.03); saved in project JSON</td></tr>
+</tbody></table>
+<p><strong>Arrange modes:</strong> Horiz (level columns), Vert (level rows), Dense (wrapped rows), Straight (single row).</p>
+<p><strong>Block display:</strong> Min (compact), Std (standard), Max (full CPM detail).</p>
+<p><strong>Zoom:</strong> 50%–150%; reset to 100%. Zoom is view-only (not saved in JSON).</p>
+<p><strong>Diagram lock (v2.0.03):</strong> Separate from per-task <strong>Lock</strong> in the Tasks toolbar. <strong>Lock PERT</strong>, <strong>Lock Gantt</strong>, and <strong>Lock Timeline</strong> buttons freeze diagram editing on that pane while the task grid remains editable. Lock state is stored in <code>displaySettings.diagramLocks</code> and restores on Save / Load.</p>
+<h3 id="63-node-label-reference">6.3 Node Label Reference</h3>
+<table><thead><tr><th>Label</th><th>Meaning</th><th>Source</th></tr></thead><tbody>
+<tr><td><strong>PS</strong></td><td>Planned Start</td><td>Gantt <code>Start</code></td></tr>
+<tr><td><strong>PE</strong></td><td>Planned End</td><td>Gantt <code>Finish</code></td></tr>
+<tr><td><strong>ES</strong></td><td>Early Start</td><td>CPM forward pass</td></tr>
+<tr><td><strong>EF</strong></td><td>Early Finish</td><td>CPM forward pass</td></tr>
+<tr><td><strong>LS</strong></td><td>Late Start</td><td>CPM backward pass (Max mode)</td></tr>
+<tr><td><strong>LF</strong></td><td>Late Finish</td><td>CPM backward pass (Max mode)</td></tr>
+<tr><td><strong>DUR</strong></td><td>Duration</td><td>Task — same formats as grid <strong>Duration</strong> column</td></tr>
+<tr><td><strong>SLK</strong></td><td>Slack / float</td><td>0 = critical</td></tr>
+</tbody></table>
+<p><strong>Min card:</strong> <code>#ID</code>, name, PS, PE</p>
+<p><strong>Std card:</strong> header + PS/PE, ES/EF, DUR/SLK</p>
+<p><strong>Max card:</strong> header + PS/PE, ES/EF, LS/LF, DUR/SLK</p>
+<h3 id="64-pert-interactions">6.4 PERT Interactions</h3>
+<p><strong>Selection &amp; drag</strong></p>
+<ul>
+<li><strong>Grab cursor</strong> on nodes — drag header or body to move</li>
+<li>Ctrl/Cmd+click multi-select; Shift+click range select</li>
+<li>Marquee: drag on empty canvas to select multiple nodes</li>
+<li>Single task selection syncs with task grid</li>
+</ul>
+<p><strong>Dependencies</strong></p>
+<ul>
+<li>Drag from a node&#x27;s <strong>connection port</strong> to another node to add a predecessor link</li>
+<li>Click line to select; right-click for type, lag/lead, style, color, remove</li>
+<li>Lines route orthogonally through gaps; toggle <strong>Standard</strong> / <strong>Between</strong> on the PERT toolbar (v2.0.03)</li>
+</ul>
+<p><strong>Lanes (when On)</strong></p>
+<ul>
+<li>Left headers show bucket names</li>
+<li>Drag lane header to reorder buckets</li>
+<li><strong>+ Task</strong> on a lane creates a task in that bucket</li>
+</ul>
+<p><strong>Canvas</strong></p>
+<ul>
+<li>Crosshair on empty area; marquee selection</li>
+<li>Scroll and zoom to navigate large diagrams</li>
+</ul>
+<h3 id="65-pert-right-click-menu-node">6.5 PERT Right-Click Menu (Node)</h3>
+<ul>
+<li>Edit name, change bucket</li>
+<li>Add/remove predecessors, link from other selected nodes</li>
+<li><strong>Reset Node Position</strong> — clears saved layout for that node</li>
+<li>Duplicate, Delete</li>
+<li>DATA and STYLE tabs (same as Gantt task bar menu)</li>
+</ul>
+<h3 id="66-pert-snapshot-export">6.6 PERT Snapshot Export</h3>
+<ul>
+<li>Main toolbar <strong>Snapshot → PERT</strong> exports full PERT canvas to <strong>PNG</strong></li>
+<li>Captures nodes and lines at current zoom</li>
+<li>v2.0.02: card body text (PS/PE, ES/EF, DUR/SLK) exports without clipping</li>
+</ul>
+<h3 id="67-pert-data-saved-vs-not-saved">6.7 PERT Data — Saved vs Not Saved</h3>
+<table><thead><tr><th>Saved in project JSON</th><th>UI only (not in JSON)</th></tr></thead><tbody>
+<tr><td>Tasks, dates, dependencies, <code>duration</code>, <code>durationInput</code></td><td>PERT zoom</td></tr>
+<tr><td>Dependency line styling</td><td>Lanes on/off</td></tr>
+<tr><td><code>pertX</code>, <code>pertY</code> per task (when set)</td><td>Card mode Min/Std/Max</td></tr>
+<tr><td>Bucket, color, all task fields</td><td>Arrange mode</td></tr>
+<tr><td><code>displaySettings.diagramLocks</code>, <code>displaySettings.pertLineRouting</code></td><td>Pane split ratio, pane visibility</td></tr>
+</tbody></table>
+<p>On first open of PERT, missing coordinates are computed once and stored so later Gantt edits do not relayout nodes.</p>
+<hr>
+<h2 id="7-toolbar-reference">7. Toolbar Reference</h2>
+<h3 id="71-project-group">7.1 Project Group</h3>
+<ul>
+<li><strong>New</strong> — fresh project (confirmation if needed)</li>
+<li><strong>Load</strong> — project capsule JSON</li>
+<li><strong>Save / Save As</strong> — download capsule (<code>schemaVersion: 2.0.03-capsule</code>; older <code>2.0-capsule</code> still loads)</li>
+<li><strong>Demo</strong> — sample project (warns if unsaved work)</li>
+<li><strong>Recent (N)</strong> — up to 10 local entries; Clear All Recent</li>
+<li><strong>?</strong> — opens <code>help.html</code></li>
+</ul>
+<h3 id="72-view-group">7.2 View Group</h3>
+<ul>
+<li><strong>Gantt / PERT</strong> pane toggles</li>
+<li><strong>Columns (N)</strong> — show/hide grid columns</li>
+<li>Chart: <strong>Gantt / Timeline</strong></li>
+<li><strong>Day, Week, Month, Quarter, Year</strong> + <strong>Auto View</strong></li>
+<li>Zoom <strong>− / +</strong></li>
+</ul>
+<h3 id="73-window-scope-date-format">7.3 Window Scope &amp; Date Format</h3>
+<ul>
+<li><strong>START / END</strong> — visible timeline bounds</li>
+<li><strong>AUTO</strong> (scope) — fit to task date span</li>
+<li>Date formats: <code>dd/mm/yyyy</code>, <code>mm/dd/yyyy</code>, <code>yyyy-mm-dd</code>, and abbreviated-month variants</li>
+</ul>
+<h3 id="74-project-information">7.4 Project Information</h3>
+<p>Project Name, Description, Manager, Client, Start Date, Budget, Status, Tags, metadata summary (ID, Created, Last Modified, Task Count).</p>
+<p>Changing <strong>Project Start Date</strong> shifts all task dates by the calculated delta.</p>
+<h3 id="75-data-group">7.5 Data Group</h3>
+<p>Import: JSON, CSV, XLSX</p>
+<p>Export: JSON, CSV, XLSX</p>
+<h3 id="76-snapshot-group">7.6 Snapshot Group</h3>
+<ul>
+<li><strong>Complete</strong> — task grid + Gantt → PNG</li>
+<li><strong>Gantt</strong> — timeline only → PNG</li>
+<li><strong>PERT</strong> — PERT diagram → PNG (when PERT pane visible)</li>
+</ul>
+<hr>
+<h2 id="8-right-click-menus">8. Right-Click Menus</h2>
+<h3 id="81-task-bar-gantt-data-tab">8.1 Task Bar (Gantt) — DATA Tab</h3>
+<p>Insert Above / Below, Insert Subtask, Duplicate, Up / Down, Progress 0–100%, Delete Task.</p>
+<h3 id="82-task-bar-style-tab">8.2 Task Bar — STYLE Tab</h3>
+<p>Label position (Above, Left, Inside, Right, Below), Bold, Italic, Font family/size, Label color, Bar color.</p>
+<p>Bulk rule: if multiple tasks selected, actions apply to the set.</p>
+<h3 id="83-dependency-line-gantt-or-pert">8.3 Dependency Line (Gantt or PERT)</h3>
+<ul>
+<li>Type: FS, SS, FF, SF</li>
+<li>Lag / lead days</li>
+<li>Style: Solid, Dashed, Dotted</li>
+<li>Thickness and color</li>
+<li>Remove Connection</li>
+</ul>
+<h3 id="84-pert-node">8.4 PERT Node</h3>
+<p>See <a href="#65-pert-right-click-menu-node">§6.5</a>.</p>
+<hr>
+<h2 id="9-bar-and-grid-interactions">9. Bar and Grid Interactions</h2>
+<table><thead><tr><th>Interaction</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>Click bar</td><td>Select task; Ctrl/Cmd for multi-select</td></tr>
+<tr><td>Drag bar center</td><td>Move in time (keeps duration); locked tasks blocked</td></tr>
+<tr><td>Drag left/right edge</td><td>Resize start or finish; works on <strong>first click</strong></td></tr>
+<tr><td>Drag bar vertically</td><td>Reorder rows (drop line preview)</td></tr>
+<tr><td>Multi-select drag</td><td>Entire selected group moves together</td></tr>
+<tr><td>Drag link dot</td><td>Create dependency to target task</td></tr>
+<tr><td>Drag row handle</td><td>Reorder from task list</td></tr>
+<tr><td>Double-click cell</td><td>Inline edit (name, notes, dates, duration)</td></tr>
+<tr><td>Right-click bar</td><td>Context menu DATA / STYLE</td></tr>
+</tbody></table>
+<p><strong>Locked tasks:</strong> no accidental Gantt drag/resize; unlock for intentional edits.</p>
+<p><strong>Undo/Redo</strong> restores drag and resize immediately if needed.</p>
+<hr>
+<h2 id="10-styling-capabilities">10. Styling Capabilities</h2>
+<h3 id="101-task-labels">10.1 Task Labels</h3>
+<ul>
+<li><strong>Label position</strong> — avoid overlap at current zoom</li>
+<li><strong>Bold / Italic</strong> — emphasize milestones and gates</li>
+<li><strong>Font family / size</strong> — tune for snapshots vs dense plans</li>
+<li><strong>Label color</strong> — Auto, White, or Black for contrast on bar color</li>
+</ul>
+<h3 id="102-bars">10.2 Bars</h3>
+<ul>
+<li><strong>Bar color</strong> — phase, team, or risk coding</li>
+<li><strong>Clear Formatting</strong> — reset selected tasks to defaults</li>
+</ul>
+<h3 id="103-dependency-lines">10.3 Dependency Lines</h3>
+<ul>
+<li><strong>Style</strong> — solid for hard dependencies, dotted for soft links</li>
+<li><strong>Thickness</strong> — emphasize critical path</li>
+<li><strong>Color</strong> — consistent legend across Gantt and PERT</li>
+</ul>
+<hr>
+<h2 id="11-data-save-load">11. Data, Save &amp; Load</h2>
+<h3 id="111-save-philosophy">11.1 Save Philosophy</h3>
+<p><strong>Save</strong> and <strong>Save As</strong> write a full project capsule:</p>
+<ul>
+<li><code>schemaVersion: &quot;2.0.03-capsule&quot;</code> (v2.0.03+ saves; <code>&quot;2.0-capsule&quot;</code> still loads)</li>
+<li><code>projectMetadata</code> (name, dates, governance fields)</li>
+<li><code>tasks[]</code> including <code>duration</code>, optional <code>durationInput</code>, and optional <code>pertX</code>, <code>pertY</code></li>
+<li><code>&quot;dependency lines&quot;</code></li>
+<li><code>displaySettings</code> (columns, zoom, window, date format, etc.)</li>
+<li><code>definitions.selectionLibraries</code></li>
+<li>Legacy <code>customFields</code> compatibility mirror</li>
+</ul>
+<h3 id="112-load-behavior">11.2 Load Behavior</h3>
+<p>Supports full capsule, compatibility fields, and legacy task-array JSON. After load, auto-arrange view may run to fit dates; PERT coordinates restore from file when present.</p>
+<h3 id="113-recent-projects">11.3 Recent Projects</h3>
+<ul>
+<li>Stored in browser <code>localStorage</code> (up to 10 entries)</li>
+<li>Payload may cache by project ID</li>
+<li>If storage cleared, reload from saved JSON file</li>
+</ul>
+<hr>
+<h2 id="12-snapshots-export">12. Snapshots &amp; Export</h2>
+<h3 id="121-png-snapshots">12.1 PNG Snapshots</h3>
+<table><thead><tr><th>Mode</th><th>Content</th><th>Use case</th></tr></thead><tbody>
+<tr><td>Complete</td><td>Grid + Gantt</td><td>Full planning screenshot</td></tr>
+<tr><td>Gantt</td><td>Timeline only</td><td>Compact schedule visual</td></tr>
+<tr><td>PERT</td><td>Network diagram</td><td>Critical-path review, architecture slides</td></tr>
+</tbody></table>
+<p>Exports use html2canvas with export-mode fixes for readable text.</p>
+<h3 id="122-structured-export">12.2 Structured Export</h3>
+<ul>
+<li><strong>JSON (Export)</strong> — project metadata, task rows, dependency lines (includes <strong>Duration</strong> column)</li>
+<li><strong>CSV</strong> — task table only</li>
+<li><strong>XLSX</strong> — ProjectData, TasksData, DependencyLines sheets</li>
+</ul>
+<hr>
+<h2 id="13-operational-workflows">13. Operational Workflows</h2>
+<h3 id="131-new-project-baseline">13.1 New Project Baseline</h3>
+<ol>
+<li>Click <strong>New</strong> → confirm if prompted.</li>
+<li>Open <strong>Project Information</strong> → set name, manager, start date.</li>
+<li>Add tasks, milestones, dependencies.</li>
+<li><strong>Save</strong> capsule JSON.</li>
+</ol>
+<h3 id="132-build-gantt-schedule">13.2 Build Gantt Schedule</h3>
+<ol>
+<li>Enter or import tasks.</li>
+<li>Set dates, duration, predecessors.</li>
+<li><strong>Auto Link</strong> or drag link dots.</li>
+<li><strong>Reschedule</strong> to honor FS/SS/FF/SF rules.</li>
+<li>Drag bars to fine-tune; lock baseline tasks when stable.</li>
+</ol>
+<h3 id="133-layout-pert-diagram">13.3 Layout PERT Diagram</h3>
+<ol>
+<li>Enable <strong>PERT</strong> pane (View group).</li>
+<li>Choose <strong>Arrange</strong> mode and <strong>Block</strong> size.</li>
+<li>Drag nodes for presentation layout.</li>
+<li>Toggle <strong>Lanes</strong> if using buckets.</li>
+<li><strong>Save</strong> — <code>pertX</code>/<code>pertY</code> persist in JSON.</li>
+</ol>
+<h3 id="134-critical-path-review">13.4 Critical-Path Review</h3>
+<ol>
+<li>Set PERT block to <strong>Max</strong> for LS/LF/SLK.</li>
+<li>Identify red critical nodes and links (slack = 0).</li>
+<li>Compare <strong>PS/PE</strong> (planned) vs <strong>ES/EF</strong> (calculated) for date risk.</li>
+<li>Export <strong>PERT</strong> PNG for review meeting.</li>
+</ol>
+<h3 id="135-communicate-to-stakeholders">13.5 Communicate to Stakeholders</h3>
+<ol>
+<li>Filter columns / collapse outline to leadership level (L1/L2).</li>
+<li>Switch to <strong>Timeline</strong> view for roadmap if appropriate.</li>
+<li>Export <strong>Complete</strong>, <strong>Gantt</strong>, or <strong>PERT</strong> PNG.</li>
+<li>Export <strong>XLSX</strong> for PMO records.</li>
+</ol>
+<h3 id="136-shift-project-start-date">13.6 Shift Project Start Date</h3>
+<ol>
+<li>Project Information → change <strong>Project Start Date</strong>.</li>
+<li>All task dates shift by delta; window scope adjusts.</li>
+<li>PERT node <strong>positions</strong> unchanged; PS/PE labels update from Gantt dates.</li>
+<li>Save updated capsule.</li>
+</ol>
+<hr>
+<h2 id="14-project-json-structure">14. Project JSON Structure</h2>
+<h3 id="141-root-structure">14.1 Root Structure</h3>
+<pre><code>{
+  &quot;schemaVersion&quot;: &quot;2.0.03-capsule&quot;,
+  &quot;projectMetadata&quot;: { &quot;...&quot;: &quot;...&quot; },
+  &quot;definitions&quot;: {
+    &quot;selectionLibraries&quot;: { &quot;...&quot;: &quot;...&quot; }
+  },
+  &quot;tasks&quot;: [ { &quot;...&quot;: &quot;...&quot; } ],
+  &quot;dependency lines&quot;: [ { &quot;...&quot;: &quot;...&quot; } ],
+  &quot;displaySettings&quot;: { &quot;...&quot;: &quot;...&quot; },
+  &quot;customFields&quot;: {
+    &quot;colWidths&quot;: { &quot;NAME&quot;: 130 },
+    &quot;colOrder&quot;: [&quot;HANDLE&quot;, &quot;ID&quot;, &quot;NAME&quot;],
+    &quot;visibleColumns&quot;: [&quot;HANDLE&quot;, &quot;ID&quot;, &quot;NAME&quot;]
+  }
+}</code></pre>
+<h3 id="142-projectmetadata-fields">14.2 projectMetadata Fields</h3>
+<table><thead><tr><th>Field</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>projectId</code></td><td>Unique identifier</td></tr>
+<tr><td><code>projectName</code></td><td>Display name</td></tr>
+<tr><td><code>description</code>, <code>projectManager</code>, <code>client</code></td><td>Governance text</td></tr>
+<tr><td><code>projectStartDate</code></td><td>ISO-style stored date</td></tr>
+<tr><td><code>createdDate</code>, <code>lastModified</code></td><td>Timestamps</td></tr>
+<tr><td><code>status</code>, <code>budget</code>, <code>tags[]</code></td><td>Optional governance</td></tr>
+<tr><td><code>appVersion</code></td><td>Optional; may appear in older v2.0.02 saves</td></tr>
+</tbody></table>
+<h3 id="143-tasks-core-fields">14.3 tasks[] — Core Fields</h3>
+<table><thead><tr><th>Field</th><th>Notes</th></tr></thead><tbody>
+<tr><td><code>id</code>, <code>displayId</code></td><td>Internal and display identifiers</td></tr>
+<tr><td><code>name</code>, <code>bucket</code>, <code>status</code>, <code>priority</code></td><td>Planning attributes</td></tr>
+<tr><td><code>start</code>, <code>end</code>, <code>duration</code></td><td>Schedule (ISO dates in file); <code>duration</code> is always days (number)</td></tr>
+<tr><td><code>durationInput</code></td><td>Optional display string (e.g. <code>&quot;3w&quot;</code>, <code>&quot;1.5m&quot;</code>) — v2.0.03+</td></tr>
+<tr><td><code>type</code></td><td><code>task</code> or <code>milestone</code></td></tr>
+<tr><td><code>dependencies[]</code></td><td>Predecessor displayId tokens</td></tr>
+<tr><td><code>percent</code>, <code>assignee</code>, <code>resources</code>, <code>notes</code>, <code>link</code></td><td>Execution metadata</td></tr>
+<tr><td><code>color</code>, <code>labelPos</code>, <code>bold</code>, <code>italic</code>, <code>fontFamily</code>, <code>fontSize</code></td><td>Style</td></tr>
+<tr><td><code>indentLevel</code>, <code>collapsed</code>, <code>locked</code></td><td>Outline behavior</td></tr>
+<tr><td><code>timelineRow</code>, <code>timelineHidden</code></td><td>Timeline view lanes</td></tr>
+<tr><td><strong><code>pertX</code>, <code>pertY</code></strong></td><td><strong>PERT canvas position (optional, v2.0+)</strong></td></tr>
+</tbody></table>
+<p>Example task with PERT layout:</p>
+<pre><code>{
+  &quot;id&quot;: &quot;3&quot;,
+  &quot;displayId&quot;: &quot;3&quot;,
+  &quot;name&quot;: &quot;Design&quot;,
+  &quot;start&quot;: &quot;2026-02-01T00:00:00.000Z&quot;,
+  &quot;end&quot;: &quot;2026-02-13T00:00:00.000Z&quot;,
+  &quot;duration&quot;: 21,
+  &quot;durationInput&quot;: &quot;3w&quot;,
+  &quot;dependencies&quot;: [&quot;2&quot;],
+  &quot;pertX&quot;: 464,
+  &quot;pertY&quot;: 70
+}</code></pre>
+<h3 id="144-dependency-lines">14.4 dependency lines[]</h3>
+<pre><code>{
+  &quot;id&quot;: &quot;dep-2-3-1772487150913&quot;,
+  &quot;fromId&quot;: &quot;2&quot;,
+  &quot;toId&quot;: &quot;3&quot;,
+  &quot;color&quot;: &quot;#64748b&quot;,
+  &quot;thickness&quot;: 2,
+  &quot;style&quot;: &quot;solid&quot;
+}</code></pre>
+<p><code>fromId</code> / <code>toId</code> reference task <code>displayId</code> values.</p>
+<h3 id="145-displaysettings">14.5 displaySettings</h3>
+<p>Restores workspace: column widths/order/visibility, view mode, zoom, window start/end, sidebar width, date format, bucket/status/priority/assignee/resource option lists, column filter state, <strong><code>diagramLocks</code></strong> (PERT/Gantt/Timeline), and <strong><code>pertLineRouting</code></strong> (<code>standard</code> or <code>between</code>) where applicable.</p>
+<h3 id="146-compatibility">14.6 Compatibility</h3>
+<ul>
+<li>Loader accepts <code>&quot;dependency lines&quot;</code> or <code>dependencyLines</code></li>
+<li>Legacy task-array JSON without capsule wrapper</li>
+<li><code>customFields</code> maps older column state</li>
+</ul>
+<hr>
+<h2 id="15-xlsx-csv-json-export">15. XLSX, CSV &amp; JSON Export</h2>
+<h3 id="151-xlsx-sheets">15.1 XLSX Sheets</h3>
+<ol>
+<li><strong>ProjectData</strong> — one summary row (ID, name, manager, dates, task count, export timestamp, date format)</li>
+<li><strong>TasksData</strong> — full task table (ID, Name, Bucket, Status, Priority, Start, Finish, Pred, <strong>Duration</strong>, Days, %, Assignee, Resources, Notes, Color, Type, Indent, Locked, etc.)</li>
+<li><strong>DependencyLines</strong> — FromTask, ToTask, Color, Thickness, Style</li>
+</ol>
+<p>Note: XLSX export does not include <code>pertX</code>/<code>pertY</code>; use full JSON capsule for PERT layout backup.</p>
+<h3 id="152-csv">15.2 CSV</h3>
+<p>Task table only — lightweight sharing and ad hoc edits.</p>
+<h3 id="153-json-export-data-group">15.3 JSON Export (Data group)</h3>
+<p>Structured export with project metadata, task rows (including <strong>Duration</strong>), and dependency lines — not identical to full Save capsule but suitable for interchange.</p>
+<hr>
+<h2 id="16-dropdown-libraries">16. Dropdown Libraries</h2>
+<p>Bucket, Status, Priority, Assignee, and Resources columns use managed dropdown lists.</p>
+<table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody>
+<tr><td><strong>+ Add New…</strong></td><td>Quick add from column dropdown</td></tr>
+<tr><td><strong>Edit…</strong></td><td>Opens <strong>Dropdown Configurations</strong> dialog</td></tr>
+<tr><td>Manager features</td><td>Add, rename, delete, reorder (drag rows), recolor, reset tab/all</td></tr>
+<tr><td>Persistence</td><td>Stored in <code>definitions.selectionLibraries</code> in project JSON</td></tr>
+<tr><td>Undo</td><td>Library changes included in undo stack</td></tr>
+</tbody></table>
+<hr>
+<h2 id="17-troubleshooting">17. Troubleshooting</h2>
+<h3 id="171-date-display-confusion">17.1 Date Display Confusion</h3>
+<p>Confirm <strong>Date Format</strong> in toolbar. Imported columns must match expected parse pattern.</p>
+<h3 id="172-missing-dependencies-after-import">17.2 Missing Dependencies After Import</h3>
+<p>Check XLSX <strong>DependencyLines</strong> sheet or JSON <code>&quot;dependency lines&quot;</code> key.</p>
+<h3 id="173-pert-nodes-jumped-after-gantt-edit-v2001-and-earlier">17.3 PERT Nodes Jumped After Gantt Edit (v2.0.01 and earlier)</h3>
+<p>Fixed in <strong>v2.0.02</strong> — upgrade and save project to persist stable <code>pertX</code>/<code>pertY</code>.</p>
+<h3 id="174-pert-png-text-cut-off">17.4 PERT PNG Text Cut Off</h3>
+<p>Fixed in <strong>v2.0.02</strong> (#100018). Re-export after upgrading.</p>
+<h3 id="175-pert-layout-missing-after-load">17.5 PERT Layout Missing After Load</h3>
+<p><code>pertX</code>/<code>pertY</code> appear only after PERT has been opened/arranged and project saved. Open PERT once, arrange if needed, <strong>Save</strong>.</p>
+<h3 id="176-duration-not-saving-as-3w-after-reload">17.6 Duration Not Saving as <code>3w</code> After Reload</h3>
+<p>v2.0.03 stores display units in <code>durationInput</code> inside the JSON capsule. Use <strong>Save</strong> (full capsule), not CSV-only export, to preserve typed units. Editing Start or Finish clears the unit and shows day count — expected behavior.</p>
+<h3 id="177-old-project-files">17.7 Old Project Files</h3>
+<p>Legacy task-array format loads; full capsule restores columns, settings, and PERT coords. Files with <code>schemaVersion: &quot;2.0-capsule&quot;</code> load without <code>durationInput</code>; numeric <code>duration</code> still works.</p>
+<h3 id="178-recent-project-not-found">17.8 Recent Project Not Found</h3>
+<p>Recent index uses local storage — reload from saved JSON if cleared.</p>
+<h3 id="179-filter-shows-no-rows">17.9 Filter Shows No Rows</h3>
+<p>Check active filters in status bar; use <strong>Clear Filters</strong> on Gantt toolbar.</p>
+<hr>
+<h2 id="18-keyboard-shortcuts">18. Keyboard Shortcuts</h2>
+<table><thead><tr><th>Shortcut</th><th>Action</th></tr></thead><tbody>
+<tr><td>Ctrl+Z / Cmd+Z</td><td>Undo</td></tr>
+<tr><td>Ctrl+Y / Cmd+Shift+Z</td><td>Redo</td></tr>
+<tr><td>Esc</td><td>Cancel screenshot overlay (if active)</td></tr>
+</tbody></table>
+<hr>
+<h2 id="19-best-practices">19. Best Practices</h2>
+<ul>
+<li><strong>Save</strong> after major schedule or PERT layout sessions; use <strong>Save As</strong> for scenario branches.</li>
+<li>Lock baseline tasks before bulk reschedule or Auto Spreading.</li>
+<li>Use <strong>Renumber</strong> after structural inserts/deletes to keep WBS IDs aligned with predecessors.</li>
+<li>Set PERT layout once, then refine Gantt dates freely (v2.0.02+).</li>
+<li>Use <strong>column filters</strong> for focused reviews; <strong>Clear Filters</strong> before executive snapshots.</li>
+<li>Prefer <strong>yyyy-mm-dd</strong> format for cross-team file exchange; localized formats for stakeholder views.</li>
+<li>Export <strong>PERT</strong> PNG for critical-path meetings; <strong>Complete</strong> PNG when grid context is needed.</li>
+<li>Document bucket/status/priority taxonomy via Dropdown Configurations for PMO consistency.</li>
+<li>Before major restructure, <strong>Save As</strong> checkpoint file.</li>
+</ul>
+<hr>
+<h2 id="20-closing-notes">20. Closing Notes</h2>
+<p>Interactive Gantt Timeline Assistant v2.0.03 is both an operational scheduler and a communication platform: plan with granular control in the task grid and Gantt, validate logic and float on the PERT diagram, and package the same data for leadership and cross-functional teams.</p>
+<p>The JSON capsule model — including duration display strings, optional PERT coordinates, diagram locks, and PERT line routing preferences — enables reliable continuity across edits, users, and reporting pipelines.</p>
+<hr>
+<p><strong>Interactive Gantt Timeline Assistant · JD MoreLogix · v2.0.03, 2026 · morelogix1@gmail.com</strong></p>
+<p><em>For a concise in-app reference, open <strong>help.html</strong> from the toolbar <strong>?</strong> button.</em></p>
+<hr>
+<h2 id="21-detailed-control-walkthroughs">21. Detailed Control Walkthroughs</h2>
+<p>This section expands key controls with step-by-step usage (beyond the quick reference in <code>help.html</code>).</p>
+<h3 id="211-project-new-load-save">21.1 Project — New, Load, Save</h3>
+<p><strong>New</strong></p>
+<ol>
+<li>Click <strong>New</strong>.</li>
+<li>Confirm reset if prompted (protects unsaved work).</li>
+<li>Open <strong>Project Information</strong> and set metadata before adding tasks.</li>
+</ol>
+<p><strong>Load</strong></p>
+<ol>
+<li>Click <strong>Load</strong> and select a <code>.json</code> capsule file.</li>
+<li>After load, verify date format, window scope (START/END or AUTO), and dependency lines.</li>
+<li>Open <strong>PERT</strong> if you need the network view — coordinates restore from <code>pertX</code>/<code>pertY</code> when saved.</li>
+</ol>
+<p><strong>Save / Save As</strong></p>
+<ol>
+<li>Use <strong>Save</strong> at planning milestones and before major experiments.</li>
+<li>Use <strong>Save As</strong> with scenario names (e.g. <code>release_plan_option_b</code>) to preserve baselines.</li>
+<li>Full capsule includes PERT layout coordinates after you have arranged or dragged nodes.</li>
+</ol>
+<h3 id="212-window-scope-and-view-scale">21.2 Window Scope and View Scale</h3>
+<p><strong>START / END</strong></p>
+<ol>
+<li>Click <strong>START</strong> or <strong>END</strong> in the Gantt toolbar (or main toolbar scope group).</li>
+<li>Pick or type the boundary date.</li>
+<li>Confirm the timeline shows your key milestones at the edges.</li>
+</ol>
+<p><strong>AUTO (scope)</strong></p>
+<ol>
+<li>Click after import or large schedule changes.</li>
+<li>Validates that first and last critical items are visible without manual panning.</li>
+</ol>
+<p><strong>Day through Year</strong></p>
+<ol>
+<li>Use <strong>Day</strong> for execution-level detail and dependency fine-tuning.</li>
+<li>Use <strong>Month / Quarter / Year</strong> for leadership and portfolio overviews.</li>
+<li>Follow with zoom <strong>+</strong> if labels overlap at the chosen scale.</li>
+</ol>
+<h3 id="213-reschedule-and-shift-pack">21.3 Reschedule and Shift Pack</h3>
+<p><strong>Reschedule Selected / All</strong></p>
+<ol>
+<li>Ensure predecessor tokens in <strong>Pred</strong> column use types and lag (e.g. <code>2FS</code>, <code>3SS+1d</code>, <code>4FF-2d</code>).</li>
+<li>Select tasks (or use Reschedule All).</li>
+<li>Run <strong>Reschedule</strong> to propagate dates from dependency rules.</li>
+</ol>
+<p><strong>Shift Pack</strong></p>
+<ol>
+<li>Select tasks in execution order (first task is the anchor).</li>
+<li>Click <strong>Shift Pack</strong> — tasks 2..N move after the first, preserving relative spacing.</li>
+<li>Useful when inserting a new phase without rebuilding the whole chain.</li>
+</ol>
+<h3 id="214-summary-tasks-and-outline">21.4 Summary Tasks and Outline</h3>
+<p><strong>Make Summary</strong></p>
+<ol>
+<li>Select consecutive child tasks.</li>
+<li>Click <strong>Make Summary</strong> to create MS Project-style parent/child structure.</li>
+<li>Use <strong>Reveal / Collapse / L1 L2 L3</strong> on the Gantt toolbar to control visible depth for snapshots.</li>
+</ol>
+<p><strong>Renumber</strong></p>
+<ol>
+<li>Run after major inserts, deletes, or outline changes.</li>
+<li>Rebuilds display IDs (1, 1.1, 1.1.1) so <strong>Pred</strong> references stay aligned.</li>
+</ol>
+<h3 id="215-pert-layout-session">21.5 PERT Layout Session</h3>
+<ol>
+<li>Enable <strong>PERT</strong> pane; choose <strong>Horiz</strong> or <strong>Dense</strong> for initial layout.</li>
+<li>Click <strong>Apply</strong> to generate positions; drag nodes for presentation.</li>
+<li>Toggle <strong>Std</strong> or <strong>Max</strong> block size for review depth.</li>
+<li>Use <strong>Arrange Sel</strong> on a subset if only part of the diagram needs re-layout.</li>
+<li>Avoid <strong>Lanes On/Off</strong> unless you want a full re-layout of all nodes.</li>
+<li><strong>Save</strong> project — coordinates persist in JSON.</li>
+<li>Continue Gantt date edits freely; node positions stay fixed (v2.0.02).</li>
+</ol>
+<h3 id="216-snapshot-workflow">21.6 Snapshot Workflow</h3>
+<p><strong>Complete</strong></p>
+<ol>
+<li>Set columns and filters for the audience (hide Notes/Link if not needed).</li>
+<li>Collapse outline to L1/L2 for executive views.</li>
+<li>Snapshot → <strong>Complete</strong> → Copy or Save PNG.</li>
+</ol>
+<p><strong>Gantt</strong></p>
+<ol>
+<li>Set window scope and zoom for readable bars.</li>
+<li>Snapshot → <strong>Gantt</strong> for timeline-only slides.</li>
+</ol>
+<p><strong>PERT</strong></p>
+<ol>
+<li>Set block mode and zoom for readable PS/PE and CPM labels.</li>
+<li>Snapshot → <strong>PERT</strong> for critical-path review packs.</li>
+</ol>
+<h3 id="217-import-validation-checklist">21.7 Import Validation Checklist</h3>
+<p>After <strong>Import JSON / CSV / XLSX</strong>:</p>
+<ol>
+<li>Confirm <strong>Date Format</strong> matches source data.</li>
+<li>Run scope <strong>AUTO</strong> and check first/last tasks.</li>
+<li>Open <strong>DependencyLines</strong> (XLSX) or verify links visually on Gantt.</li>
+<li>Run <strong>Reschedule All</strong> if predecessor tokens need propagation.</li>
+<li>Open PERT and <strong>Save</strong> once if you need layout coordinates in the capsule.</li>
+</ol>
+    </article>
+
+    <footer class="mlx-doc-footer">
+      <span>© 2026 MoreLogix</span>
+      <span><a href="../index.html">MoreLogix Home</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>

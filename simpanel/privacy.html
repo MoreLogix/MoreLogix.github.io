@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy & Safety Policy — Logix SimPanel | MoreLogix</title>
+  <meta name="description" content="Privacy and Safety Policy for Logix SimPanel.">
+  <link rel="icon" href="../assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site-nav.css">
+</head>
+<body class="mlx-doc-body">
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="../index.html">
+        <img src="../assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="../index.html">Home</a>
+        <a href="../simpanel/index.html" class="mlx-active">SimPanel</a>
+        <a href="../timeliner/index.html">Timeliner</a>
+        <a href="../notes/index.html">Logix Notes</a>
+        <a href="../text-editor/index.html">Logix Editor</a>
+        <a href="../visidrive/index.html">visiDrive</a>
+        <a href="../visitune/index.html">visiTune</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="mlx-doc-wrap">
+    <div class="mlx-doc-subnav">
+      <a href="index.html">SimPanel Overview</a>
+      <a href="terms.html">1. Terms of Service</a>
+      <a href="privacy.html" class="active">2. Privacy &amp; Safety</a>
+      <a href="licenses.html">3. Open-Source Licenses</a>
+      <a href="legal.html">Legal Hub</a>
+    </div>
+    <article class="mlx-doc-card">
+<h1>Logix SimPanel — Privacy &amp; Safety Policy</h1>
+<p><strong>Publisher:</strong> MoreLogix &nbsp;·&nbsp; <strong>Effective:</strong> 28 November 2026</p>
+<p>MoreLogix respects your privacy. This Privacy &amp; Safety Policy explains how Logix SimPanel (Studio, Station, Central, Bridges, and EFD) handles cockpit files on hardware you control, what technical data may appear on your LAN, and that SimPanel does not use advertising SDKs.</p>
+
+<h2>1. Your Cockpit Files &amp; Local Storage</h2>
+<ul>
+  <li><strong>Local / Offline-First Processing:</strong> Browser localStorage holds workspace cockpits and UI preferences. When Central is running, SAVE COCKPIT can write JSON library files to this PC’s disk. Export/import (<code>.json</code> / <code>.simpanel</code>) is under your control.</li>
+  <li><strong>No Cloud Account Today:</strong> MoreLogix does not claim ownership of your cockpit layouts and does not receive them as a hosted service unless you later opt into a separate online offering (if launched). Clearing browser storage or deleting local library files may remove unsaved work—export backups of important decks.</li>
+</ul>
+
+<h2>2. Technical &amp; Usage Data We Collect</h2>
+<ul>
+  <li>The current local product has no MoreLogix cloud login and no product analytics pipeline (no Google Analytics, Mixpanel, or similar). We do not monetize or profile behavior inside the local apps, and we do not ask for names, email addresses, phone numbers, or SimPanel accounts.</li>
+  <li><strong>LAN and local network only:</strong> Central (typically port 3000), Studio (3001), and Station (3002) are meant for this machine and devices on your Wi‑Fi or Ethernet. Open tabs send heartbeats to Central on the host PC (cockpit name, screen preset, instance id) so Live Clients can list them — that traffic stays on your LAN.</li>
+  <li><strong>Simulators, bridges, and telemetry:</strong> When you connect MSFS, X‑Plane, DCS, GeoFS, vJoy, or other adapters, SimPanel exchanges sim variables and commands between your sim and your browsers/bridges on the local network. Bridge logs and config files stay local. A GeoFS bridge WebView follows GeoFS’s own site policies.</li>
+  <li><strong>Webhooks and URLs you configure:</strong> If you bind an HTTP webhook or custom URL on a control, SimPanel sends requests only to the endpoint you entered. MoreLogix is not in that path unless you deliberately point a webhook at us.</li>
+  <li><strong>Browser permissions:</strong> Studio or Station may ask for microphone / audio-output listing permission so speaker labels appear in settings. Denying permission still allows clicks via the default playback device.</li>
+  <li>When browsing product pages on https://morelogix.github.io, standard web host logs may record IP address, browser type, timestamps, and referring pages.</li>
+</ul>
+
+<h2 id="advertising-google-services">3. Advertising &amp; Google Services</h2>
+<p><strong>No advertising SDK.</strong> This product does not include Google AdMob or other ad networks for monetization, and MoreLogix does not sell personal data for advertising.</p>
+
+<h2>4. Cookies &amp; Browser Storage</h2>
+<ul>
+  <li><strong>Essential Local Storage:</strong> workspace cockpits, Studio UI preferences, and simulator protocol maps.</li>
+  <li><strong>No advertising cookies</strong> in the local product. Clearing site data may reset preferences or local workspace state.</li>
+</ul>
+
+<h2>5. Data Security &amp; Operational Safety</h2>
+<ul>
+  <li><strong>Data Security:</strong> Keep Central/Studio/Station on networks you trust. HTTPS is used for the published website; local LAN traffic depends on your setup. No transmission or local storage is 100% immune to risk.</li>
+  <li><strong>Operational Safety Notice:</strong> Logix SimPanel is for entertainment / flight-simulation use only. It is not certified for real-world aircraft operation, navigation, ATC, aviation studies, flight training, or pilot guidance. See the <a href="terms.html#disclaimer">Terms Disclaimer</a>.</li>
+</ul>
+<p><strong>Possible future online service (not available today):</strong> MoreLogix may later offer an optional server-based SimPanel experience with user accounts and sync. That service does not exist in the current offline-first release. If launched, updated privacy and terms will be published first. By choosing to upload or publish a cockpit to such a service, you would not retain exclusive ownership of that design within the platform rules — do not upload material you are not willing to have redistributed. Local LAN/desktop workflows remain separate unless you explicitly opt in.</p>
+
+<h2>6. Children’s Privacy</h2>
+<p>Logix SimPanel is not directed to children under the age of 16. MoreLogix does not knowingly collect personal information from children. If you believe a child has provided personal data through our service, contact us so we can remove it.</p>
+
+<h2>7. Your Privacy Rights &amp; Contact</h2>
+<p>Depending on your location (including under GDPR, CCPA, or Israeli Privacy Protection Law), you may have the right to request access to, correction of, or deletion of personal data we hold about you, or to withdraw cookie/ad consent at any time.</p>
+<p>To ask privacy questions or submit a data request, contact MoreLogix at:<br>
+Email: <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a><br>
+Website: <a href="https://morelogix.github.io">https://morelogix.github.io</a></p>
+<p><strong>Safety:</strong> Product safety limits and the mandatory Disclaimer are in the <a href="terms.html#disclaimer">Terms of Service</a>.</p>
+<p>GitHub issues: <a href="https://github.com/MoreLogix/Logix-Simpanel/issues" target="_blank" rel="noopener">Logix-Simpanel issues</a>.</p>
+    </article>
+
+    <footer class="mlx-doc-footer">
+      <span>© 2026 MoreLogix</span>
+      <span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal Hub</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>

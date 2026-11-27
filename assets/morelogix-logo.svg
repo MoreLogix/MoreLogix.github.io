@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Dark Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090E1A" />
+      <stop offset="100%" stop-color="#04070D" />
+    </linearGradient>
+
+    <!-- M Left Stem Gradient -->
+    <linearGradient id="mLeftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8F3BF8" />
+      <stop offset="100%" stop-color="#5B16D0" />
+    </linearGradient>
+
+    <!-- M Center Fold / Shadow -->
+    <linearGradient id="mFoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B21A8" />
+      <stop offset="100%" stop-color="#3B0764" />
+    </linearGradient>
+
+    <!-- M Right Apex to Inner Diagonal -->
+    <linearGradient id="mDiagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <!-- L Vertical Body Gradient -->
+    <linearGradient id="lVertGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="50%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- L Horizontal Foot Gradient -->
+    <linearGradient id="lFootGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Facet Shadow for Interlock Depth -->
+    <linearGradient id="facetShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="800" rx="32" fill="url(#bgGrad)" />
+
+  <g transform="translate(140, 150)">
+    <!-- 1. M Left Pillar -->
+    <path d="M 0,0 L 95,0 L 95,490 L 0,490 Z" fill="url(#mLeftGrad)" />
+
+    <!-- 2. M Left Diagonal (Down to V valley) -->
+    <path d="M 95,0 L 255,275 L 180,275 L 95,120 Z" fill="url(#mLeftGrad)" opacity="0.9" />
+
+    <!-- 3. M Right Inward Diagonal (Interlock layer behind L) -->
+    <path d="M 255,275 L 415,0 L 335,0 L 180,275 Z" fill="url(#mFoldGrad)" />
+
+    <!-- 4. Top Right Peak Facet of M -->
+    <path d="M 335,0 L 420,0 L 420,130 L 335,0 Z" fill="url(#mDiagGrad)" />
+
+    <!-- 5. L Vertical Column (Equal Height & Weight) -->
+    <path d="M 335,0 L 430,0 L 430,490 L 335,490 Z" fill="url(#lVertGrad)" />
+
+    <!-- 6. Shadow cast from M's Diagonal onto L's Vertical Column -->
+    <path d="M 335,0 L 430,165 L 430,225 L 335,60 Z" fill="url(#facetShadow)" />
+
+    <!-- 7. L Horizontal Base (Projecting outwards to the right) -->
+    <path d="M 430,395 L 535,395 L 535,490 L 430,490 Z" fill="url(#lFootGrad)" />
+
+    <!-- 8. Subtle Highlights / Specular Lines -->
+    <line x1="95" y1="0" x2="255" y2="275" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2" />
+    <line x1="335" y1="0" x2="430" y2="0" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="2" />
+    <line x1="430" y1="395" x2="535" y2="395" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2" />
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source Licenses — Logix SimPanel | MoreLogix</title>
+  <meta name="description" content="Open-source licensing declaration for Logix SimPanel.">
+  <link rel="icon" href="../assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site-nav.css">
+</head>
+<body class="mlx-doc-body">
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="../index.html">
+        <img src="../assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="../index.html">Home</a>
+        <a href="../simpanel/index.html" class="mlx-active">SimPanel</a>
+        <a href="../timeliner/index.html">Timeliner</a>
+        <a href="../notes/index.html">Logix Notes</a>
+        <a href="../text-editor/index.html">Logix Editor</a>
+        <a href="../visidrive/index.html">visiDrive</a>
+        <a href="../visitune/index.html">visiTune</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="mlx-doc-wrap">
+    <div class="mlx-doc-subnav">
+      <a href="index.html">SimPanel Overview</a>
+      <a href="terms.html">1. Terms of Service</a>
+      <a href="privacy.html">2. Privacy &amp; Safety</a>
+      <a href="licenses.html" class="active">3. Open-Source Licenses</a>
+      <a href="legal.html">Legal Hub</a>
+    </div>
+    <article class="mlx-doc-card">
+<h1>Logix SimPanel — Open-Source Licensing Declaration</h1>
+<p><strong>Publisher:</strong> MoreLogix &nbsp;·&nbsp; <strong>Updated:</strong> 28 November 2026</p>
+<p>This page is document <strong>#3</strong> (open-source notices only). Terms: <a href="terms.html">terms.html</a>. Privacy: <a href="privacy.html">privacy.html</a>.</p>
+<p>SimPanel application source is MIT. <strong>SimPanel Central Hub runs on Node.js</strong> and feeds Studio / Station over the local network (WebSockets / UDP). Studio, Station, and Central ship a JavaScript stack installed and resolved with <strong>npm</strong> (see the <code>package.json</code> / lockfile in the SimPanel repository). The packages below are taken from that shipped dependency set.</p>
+<p>Windows sim bridges (for example MSFS / SimConnect) are separate native executables and are not Node.js; their notices are covered in section 3.</p>
+
+<h2 id="third-party">1. Summary of Third-Party Components</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component / Library</th>
+            <th>Version</th>
+            <th>License Type</th>
+            <th>Copyright Holder</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Logix SimPanel (MoreLogix application source)</strong></td><td>current release</td><td>MIT License</td><td>Copyright (c) 2026 MoreLogix</td></tr>
+          <tr><td><strong>Node.js</strong> (Central Hub runtime)</td><td>as required by the shipped Central build (LTS)</td><td>MIT License</td><td>Copyright Node.js contributors. Joyent, Inc. and other Node contributors. See <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a></td></tr>
+          <tr><td><strong>npm packages</strong> (Central / Studio / Station)</td><td>from project <code>package.json</code></td><td>Various (see rows below)</td><td>Respective package authors</td></tr>
+          <tr><td><strong>react</strong></td><td>18.3.1</td><td>MIT License</td><td>Copyright (c) Meta Platforms, Inc. and affiliates</td></tr>
+          <tr><td><strong>react-dom</strong></td><td>18.3.1</td><td>MIT License</td><td>Copyright (c) Meta Platforms, Inc. and affiliates</td></tr>
+          <tr><td><strong>scheduler</strong></td><td>0.23.2</td><td>MIT License</td><td>Copyright (c) Meta Platforms, Inc. and affiliates</td></tr>
+          <tr><td><strong>framer-motion</strong></td><td>11.18.2</td><td>MIT License</td><td>Copyright (c) Framer / Motion authors</td></tr>
+          <tr><td><strong>motion-dom</strong></td><td>11.18.1</td><td>MIT License</td><td>Copyright (c) Framer / Motion authors</td></tr>
+          <tr><td><strong>motion-utils</strong></td><td>11.18.1</td><td>MIT License</td><td>Copyright (c) Framer / Motion authors</td></tr>
+          <tr><td><strong>lucide-react</strong></td><td>0.344.0</td><td>ISC License</td><td>Copyright (c) Lucide Contributors</td></tr>
+          <tr><td><strong>clsx</strong></td><td>2.1.1</td><td>MIT License</td><td>Copyright (c) Luke Edwards</td></tr>
+          <tr><td><strong>tailwind-merge</strong></td><td>2.6.1</td><td>MIT License</td><td>Copyright (c) Dany Castillo / tailwind-merge authors</td></tr>
+          <tr><td><strong>ws</strong></td><td>8.21.3</td><td>MIT License</td><td>Copyright (c) Einar Otto Stangvik / ws contributors</td></tr>
+          <tr><td><strong>js-tokens</strong></td><td>4.0.0</td><td>MIT License</td><td>Copyright (c) 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2023, 2024 Simon Lydell</td></tr>
+          <tr><td><strong>loose-envify</strong></td><td>1.4.0</td><td>MIT License</td><td>Copyright (c) 2015 Andres Suarez</td></tr>
+          <tr><td><strong>tslib</strong></td><td>2.8.1</td><td>0BSD</td><td>Copyright (c) Microsoft Corp.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Full License Texts</h2>
+      <p>Only the license families used by the components in the table above are reproduced below.</p>
+      <h3>A. MIT License</h3>
+      <pre style="white-space:pre-wrap;font-size:0.85rem;line-height:1.45;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:14px;">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre>
+      <h3>C. ISC License</h3>
+      <pre style="white-space:pre-wrap;font-size:0.85rem;line-height:1.45;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:14px;">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+</pre>
+      <h3>E. Zero-Clause BSD (0BSD)</h3>
+      <pre style="white-space:pre-wrap;font-size:0.85rem;line-height:1.45;background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:14px;">Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+</pre>
+
+<h2>3. Distribution notices &amp; connected simulators</h2>
+<p>The full MIT license text for MoreLogix application source also appears in <strong>Studio / Station → Settings → About → License used</strong>, and in the <a href="https://github.com/MoreLogix/Logix-Simpanel/blob/main/LICENSE" target="_blank" rel="noopener">project LICENSE file</a> on GitHub.</p>
+<table>
+  <thead><tr><th>Channel</th><th>What to include</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Source (GitHub / clone)</strong></td><td>Root <code>LICENSE</code> (MIT), <code>THIRD_PARTY_NOTICES.txt</code>, and legal notice files in the repository.</td></tr>
+    <tr><td><strong>Binary / zip release</strong></td><td>Same files in the bundle; MSFS bridge publish copies notices beside <code>SimPanel.MsfsBridge.exe</code>.</td></tr>
+  </tbody>
+</table>
+<p>Flight simulators and browser sims (MSFS, GeoFS, DCS, X-Plane, FlightGear, Prepar3D, etc.) are third-party products under their own EULAs. SimPanel only connects locally to software you already run and does not grant a game or sim license.</p>
+<ul>
+  <li><strong>MSFS bridge:</strong> CTrue.FsConnect (MIT) may include <strong>Microsoft SimConnect</strong> binaries (SDK terms, not open source / not MIT).</li>
+  <li>Per-platform notes and trademarks are also listed in-app under <strong>About → License used</strong>.</li>
+</ul>
+<p>Regenerate full machine notices from the SimPanel repo with <code>npm run licenses:notices</code>. See also <a href="https://github.com/MoreLogix/Logix-Simpanel/blob/main/legal/THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.txt</a> and <a href="https://github.com/MoreLogix/Logix-Simpanel/blob/main/legal/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener">THIRD_PARTY_LICENSES.md</a>.</p>
+
+<h2>4. Contact</h2>
+<p>License inquiries: <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></p>
+    </article>
+
+    <footer class="mlx-doc-footer">
+      <span>© 2026 MoreLogix</span>
+      <span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal Hub</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>

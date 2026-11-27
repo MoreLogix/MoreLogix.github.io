@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Guide — Logix Editor | MoreLogix</title>
+  <meta name="description" content="Complete English User Guide for Logix Editor on Android.">
+  <link rel="icon" href="../assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site-nav.css">
+</head>
+<body class="mlx-doc-body">
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="../index.html">
+        <img src="../assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="../index.html">Home</a>
+        <a href="../simpanel/index.html">SimPanel</a>
+        <a href="../timeliner/index.html">Timeliner</a>
+        <a href="../notes/index.html">Logix Notes</a>
+        <a href="../text-editor/index.html" class="mlx-active">Logix Editor</a>
+        <a href="../visidrive/index.html">visiDrive</a>
+        <a href="../visitune/index.html">visiTune</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="mlx-doc-wrap">
+    <div class="mlx-doc-subnav">
+      <a href="index.html">Overview</a>
+      <a href="user-guide.html" class="active">User Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="licenses.html">Open Source Licenses</a>
+    </div>
+    <article class="mlx-doc-card">
+<article class="logix-text-editor-help" lang="en">
+  <h1>Logix Editor — user guide (English)</h1>
+
+  <p><strong>Logix Editor</strong> is a text and code editor for Android. It uses the system <strong>document picker</strong> (Storage Access Framework) for files, a <strong>Sora-based</strong> editor with syntax highlighting, search and replace, undo/redo, optional <strong>code folding</strong>, and rich <strong>Settings</strong>.</p>
+
+  <p><strong>Publisher:</strong> MoreLogix · <strong>© 2026</strong> · <strong>Support:</strong> <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></p>
+
+  <p><strong>Other languages:</strong> עברית · Français · Deutsch <em>(after export, place translated pages in the same folder with these names, or edit the <code>href</code> values to match your site URLs.)</em></p>
+
+  <hr>
+
+  <h2>1. Getting started</h2>
+  <ol>
+    <li>Install the app and open <strong>Logix Editor</strong> from the launcher.</li>
+    <li>The <strong>splash screen</strong> shows the app name, <strong>MoreLogix</strong>, and <strong>version</strong>.</li>
+    <li>The <strong>main screen</strong> opens with an empty buffer or a <strong>restored session</strong> (after theme or UI-language changes, <strong>screen rotation</strong>, or return from background, when applicable).</li>
+  </ol>
+  <p><strong>Auto-save snapshot:</strong> If the app exits unexpectedly, you may be offered a <strong>restore</strong> of the last background snapshot when you reopen <strong>with no active document</strong> loaded. After a fresh install or reinstall, old snapshot data is cleared so you are not prompted on first launch.</p>
+  <p><strong>Files:</strong> <strong>Open</strong> and <strong>Save As</strong> use Android’s document UI. Grant access when asked. The editor <strong>keeps real line endings</strong> in the buffer (<strong>CR</strong> = ASCII 13 / <code>0x0D</code>, <strong>LF</strong> = ASCII 10 / <code>0x0A</code>, or <strong>CRLF</strong>). <strong>Line endings on save</strong> can still be converted in Settings. Saving uses modes that <strong>truncate</strong> the destination file when needed so reopening the same URI shows what you saved (including cloud/Downloads providers).</p>
+  <p><strong>Open With (build 1.1.0001+):</strong> From a <strong>Files</strong> app, email attachment, or another app, choose <strong>Open with</strong> on a supported text or code file (<code>.txt</code>, <code>.json</code>, <code>.md</code>, <code>.html</code>, <code>.py</code>, <code>.java</code>, <code>.kt</code>, and similar types). Select <strong>Logix Editor</strong> to open the file directly in the editor. Available on <strong>Basic</strong> and <strong>Pro</strong> tiers.</p>
+
+  <hr>
+
+  <h2>2. Main screen (top to bottom)</h2>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Area</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Top bar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>☰</strong> opens the <strong>drawer</strong>. <strong>File name</strong> (tap for context where supported). <strong>*</strong> = unsaved changes. <strong>⋮</strong> opens <strong>Settings</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>File toolbar</strong> (horizontal scroll)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>New</strong>, <strong>Open</strong>, <strong>Recent</strong>, <strong>Save</strong>, <strong>Save As</strong>, <strong>Share</strong>, <strong>Close all</strong> (Pro multi-tab), <strong>Launch</strong>. <strong>Share:</strong> tap opens <strong>Share as</strong> → <strong>Share text</strong> (Basic + Pro) or <strong>Share file</strong> (<strong>Pro</strong>).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Tab bar</strong> (Pro)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Always on for <strong>Pro</strong> (no Settings toggle). Visible even with one file. One chip per open file; tap to switch; <strong>×</strong> closes; <strong>long-press ×</strong> Close all / pick tabs. Active tab is highlighted with a stronger border and fill; inactive tabs have visible outlines. Unsaved tabs show <strong>*</strong> in the chip and title bar. Max <strong>20</strong> tabs.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Status bar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Lines, chars, words, cursor, <strong>encoding</strong>, saved/unsaved, <strong>file size</strong>. Swipe horizontally when content is long (build <strong>1.1.0002</strong>).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Editor</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Main text area. <strong>Themes</strong> affect background and default text color; <strong>selection</strong> and <strong>search highlights</strong> use readable tints. On <strong>Blue</strong>, the current-line highlight is a blue tint (not black). <strong>Pro:</strong> <strong>CR/LF</strong> and <strong>Controls</strong> from the <strong>bottom bar</strong> (grayed out on Basic). Markers show black <strong>CR</strong> (ASCII 13 / <code>0x0D</code>) and/or <strong>LF</strong> (ASCII 10 / <code>0x0A</code>) where present. <strong>Pinch</strong> (two fingers) changes <strong>text size</strong> within the same <strong>min/max</strong> as <strong>Font size</strong> in Settings (10–24 sp). You can <strong>scroll horizontally</strong> anytime (including with <strong>Wrap</strong> on). <strong>Wrap on:</strong> lines break to the column width (see <strong>Wrap column</strong> in Settings). <strong>Wrap off:</strong> long logical lines extend and scroll sideways.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Folding toolbar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Fold</strong> (current line), <strong>Fold all</strong> (root-level regions), <strong>Unfold</strong>, <strong>Unfold all</strong>. <strong>Long-press Fold</strong> = <strong>Fold to level…</strong> (levels 1–4). Best on <strong>JSON</strong>, <strong>XML/HTML</strong>, <strong>YAML</strong>, <strong>Java/Kotlin-style</strong> braces.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Symbol bar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Appears when the <strong>keyboard</strong> is visible. Inserts Tab, <code>()[]{}</code>, <code>&lt;&gt;</code>, <code>/</code>, <code>\</code>, <code>;</code>, <code>=!?:&amp;|</code>, quotes, <code>`</code>, <code>#</code>, etc.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Search / replace</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Find</strong>, <strong>previous/next match</strong> (large <strong>⬆️ / ⬇️</strong> controls), <strong>Replace</strong>, <strong>Replace all</strong>, <strong>Case sensitive</strong>, <strong>Whole word</strong>, close. A <strong>match counter</strong> shows <strong><code>NN/NN</code></strong> while you search or replace. The toolbar stays <strong>one row</strong>; on narrow screens it can <strong>scale</strong> slightly or <strong>scroll horizontally</strong> so controls stay tappable. Layout is <strong>LTR</strong> even on RTL system locales. Find can <strong>unfold</strong> folded regions to show matches.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Bottom bar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Scrollable: <strong>Undo</strong>, <strong>Redo</strong>, <strong>Copy</strong>, <strong>Cut</strong>, <strong>Paste</strong>, <strong>Select all</strong>, <strong>Copy all</strong>, <strong>Insert date</strong> (<code>yyyy-MM-dd</code>), <strong>Insert time</strong> (<code>HH:mm:ss</code>), <strong>New line</strong>, <strong>Wrap</strong> / <strong>Unwrap</strong> (always available), then <strong>CR/LF</strong> and <strong>Controls</strong> (<strong>Pro</strong> — grayed out on Basic). <strong>Search</strong> is fixed on the right (opens the search strip), separated from the scroll strip by a divider. Optional <strong>graphic (emoji)</strong> style instead of vector icons (<strong>Graphic bottom bar</strong> in Settings): <strong>New line</strong> shows <strong>↵</strong>; <strong>Wrap off</strong> shows <strong>↔️</strong>, <strong>Wrap on</strong> shows <strong>⤵️</strong>. In simple icon mode, <strong>New line</strong> uses the Material return vector; <strong>Wrap</strong> toggles between wrap-on and wrap-off icons. Captions appear under each button; <strong>long-press</strong> any action for a tooltip. A small <strong>›</strong> hint appears when more actions are off-screen—swipe the bar horizontally. Brief <strong>toasts</strong> can confirm each action (<strong>Action popup messages</strong> in Settings; short messages, and rapid taps replace the previous toast).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Ads (free tier)</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">A <strong>standard banner</strong> may show at the bottom. A <strong>large-banner</strong> slot (video-capable) can appear <strong>above</strong> it on a timer. <strong>Remove ads</strong> via the drawer or <strong>Settings → Remove ads (Google Play)</strong> (subscription), <strong>Pro / license</strong> where your build supports it, or the optional <strong>Remove ads</strong> opt-in inside the hidden <strong>Developer</strong> section (see §4).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Layout direction:</strong> The <strong>navigation drawer</strong>, <strong>main toolbars</strong>, <strong>Settings</strong> screen, and <strong>Search &amp; Replace</strong> dialog use <strong>left-to-right</strong> layout even when the device uses an RTL locale, so menus match the editor toolbars.</p>
+
+  <hr>
+
+  <h2>3. Navigation drawer (☰)</h2>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Item</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>New</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">New buffer (confirms only when there are <strong>unsaved</strong> changes).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Open</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">System file picker.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Save</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Save to current URI, or prompt <strong>Save As</strong> if none.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Save As</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pick name/type (e.g. <code>.txt</code>, <code>.json</code>, <code>.yaml</code>, <code>.html</code>, <code>.xml</code>, <code>.java</code>).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Embed file</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Insert another file’s text <strong>at the cursor</strong> (caret position is corrected for multi-line inserts).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Recent files</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Opens recent list (hidden if disabled in Settings). Entries can show <strong>timestamps</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Copy path</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Copies <strong>URI/path</strong> to the clipboard where supported.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>File details</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Size and dates when the provider exposes them.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Launch HTML</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Browser preview; non-HTML can be wrapped in a simple HTML shell.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Share</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Android <strong>share</strong> sheet for the <strong>active</strong> document. <strong>Basic:</strong> text share only (<code>ACTION_SEND</code>). <strong>Pro:</strong> tap = smart share (file when saved on disk, text when unsaved); <strong>long-press</strong> opens <strong>Share as</strong> → <strong>Share file</strong> or <strong>Share text</strong> when a saved URI exists. With a text selection, share sends the selection only.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Syntax Highlight</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Opens the same <strong>syntax highlighting</strong> mode choices as in Settings; the drawer label shows <strong>Syntax Highlight (<em>current mode</em>)</strong> (mode in parentheses).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Remove ads</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Opens <strong>Google Play</strong> remove-ads / subscription flow (title shown in <strong>accent</strong> styling so it stands out).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>About</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Logix Editor</strong>, <strong>version</strong> (major.minor) and <strong>build number</strong>, <strong>Plan</strong> line (<strong>Basic</strong> or <strong>Pro</strong>), <strong>License code</strong> button (build <strong>1.1.0001</strong> — enter a code to unlock <strong>Pro</strong> without a Play subscription; see §7), <strong>MoreLogix · © 2026</strong>, <strong>Contact</strong> (email), <strong>Privacy statement</strong> (opens the published URL). <strong>No on-screen hint:</strong> tap the <strong>version</strong> line or the <strong>attribution</strong> line <strong>seven</strong> times (silent taps) to unlock <strong>Developer</strong> options in <strong>Settings</strong> (ad slot toggles, interval, file-picker section, and optional <strong>Remove ads</strong> opt-in).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Folding and <strong>Settings</strong> are <strong>not</strong> in the drawer; use the <strong>folding toolbar</strong> and <strong>⋮ Settings</strong>.</p>
+  <p><strong>Unsaved changes:</strong> <strong>New</strong>, <strong>Open</strong>, <strong>Recent</strong>, <strong>Back</strong>, and similar actions use one <strong>save / discard / cancel</strong> flow when the document is dirty.</p>
+
+  <hr>
+
+  <h2>4. Settings (complete)</h2>
+  <p>Settings are grouped into <strong>seven</strong> everyday categories (<strong>Plan</strong>, <strong>Startup &amp; recent</strong>, <strong>Remove ads</strong>, <strong>Saving &amp; encoding</strong>, <strong>Editor</strong>, <strong>Display &amp; highlighting</strong>, plus <strong>Developer</strong> and <strong>File picker &amp; paths</strong> after you unlock them from <strong>About</strong>). <strong>About</strong> stays in the <strong>drawer</strong> only.</p>
+
+  <h3>Plan</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Your plan</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Read-only summary of your current tier: <strong>Basic</strong> (default) or <strong>Pro</strong>. Shows how you unlocked Pro (license code type or Play subscription) when applicable. To upgrade, use <strong>Remove ads (Google Play)</strong> or <strong>About → License code</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Startup &amp; recent</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Open last</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">On cold start, reopen the <strong>last</strong> file you were editing (when possible).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Show last edited files</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Show <strong>Recent</strong> in the drawer and file toolbar.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Recent files cap</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">How many entries appear in <strong>Recent</strong> (<strong>5 / 10 / 20</strong>). On the <strong>free</strong> tier, <strong>Recent</strong> is capped at <strong>5</strong> regardless; <strong>Pro</strong> uses this value.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Remove ads (Google Play)</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Remove ads…</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Opens the <strong>Remove ads</strong> dialog: choose <strong>monthly</strong> or <strong>yearly</strong> plan, <strong>Subscribe</strong>, status line for Play entitlement.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Saving &amp; encoding</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Autosaving</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Save the current file when you <strong>leave</strong> the editor (if there are unsaved changes and a save location).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Backup copy on each save</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Writes extra <strong>.bak</strong> copies under app private storage when you save.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Enable file history logging</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">When on, append <strong>open / save / change / close</strong> events to rotating log files under app <strong>internal</strong> storage (about <strong>1 MB</strong> per file, then a new indexed file). Default <strong>off</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Auto-save frequency</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>1 / 5 / 10 / 15</strong> minutes — background snapshot to a temp location.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>File encoding</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>UTF-8</strong>, <strong>UTF-16</strong> (LE/BE variants), <strong>ISO-8859-1</strong>, <strong>Windows-1252</strong> — used when <strong>reading</strong> and <strong>writing</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Line delimiters</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>LF</strong>, <strong>CRLF</strong>, or <strong>CR</strong> when <strong>saving</strong> (editor still uses LF internally while editing).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Editor</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Wrap column</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>20–200</strong>, default <strong>80</strong>. Approximate <strong>characters per line</strong> before wrapping (uses <strong>“M”</strong> width at your font size). On <strong>wide</strong> screens the text column <strong>narrows</strong>; on <strong>narrow</strong> screens full width is used. Only applies when wrap is on (bottom-bar <strong>Wrap</strong>).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Line numbers</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Show or hide the <strong>gutter</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Tab width</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>2 / 4 / 8</strong> spaces for Tab and indent display.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Use WakeLock</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Keep the <strong>screen on</strong> while the editor is open.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Fix erratic scrolling</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Reduces overscroll bounce if the view <strong>jumps</strong> while scrolling.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Display &amp; highlighting</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Language</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>System default</strong> or <strong>English</strong> for the <strong>app UI</strong> (strings).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Color theme</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Dark</strong>, <strong>Light</strong>, <strong>Blue</strong>, <strong>Dark Blue</strong> — app chrome and <strong>editor surface</strong> colors.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Font</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Default monospace</strong>, <strong>Serif monospace</strong>, <strong>Sans-serif monospace</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Font size</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>10–24 sp</strong> (list in Settings).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Colorful toolbar icons</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Tint <strong>bottom</strong> and <strong>folding</strong> toolbar <strong>vector</strong> icons for easier reading (not applied in <strong>Graphic bottom bar</strong> mode).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Colorful upper toolbar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Tint icons in the <strong>upper</strong> file toolbar.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Graphic bottom bar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>On:</strong> bottom actions use <strong>emoji</strong> instead of vector icons. <strong>Off:</strong> classic icons (default).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Action popup messages</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>On</strong> (default): brief toasts for bottom-bar actions. <strong>Off:</strong> no those toasts (faster editing).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Syntax highlighting</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Auto (from file name)</strong> or force <strong>Plain</strong>, <strong>JSON</strong>, <strong>YAML</strong>, <strong>HTML</strong>, <strong>XML</strong>, <strong>Java</strong>.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Search highlight color</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Default (yellow)</strong>, <strong>Slate blue</strong>, <strong>Soft yellow</strong>, <strong>Mint</strong> — background tint for <strong>find-in-file</strong> matches.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>File picker &amp; paths</h3>
+  <p><em>Visible only after the same <strong>About</strong> unlock as Developer.</em></p>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Legacy file picker</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Use older <strong>GET_CONTENT</strong>-style flow where enabled.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Alternative file paths</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Optional path hints for unusual URIs (SAF remains primary).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Reset alternative file paths</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Clears stored path hints.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Developer</h3>
+  <p><em>Visible only after <strong>seven</strong> silent taps on the <strong>version</strong> or <strong>attribution</strong> line in <strong>About</strong>.</em></p>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Setting</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Banner ads</strong> / <strong>Video slot</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Enable or disable the standard banner and the periodic large-banner slot.</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Video slot interval</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">How often the large-banner slot appears (<strong>1–10</strong> minutes).</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Remove ads</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Opt-in switch to hide ads <strong>without</strong> a Play subscription (intended for testing/support; same ad-free flag the app uses for optional no-ad mode).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>5. Basic vs Pro</h2>
+  <p>Build <strong>1.1.0002</strong> expands Pro beyond the 1.1.0001 baseline. <strong>Basic</strong> is the default free install.</p>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;"></th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;"><strong>Basic</strong></th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;"><strong>Pro</strong></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>How you get it</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Default install</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Google Play</strong> Remove ads subscription <strong>or</strong> valid <strong>license code</strong> from <strong>About → License code</strong></td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Core editing</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Full editor, syntax, folding, search, save, Open With</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Same</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Share</strong> (1.1.0002)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Chooser → <strong>Share text</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Chooser → <strong>Share text</strong> or <strong>Share file</strong></td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Multi-tab</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Single file</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Tab bar always on (even 1 file), up to <strong>20</strong> tabs; survives theme change</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Close all / long-press ×</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">N/A</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Toolbar <strong>Close all</strong> (always asks <strong>Are you sure?</strong> when tabs are clean; Save/Discard if unsaved); long-press tab <strong>×</strong> → Close all / pick tabs</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>CR/LF + control characters</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Upsell if tapped</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Bottom-bar <strong>CR/LF</strong> and <strong>Controls</strong> (grayed out on Basic)</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Status bar</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Size + horizontal scroll</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Same</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Ads</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">May show</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Hidden when Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Recent files</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Up to <strong>5</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Cap <strong>5 / 10 / 20</strong> in Settings</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Remove ads opt-in</strong> (Developer) suppresses ads only — it does <strong>not</strong> unlock Pro features.</p>
+  <p>Pro features are listed under <strong>Settings → Plan → Pro features</strong> and on the About screen for Basic users.</p>
+
+  <hr>
+
+  <h2>6. Tips</h2>
+  <ul>
+    <li><strong>Theme</strong> or <strong>UI language</strong> changes <strong>recreate</strong> the activity; <strong>text, caret, and selection</strong> are restored when possible (including after <strong>rotation</strong>).</li>
+    <li><strong>Large files:</strong> save to a location you control; <strong>backups</strong> (if enabled) are extra copies under <strong>private app storage</strong>.</li>
+    <li><strong>Wrap:</strong> <strong>Wrap on</strong> soft-breaks lines; you can still <strong>pan horizontally</strong>. <strong>Wrap off</strong> is for long unbroken lines that extend past the edge. Toggle from the bottom bar <strong>Wrap</strong> button only (no Settings switch).</li>
+    <li><strong>New line (keyboard hidden):</strong> Use the bottom bar <strong>New line</strong> button to insert a line break without opening the soft keyboard — useful on phones when you want more editor height.</li>
+    <li><strong>Multi-tab (Pro):</strong> Open several files, switch tabs to edit each; <strong>Save</strong>, <strong>Share</strong>, and <strong>New line</strong> affect the <strong>active</strong> tab only.</li>
+    <li><strong>Open With:</strong> If Logix does not appear for a file type, try <strong>Open with</strong> from the system <strong>Files</strong> app rather than a third-party manager that filters apps.</li>
+    <li><strong>Folding:</strong> If nothing folds, the <strong>format</strong> may not match the heuristics, or the <strong>Sora</strong> folding API may not apply to that line.</li>
+    <li><strong>Paste:</strong> Clipboard text is resolved safely for multiline and rich clips; if paste fails, you get a short message instead of a crash.</li>
+  </ul>
+
+  <hr>
+
+  <h2>7. Features introduced in version 1.1</h2>
+  <p>Version <strong>1.1</strong> (builds <strong>1.1.0001</strong> and <strong>1.1.0002</strong>) adds Pro/Basic tiers, multi-tab editing, sharing, license codes, bottom-bar tools, status-bar stats, and CR/LF visibility. Each entry lists the build, tier, what it does, and how to use it.</p>
+
+  <h3>Quick list</h3>
+  <table style="width:100%; max-width:48rem; border-collapse:collapse; margin:1em 0;">
+    <thead>
+      <tr>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Feature</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Build</th>
+        <th scope="col" style="text-align:left; border:1px solid #ccc; padding:0.5rem 0.75rem;">Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Open With</strong> (open files from other apps)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Basic + Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Share as</strong> — text (all) / file (Pro)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001 → 1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Basic / Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Multi-tab editor</strong> (always on in Pro)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001 → 1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Tab strip</strong> borders + active highlight</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Tab bar always visible</strong> (even one file)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Close all</strong> (file toolbar)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Long-press tab ×</strong> — Close all / pick tabs</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>About → License code</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Unlocks Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Plan</strong> category + <strong>Pro features</strong> summary</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">All</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Bottom bar — New line</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Basic + Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Bottom bar — Wrap / Unwrap</strong> (bar only)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0001 → 1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Basic + Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Bottom bar — CR/LF</strong> markers toggle</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro (grayed on Basic)</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Bottom bar — Controls</strong> (control chars)</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro (grayed on Basic)</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Real CR / LF / CRLF</strong> kept in the buffer</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">All</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Status bar — file size</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Basic + Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Status bar — horizontal scroll</strong></td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Basic + Pro</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Blue theme</strong> — readable current-line highlight</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">All</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;"><strong>Theme/settings change</strong> keeps open tabs</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">1.1.0002</td>
+        <td style="border:1px solid #ccc; padding:0.5rem 0.75rem; vertical-align:top;">Pro</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Open With</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001</li>
+    <li><strong>Tier:</strong> Basic and Pro</li>
+    <li><strong>What it does:</strong> Lets other apps and the system <strong>Files</strong> picker hand off a text or code file to Logix Editor for viewing and editing.</li>
+    <li><strong>How to use:</strong> In <strong>Files</strong> (or an email / download app), locate a supported file → <strong>Open with</strong> → choose <strong>Logix Editor</strong>. No upgrade prompt on Basic.</li>
+  </ul>
+
+  <h3>Share text and files</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001 · <strong>Updated:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> <strong>Basic</strong> — text share. <strong>Pro</strong> — text and file share.</li>
+    <li><strong>What it does:</strong> Tap <strong>Share</strong> always opens <strong>Share as</strong> with <strong>Share text</strong> first, then <strong>Share file</strong> (Pro). Selection shares selection only when sharing text.</li>
+    <li><strong>How to use:</strong> Tap <strong>Share</strong> → choose <strong>Share text</strong> or <strong>Share file</strong> (Pro; Basic sees upgrade prompt). In multi-tab mode, share uses the <strong>active</strong> tab.</li>
+  </ul>
+
+  <h3>Multi-tab editor</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001 · <strong>Updated:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro</li>
+    <li><strong>What it does:</strong> Keeps several files open at once (max <strong>20</strong>). Per-tab content, URI, unsaved state, and caret. Theme/settings recreate restores all tabs.</li>
+    <li><strong>How to use:</strong> Upgrade to <strong>Pro</strong> — multi-tab is <strong>always on</strong> (no Settings toggle). Open files as tabs. <strong>New</strong>, <strong>Save</strong>, <strong>Share</strong>, and editing apply to the <strong>active</strong> tab only.</li>
+  </ul>
+
+  <h3>Tab strip visibility</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001</li>
+    <li><strong>Tier:</strong> Pro</li>
+    <li><strong>What it does:</strong> Bordered tab chips with a clearly highlighted active tab on all themes.</li>
+    <li><strong>How to use:</strong> No setting required. On Pro, open two or more files. Switch tabs to see the active highlight move.</li>
+  </ul>
+
+  <h3>Tab bar always visible</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro</li>
+    <li><strong>What it does:</strong> The tab strip stays on screen even with a single file (including <strong>Untitled</strong>).</li>
+    <li><strong>How to use:</strong> Automatic on Pro — no setting.</li>
+  </ul>
+
+  <h3>Close all tabs</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro</li>
+    <li><strong>What it does:</strong> Closes every open tab from the file toolbar (<strong>Close all</strong>, right of <strong>Share</strong>). Always asks <strong>Are you sure?</strong> when all tabs are saved; if any are unsaved, offers Save / Discard / Cancel.</li>
+    <li><strong>How to use:</strong> File toolbar → <strong>Close all</strong> → confirm.</li>
+  </ul>
+
+  <h3>Long-press tab Close (×)</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro</li>
+    <li><strong>What it does:</strong> Long-press the <strong>×</strong> on a tab for <strong>Close all</strong> or a picker to close selected tabs.</li>
+    <li><strong>How to use:</strong> Long-press <strong>×</strong> on any tab chip → choose an action.</li>
+  </ul>
+
+  <h3>About → License code</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001</li>
+    <li><strong>Tier:</strong> Basic and Pro (unlocks Pro when a valid code is applied)</li>
+    <li><strong>What it does:</strong> Enter a license code to unlock Pro without a Google Play subscription — multi-tab, file share, higher Recent cap, CR/LF tools, and no ads. Dialog text follows the current theme for readable contrast (1.1.0002).</li>
+    <li><strong>How to use:</strong> Drawer → <strong>About</strong> → <strong>License code</strong> → enter code → <strong>OK</strong>. <strong>Delete code</strong> or <code>REGCANCEL</code> to revert to Basic. Example codes: <code>DEVFREE</code>, <code>REGALL</code>, timed trials.</li>
+  </ul>
+
+  <h3>Plan category and Pro features list</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> All (upgrade CTA for Basic)</li>
+    <li><strong>What it does:</strong> Settings opens with <strong>Plan</strong> at the top: your current tier, a <strong>Pro features</strong> summary, and <strong>Upgrade to Pro</strong>. About also lists what Pro includes for Basic users.</li>
+    <li><strong>How to use:</strong> <strong>⋮ Settings → Plan</strong>, or drawer → <strong>About</strong>.</li>
+  </ul>
+
+  <h3>Bottom bar — New Line</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001</li>
+    <li><strong>Tier:</strong> Basic and Pro</li>
+    <li><strong>What it does:</strong> Inserts a newline at the caret without opening the soft keyboard.</li>
+    <li><strong>How to use:</strong> Bottom bar → scroll past <strong>Insert time</strong> → tap <strong>New line</strong>. Simple mode: Material return vector; graphic mode: <strong>↵</strong>. <strong>Long-press</strong> for tooltip.</li>
+  </ul>
+
+  <h3>Bottom bar — Wrap / Unwrap</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0001 · <strong>Updated:</strong> 1.1.0002 (Settings wrap switch removed — bar only)</li>
+    <li><strong>Tier:</strong> Basic and Pro</li>
+    <li><strong>What it does:</strong> Toggles <strong>word wrap</strong>. When wrap is on, long lines break at the <strong>Wrap column</strong> width; when off, long lines extend and scroll horizontally. No Settings wrap switch.</li>
+    <li><strong>How to use:</strong> Bottom bar → tap <strong>Wrap</strong> after <strong>New line</strong>. Caption <strong>Wrap</strong> (on) or <strong>Unwrap</strong> (off). <strong>Wrap column</strong> in Settings still controls break width. <strong>Graphic bottom bar:</strong> <strong>↔️</strong> (off) / <strong>⤵️</strong> (on). <strong>Find</strong> stays fixed on the right.</li>
+  </ul>
+
+  <h3>Bottom bar — CR/LF markers</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro (button visible but <strong>grayed out</strong> on Basic; tap upsells Pro)</li>
+    <li><strong>What it does:</strong> Toggles black <strong>CR</strong> / <strong>LF</strong> badges at line ends where those separators exist. Button shows stacked <strong>CR</strong> over <strong>LF</strong>; <strong>gray</strong> = off, <strong>bright red</strong> = on. Markers follow the <strong>real</strong> line separators in the file.</li>
+    <li><strong>How to use:</strong> Bottom bar → scroll past <strong>Wrap</strong> → tap <strong>CR/LF</strong>. Tap again to hide. No Settings switch.</li>
+  </ul>
+
+  <h3>Bottom bar — Controls (control characters)</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro (button visible but <strong>grayed out</strong> on Basic; tap upsells Pro)</li>
+    <li><strong>What it does:</strong> Toggles display of other control characters. Caption <strong>Ctrl</strong>; <strong>gray</strong> = off, <strong>bright red</strong> = on.</li>
+    <li><strong>How to use:</strong> Bottom bar → tap <strong>Controls</strong> next to <strong>CR/LF</strong>. No Settings switch.</li>
+  </ul>
+
+  <h3>Real line endings in the editor</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Basic and Pro</li>
+    <li><strong>What it does:</strong> Opening and pasting keep the file’s actual end-of-line bytes (<strong>CR</strong>, <strong>LF</strong>, <strong>CRLF</strong>). <strong>Line delimiters</strong> in Settings still choose what is written on <strong>save</strong>.</li>
+    <li><strong>How to use:</strong> Open a mixed or Windows/Mac-style file, turn on <strong>CR/LF</strong> (Pro) to see which lines use which separator.</li>
+  </ul>
+
+  <h3>Status bar — file size and scroll</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Basic and Pro</li>
+    <li><strong>What it does:</strong> Status line shows <strong>file size</strong> (bytes, or <code>xx.xx</code> KB/MB). When longer than the screen, <strong>swipe horizontally</strong>.</li>
+    <li><strong>How to use:</strong> Look under the file toolbar / tab bar; swipe the status row if needed.</li>
+  </ul>
+
+  <h3>Blue theme current-line highlight</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> All</li>
+    <li><strong>What it does:</strong> On the <strong>Blue</strong> color theme, the current-line highlight uses a blue tint instead of a near-black bar so text stays readable.</li>
+    <li><strong>How to use:</strong> <strong>Settings → Display &amp; highlighting → Color theme → Blue</strong>.</li>
+  </ul>
+
+  <h3>Tabs survive theme and settings changes</h3>
+  <ul>
+    <li><strong>Added in build:</strong> 1.1.0002</li>
+    <li><strong>Tier:</strong> Pro</li>
+    <li><strong>What it does:</strong> Changing theme, language, or other settings that recreate the activity <strong>restores all open tabs</strong>.</li>
+    <li><strong>How to use:</strong> Automatic — change a theme with several tabs open and confirm they return.</li>
+  </ul>
+
+  <hr>
+
+  <h2>Appendix: Contributor note</h2>
+  <p>Toolbar icons are <strong>vector XML</strong> under <code>app/src/main/res/drawable/</code>. GitHub may show XML instead of a preview; on device they render normally.</p>
+
+  <hr>
+
+  <p><em>Logix Editor · User guide (English) · MoreLogix © 2026 · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></em></p>
+</article>
+
+    </article>
+
+    <footer class="mlx-doc-footer">
+      <span>© 2026 MoreLogix</span>
+      <span><a href="../index.html">MoreLogix Home</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>
