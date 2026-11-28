@@ -124,7 +124,17 @@
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .footer a { color: var(--accent); text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
-  </style>
+  
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin-bottom: 28px; }
+    .footer-col h5 { margin: 0 0 10px; color: var(--heading, #0f2744); font-size: 0.95rem; }
+    .footer-col p, .footer-col li, .footer-col a { color: var(--text-muted, #64748b); font-size: 0.9rem; line-height: 1.6; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; }
+    .footer-col li { margin: 6px 0; }
+    .footer-col a { text-decoration: none; }
+    .footer-col a:hover { text-decoration: underline; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; padding-top: 18px; border-top: 1px solid rgba(15,39,68,0.08); }
+    .footer-legal-notice { font-size: 0.78rem; line-height: 1.5; color: var(--text-muted, #64748b); max-width: 760px; }
+</style>
 </head>
 <body>
   <div class="mlx-topbar">
@@ -266,11 +276,40 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span class="mlx-site-version" data-mlx-version="1.0044">Version 1.0044</span>
-      <span>© 2026 MoreLogix — Logix Timeliner</span>
-      <span><a href="../index.html">MoreLogix Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy &amp; Safety</a> · <a href="licenses.html">Licenses</a> · <a href="legal.html">Legal</a> · <a href="../legal-links.html">Per-App Legal Links</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+    <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>Logix Timeliner</h5>
+          <p>Browser-based project planner with a task grid, Gantt timeline, and PERT/CPM network. From MoreLogix.</p>
+        </div>
+        <div class="footer-col">
+          <h5>On this page</h5>
+          <ul>
+            <li><a href="#origin">What it is</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#advantages">Advantages</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal &amp; MoreLogix</h5>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="terms.html">Terms of Service + Disclaimer</a></li>
+            <li><a href="privacy.html">Privacy &amp; Safety</a></li>
+            <li><a href="licenses.html">Open-Source Licenses</a></li>
+            <li><a href="legal.html">Legal</a></li>
+            <li><a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+      <span class="mlx-site-version" data-mlx-version="1.0045">Version 1.0045</span>
+        <div class="footer-legal-notice">
+          Provided as is, without warranty.
+        </div>
+        <div>Copyright &copy; 2026 MoreLogix</div>
+      </div>
     </div>
   </footer>
 
