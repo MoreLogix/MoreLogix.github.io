@@ -22,7 +22,7 @@ LEGAL_CARD = """
           <li><strong><a href="privacy.html">Privacy &amp; Safety Policy</a></strong> — data handling and safety{ads}.</li>
           <li><strong><a href="licenses.html">Open-Source Licensing Declaration</a></strong> — third-party component table and license texts only.</li>
         </ol>
-        <p style="margin:0;"><a href="legal.html">Legal Hub</a> · <a href="../legal-links.html">Per-App Legal Links</a>{extra}</p>
+        <p style="margin:0;"><a href="legal.html">Legal</a> · <a href="../legal-links.html">Per-App Legal Links</a>{extra}</p>
       </div>
     </div>
   </section>
@@ -221,7 +221,7 @@ def fix_visitune_stations() -> None:
       <a href="terms.html">1. Terms of Service</a>
       <a href="privacy.html">2. Privacy &amp; Safety</a>
       <a href="licenses.html">3. Open-Source Licenses</a>
-      <a href="legal.html">Legal Hub</a>"""
+      <a href="legal.html">Legal</a>"""
     if old in text:
         text = text.replace(old, new)
         text = text.replace(
@@ -235,7 +235,7 @@ def fix_visitune_stations() -> None:
         # footer
         text = text.replace(
             '<span><a href="../index.html">MoreLogix Home</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>',
-            '<span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal Hub</a> · <a href="../legal-links.html">Per-App Legal Links</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>',
+            '<span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal</a> · <a href="../legal-links.html">Per-App Legal Links</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>',
         )
         path.write_text(text, encoding="utf-8")
         print("OK visitune/stations-downloads.html")

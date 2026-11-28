@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge &amp; EFD Licensing — Logix SimPanel | MoreLogix</title>
+  <meta name="description" content="Licensing for Logix SimPanel Unified Bridge, per-sim bridges, and EFD executables — with links to each publisher’s EULA / license.">
+  <link rel="icon" href="../assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site-nav.css">
+</head>
+<body class="mlx-doc-body">
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="../index.html">
+        <img src="../assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="../index.html">Home</a>
+        <a href="../simpanel/index.html" class="mlx-active">SimPanel</a>
+        <a href="../timeliner/index.html">Timeliner</a>
+        <a href="../notes/index.html">Logix Notes</a>
+        <a href="../text-editor/index.html">Logix Editor</a>
+        <a href="../visidrive/index.html">visiDrive</a>
+        <a href="../visitune/index.html">visiTune</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="mlx-doc-wrap">
+    <div class="mlx-doc-subnav">
+      <a href="index.html">SimPanel Overview</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy &amp; Safety</a>
+      <a href="licenses.html">Open-Source Licenses</a>
+      <a href="bridge-licensing.html" class="active">Bridge Licensing</a>
+      <a href="legal.html">Legal</a>
+    </div>
+    <article class="mlx-doc-card">
+      <h1>Logix SimPanel — Bridge &amp; EFD Licensing</h1>
+      <p><strong>Publisher:</strong> MoreLogix &nbsp;·&nbsp; <strong>Document:</strong> Bridge licensing (website edition of <code>BRIDGE-LICENSING</code>) &nbsp;·&nbsp; <strong>Updated:</strong> 28 November 2026</p>
+      <p>MoreLogix publishes <strong>SimPanel bridge and EFD source code</strong> under the <strong>MIT License</strong> (see <a href="licenses.html">Open-Source Licenses</a>). That MIT license covers <strong>SimPanel’s own code</strong> only — not Microsoft Flight Simulator, SimConnect, GeoFS, X‑Plane, FlightGear, DCS World, WebView2, vJoy, or other third-party materials.</p>
+      <p>Links below point to each publisher’s <strong>EULA / license / licensing notice</strong> (verified as of this update), not marketing home pages.</p>
+
+      <h2>1. Per-bridge licensing &amp; responsibilities</h2>
+
+      <h3 id="msfs"><code>SimPanel.MsfsBridge.exe</code> (MSFS 2020 / 2024)</h3>
+      <ul>
+        <li>You must own a valid MSFS 2020 or 2024 license to use this bridge with MSFS.</li>
+        <li><code>simconnect.dll</code> / SimConnect assemblies redistributed with the bridge are copyright Microsoft and are <strong>not</strong> MIT.</li>
+        <li><strong>Licensing links:</strong>
+          <a href="https://docs.flightsimulator.com/msfs2024/retail/introduction/sdk-eula/" target="_blank" rel="noopener">MSFS 2024 SDK EULA</a> ·
+          <a href="https://docs.flightsimulator.com/html/Introduction/SDK_EULA.htm" target="_blank" rel="noopener">MSFS SDK EULA (docs mirror)</a>
+        </li>
+      </ul>
+
+      <h3 id="geofs"><code>SimPanel.GeoFsBridge.exe</code> (GeoFS)</h3>
+      <ul>
+        <li>GeoFS does <strong>not</strong> publish a general consumer EULA page. Use of geofs.com (WebView2 or userscript) remains under GeoFS and its imagery / content providers’ terms — not SimPanel MIT.</li>
+        <li>Optional commercial / school licensing is described by GeoFS here:
+          <a href="https://www.geo-fs.com/pages/schools.php" target="_blank" rel="noopener">GeoFS Schools &amp; Business license</a>
+        </li>
+        <li>WebView2 Runtime (if used): Microsoft Software License Terms are shown at download time; Microsoft documents them here:
+          <a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy" target="_blank" rel="noopener">WebView2 data, privacy &amp; license terms</a>
+        </li>
+        <li>Do not run WebView2 GeoFS and Tampermonkey on the same session.</li>
+      </ul>
+
+      <h3 id="xplane"><code>SimPanel.XPlaneBridge.exe</code> (X-Plane 11 / 12)</h3>
+      <ul>
+        <li>X-Plane is a Laminar Research product — not included in SimPanel. No X-Plane SDK binaries ship with SimPanel; the bridge uses the built-in UDP interface only.</li>
+        <li><strong>Licensing links:</strong>
+          <a href="https://store.steampowered.com/eula/2014780_eula_0" target="_blank" rel="noopener">X-Plane 12 EULA</a> ·
+          <a href="https://store.steampowered.com/eula/269950_eula_0" target="_blank" rel="noopener">X-Plane 11 EULA</a> ·
+          <a href="https://x-plane.helpscoutdocs.com/article/25-what-license-do-i-need" target="_blank" rel="noopener">Which X-Plane license do I need?</a>
+        </li>
+      </ul>
+
+      <h3 id="flightgear"><code>SimPanel.FlightGearBridge.exe</code> (FlightGear)</h3>
+      <ul>
+        <li>FlightGear is separate free software; not bundled with SimPanel. SimPanel talks only over local Telnet / UDP.</li>
+        <li><strong>Licensing links:</strong>
+          <a href="https://www.flightgear.org/about/license/" target="_blank" rel="noopener">FlightGear license page (GNU GPL)</a>
+        </li>
+      </ul>
+
+      <h3 id="dcs">DCS World (planned)</h3>
+      <ul>
+        <li>DCS World and paid modules are Eagle Dynamics / partner property. A Lua / BIOS adapter is planned and <strong>not shipped</strong> yet.</li>
+        <li><strong>Licensing links:</strong>
+          <a href="https://www.digitalcombatsimulator.com/en/support/license/" target="_blank" rel="noopener">DCS World End-User License Agreement</a> ·
+          <a href="https://www.digitalcombatsimulator.com/en/legal/terms_of_service.php" target="_blank" rel="noopener">Eagle Dynamics Terms of Service</a> ·
+          <a href="https://github.com/DCS-Skunkworks/dcs-bios/blob/master/LICENSE" target="_blank" rel="noopener">DCS-BIOS LICENSE (GPLv3)</a>
+        </li>
+      </ul>
+
+      <h3 id="vkey"><code>SimPanel.VKeyBridge.exe</code> (keyboard injection)</h3>
+      <ul>
+        <li>Bridge source is SimPanel MIT (.NET / Windows <code>SendInput</code>). No third-party NuGet packages.</li>
+        <li>You must still comply with each <em>target game or simulator EULA</em> when injecting synthetic keys.</li>
+        <li><strong>Licensing links:</strong>
+          <a href="licenses.html">SimPanel Open-Source Licenses (MIT)</a>
+        </li>
+      </ul>
+
+      <h3 id="vjoy">vJoy</h3>
+      <ul>
+        <li>Virtual joystick route for titles without a direct data API. Install/use under vJoy’s own license; SimPanel is a local client only.</li>
+        <li><strong>Licensing links:</strong>
+          <a href="https://github.com/shauleiz/vJoy/blob/master/LICENSE.txt" target="_blank" rel="noopener">vJoy MIT LICENSE.txt</a>
+        </li>
+      </ul>
+
+      <h3 id="unified"><code>SimPanelBridge.exe</code> &amp; <code>SimPanelEFD.exe</code> (Unified Bridge &amp; standalone EFD)</h3>
+      <ul>
+        <li>Integrated host: MSFS (SimConnect), GeoFS (WebView2), X-Plane (UDP), FlightGear (Telnet/UDP), optional vKey, and embedded PFD / MFD / PFC. Each active module’s EULA / SDK / runtime terms above apply.</li>
+        <li>Entertainment only — not for real-world flight, navigation, ATC, or training. See <a href="terms.html#disclaimer">Terms — Disclaimer</a>.</li>
+      </ul>
+
+      <h2>2. Published output files</h2>
+      <p>Each bridge publish folder ships beside the <code>.exe</code>:</p>
+      <table>
+        <thead>
+          <tr><th>File</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>LICENSE</code></td><td>SimPanel MIT license text</td></tr>
+          <tr><td><code>THIRD_PARTY_NOTICES.txt</code></td><td>Open-source npm and .NET / SDK notices</td></tr>
+          <tr><td><code>BRIDGE-LICENSING.md</code></td><td>Consolidated bridge licensing (this page is the website edition)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Bridge tray / window:</strong> Help → License used…</li>
+        <li><strong>SimPanel EFD:</strong> About → Licensing &amp; MIT / Terms / Privacy</li>
+        <li><strong>Studio / Station / Central:</strong> Settings → About → License used → Sim bridge executables</li>
+      </ul>
+
+      <h2>3. Contact</h2>
+      <p>License inquiries: <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></p>
+    </article>
+
+    <footer class="mlx-doc-footer">
+      <span>© 2026 MoreLogix</span>
+      <span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+      <span class="mlx-site-version" data-mlx-version="1.0044">Version 1.0044</span>
+    </footer>
+  </main>
+
+  <script src="../js/site-nav.js"></script>
+</body>
+</html>

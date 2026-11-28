@@ -9,6 +9,15 @@ Public MoreLogix website published from this folder to GitHub Pages:
 
 GitHub Pages is configured as **Deploy from a branch → `main` / `/ (root)`**.
 
+### Presented build (concluded)
+
+| Field | Value |
+| --- | --- |
+| **Date of work** | 28 November 2026 |
+| **Version.build** | **1.0044** |
+| **Status** | Build concluded — this is the presented website |
+| **Details** | See [`BUILD.md`](BUILD.md) and [`site-version.json`](site-version.json) |
+
 ---
 
 ## Main site pages
@@ -75,7 +84,7 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 
 | Document | Live URL |
 | --- | --- |
-| Legal Hub | [https://morelogix.github.io/simpanel/legal.html](https://morelogix.github.io/simpanel/legal.html) |
+| Legal | [https://morelogix.github.io/simpanel/legal.html](https://morelogix.github.io/simpanel/legal.html) |
 | Privacy Policy | [https://morelogix.github.io/simpanel/privacy.html](https://morelogix.github.io/simpanel/privacy.html) |
 | Terms of Use & Aviation Safety Disclaimer | [https://morelogix.github.io/simpanel/terms.html](https://morelogix.github.io/simpanel/terms.html) |
 | Standalone Disclaimer | [https://morelogix.github.io/simpanel/disclaimer.html](https://morelogix.github.io/simpanel/disclaimer.html) |
@@ -85,7 +94,7 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 
 | Document | Live URL |
 | --- | --- |
-| Legal Hub | [https://morelogix.github.io/timeliner/legal.html](https://morelogix.github.io/timeliner/legal.html) |
+| Legal | [https://morelogix.github.io/timeliner/legal.html](https://morelogix.github.io/timeliner/legal.html) |
 | Privacy Policy | [https://morelogix.github.io/timeliner/privacy.html](https://morelogix.github.io/timeliner/privacy.html) |
 | Terms of Use & Disclaimer | [https://morelogix.github.io/timeliner/terms.html](https://morelogix.github.io/timeliner/terms.html) |
 | Standalone Disclaimer | [https://morelogix.github.io/timeliner/disclaimer.html](https://morelogix.github.io/timeliner/disclaimer.html) |
@@ -95,7 +104,7 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 
 | Document | Live URL |
 | --- | --- |
-| Legal Hub | [https://morelogix.github.io/notes/legal.html](https://morelogix.github.io/notes/legal.html) |
+| Legal | [https://morelogix.github.io/notes/legal.html](https://morelogix.github.io/notes/legal.html) |
 | Privacy Policy | [https://morelogix.github.io/notes/privacy.html](https://morelogix.github.io/notes/privacy.html) |
 | Terms of Use & Disclaimer (includes product disclaimer) | [https://morelogix.github.io/notes/terms.html](https://morelogix.github.io/notes/terms.html) |
 | Development / Open Source Licenses | [https://morelogix.github.io/notes/licenses.html](https://morelogix.github.io/notes/licenses.html) |
@@ -104,7 +113,7 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 
 | Document | Live URL |
 | --- | --- |
-| Legal Hub | [https://morelogix.github.io/text-editor/legal.html](https://morelogix.github.io/text-editor/legal.html) |
+| Legal | [https://morelogix.github.io/text-editor/legal.html](https://morelogix.github.io/text-editor/legal.html) |
 | Privacy Policy | [https://morelogix.github.io/text-editor/privacy.html](https://morelogix.github.io/text-editor/privacy.html) |
 | Terms of Use & Disclaimer | [https://morelogix.github.io/text-editor/terms.html](https://morelogix.github.io/text-editor/terms.html) |
 | Standalone Disclaimer | [https://morelogix.github.io/text-editor/disclaimer.html](https://morelogix.github.io/text-editor/disclaimer.html) |
@@ -114,7 +123,7 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 
 | Document | Live URL |
 | --- | --- |
-| Legal Hub | [https://morelogix.github.io/visidrive/legal.html](https://morelogix.github.io/visidrive/legal.html) |
+| Legal | [https://morelogix.github.io/visidrive/legal.html](https://morelogix.github.io/visidrive/legal.html) |
 | Privacy Policy | [https://morelogix.github.io/visidrive/privacy.html](https://morelogix.github.io/visidrive/privacy.html) |
 | Terms of Use & Safety Disclaimer | [https://morelogix.github.io/visidrive/terms.html](https://morelogix.github.io/visidrive/terms.html) |
 | Standalone Disclaimer | [https://morelogix.github.io/visidrive/disclaimer.html](https://morelogix.github.io/visidrive/disclaimer.html) |
@@ -124,7 +133,7 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 
 | Document | Live URL |
 | --- | --- |
-| Legal Hub | [https://morelogix.github.io/visitune/legal.html](https://morelogix.github.io/visitune/legal.html) |
+| Legal | [https://morelogix.github.io/visitune/legal.html](https://morelogix.github.io/visitune/legal.html) |
 | Privacy Policy | [https://morelogix.github.io/visitune/privacy.html](https://morelogix.github.io/visitune/privacy.html) |
 | Terms of Use & Safe Driving Disclaimer | [https://morelogix.github.io/visitune/terms.html](https://morelogix.github.io/visitune/terms.html) |
 | Standalone Disclaimer | [https://morelogix.github.io/visitune/disclaimer.html](https://morelogix.github.io/visitune/disclaimer.html) |

@@ -6,7 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 LEGAL_HUB_BODY = """\
-      <h1>{name} — Legal Hub</h1>
+      <h1>{name} — Legal</h1>
       <p>Standalone legal documents for {name}, in the same order as <a href="../legal-links.html">Per-Application Legal Links</a>:</p>
       <ol>
         <li><strong><a href="terms.html">Terms of Service + Disclaimer</a></strong> — licence and mandatory Disclaimer (AS-IS / no professional advice) plus product-specific limits.{ads_terms}</li>
@@ -38,7 +38,7 @@ def patch_home() -> None:
               <a class="p-btn-sub" href="simpanel/terms.html">1. Terms of Service</a>
               <a class="p-btn-sub" href="simpanel/privacy.html">2. Privacy &amp; Safety</a>
               <a class="p-btn-sub" href="simpanel/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="simpanel/legal.html">Legal Hub</a>""",
+              <a class="p-btn-sub" href="simpanel/legal.html">Legal</a>""",
         ),
         (
             """              <a class="p-btn-main" href="timeliner/index.html">Open portal →</a>
@@ -52,7 +52,7 @@ def patch_home() -> None:
               <a class="p-btn-sub" href="timeliner/terms.html">1. Terms of Service</a>
               <a class="p-btn-sub" href="timeliner/privacy.html">2. Privacy &amp; Safety</a>
               <a class="p-btn-sub" href="timeliner/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="timeliner/legal.html">Legal Hub</a>""",
+              <a class="p-btn-sub" href="timeliner/legal.html">Legal</a>""",
         ),
         (
             """              <a class="p-btn-main" href="notes/index.html">Open portal →</a>
@@ -63,7 +63,7 @@ def patch_home() -> None:
               <a class="p-btn-sub" href="notes/terms.html">1. Terms of Service</a>
               <a class="p-btn-sub" href="notes/privacy.html">2. Privacy &amp; Safety</a>
               <a class="p-btn-sub" href="notes/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="notes/legal.html">Legal Hub</a>""",
+              <a class="p-btn-sub" href="notes/legal.html">Legal</a>""",
         ),
         (
             """              <a class="p-btn-main" href="text-editor/index.html">Open portal →</a>
@@ -75,7 +75,7 @@ def patch_home() -> None:
               <a class="p-btn-sub" href="text-editor/terms.html">1. Terms of Service</a>
               <a class="p-btn-sub" href="text-editor/privacy.html">2. Privacy &amp; Safety</a>
               <a class="p-btn-sub" href="text-editor/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="text-editor/legal.html">Legal Hub</a>""",
+              <a class="p-btn-sub" href="text-editor/legal.html">Legal</a>""",
         ),
         (
             """              <a class="p-btn-main" href="visidrive/index.html">Open portal →</a>
@@ -86,7 +86,7 @@ def patch_home() -> None:
               <a class="p-btn-sub" href="visidrive/terms.html">1. Terms of Service</a>
               <a class="p-btn-sub" href="visidrive/privacy.html">2. Privacy &amp; Safety</a>
               <a class="p-btn-sub" href="visidrive/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="visidrive/legal.html">Legal Hub</a>""",
+              <a class="p-btn-sub" href="visidrive/legal.html">Legal</a>""",
         ),
         (
             """              <a class="p-btn-main" href="visitune/index.html">Open portal →</a>
@@ -98,7 +98,7 @@ def patch_home() -> None:
               <a class="p-btn-sub" href="visitune/terms.html">1. Terms of Service</a>
               <a class="p-btn-sub" href="visitune/privacy.html">2. Privacy &amp; Safety</a>
               <a class="p-btn-sub" href="visitune/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="visitune/legal.html">Legal Hub</a>""",
+              <a class="p-btn-sub" href="visitune/legal.html">Legal</a>""",
         ),
         (
             """      <div class="footer-links">
@@ -163,7 +163,7 @@ def patch_simpanel() -> None:
         """        <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a class="nav-btn" href="legal.html">Legal Hub</a></li>""",
+        <li><a href="legal.html">Legal</a></li>""",
         "simpanel nav",
     )
     text = replace_once(
@@ -182,7 +182,7 @@ def patch_simpanel() -> None:
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
             <li><a href="licenses.html#third-party">Third-Party Notices</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>
+            <li><a href="legal.html">Legal</a></li>
             <li><a href="../legal-links.html">Per-App Legal Links</a></li>
           </ul>""",
         "simpanel footer",
@@ -208,7 +208,7 @@ def patch_simpanel() -> None:
                 """        <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a class="nav-btn" href="legal.html">Legal Hub</a></li>""",
+        <li><a href="legal.html">Legal</a></li>""",
             )
             st = st.replace(
                 """            <li><a href="privacy.html">Privacy Disclaimer</a></li>
@@ -220,7 +220,7 @@ def patch_simpanel() -> None:
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
             <li><a href="licenses.html#third-party">Third-Party Notices</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>""",
+            <li><a href="legal.html">Legal</a></li>""",
             )
             stand.write_text(st, encoding="utf-8")
             print("OK simpanel/standalone.html")
@@ -237,7 +237,7 @@ def patch_notes() -> None:
         """        <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a class="nav-btn" href="legal.html">Legal Hub</a></li>""",
+        <li><a href="legal.html">Legal</a></li>""",
         "notes nav",
     )
     text = replace_once(
@@ -253,7 +253,7 @@ def patch_notes() -> None:
             <li><a href="terms.html">1. Terms of Service + Disclaimer</a></li>
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>
+            <li><a href="legal.html">Legal</a></li>
             <li><a href="../legal-links.html">Per-App Legal Links</a></li>
 """,
         "notes footer",
@@ -290,7 +290,7 @@ def patch_editor() -> None:
         <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a class="nav-btn" href="legal.html">Legal Hub</a></li>""",
+        <li><a href="legal.html">Legal</a></li>""",
         "editor nav",
     )
     text = replace_once(
@@ -306,7 +306,7 @@ def patch_editor() -> None:
             <li><a href="terms.html">1. Terms of Service + Disclaimer</a></li>
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>
+            <li><a href="legal.html">Legal</a></li>
             <li><a href="../legal-links.html">Per-App Legal Links</a></li>
 """,
         "editor footer",
@@ -337,7 +337,7 @@ def patch_visitune() -> None:
         <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a class="nav-btn" href="legal.html">Legal Hub</a></li>""",
+        <li><a href="legal.html">Legal</a></li>""",
         "visitune nav",
     )
     text = replace_once(
@@ -357,7 +357,7 @@ def patch_visitune() -> None:
             <li><a href="terms.html">1. Terms of Service + Disclaimer</a></li>
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>
+            <li><a href="legal.html">Legal</a></li>
             <li><a href="../legal-links.html">Per-App Legal Links</a></li>
             <li><a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></li>
           </ul>""",
@@ -366,7 +366,7 @@ def patch_visitune() -> None:
     text = text.replace(
         "Privacy details are on the <a href=\"privacy.html\">visiTune Privacy</a> page.",
         "Legal documents: <a href=\"terms.html\">Terms</a>, <a href=\"privacy.html\">Privacy &amp; Safety</a>, "
-        "<a href=\"licenses.html\">Open-Source Licenses</a>, <a href=\"legal.html\">Legal Hub</a>.",
+        "<a href=\"licenses.html\">Open-Source Licenses</a>, <a href=\"legal.html\">Legal</a>.",
     )
     text = text.replace(
         '<a href="../privacy.html">Privacy</a>',
@@ -388,7 +388,7 @@ def patch_visidrive() -> None:
         """        <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a href="legal.html">Legal Hub</a></li>
+        <li><a href="legal.html">Legal</a></li>
         <li><a class="nav-btn" href="#download">Download</a></li>""",
         "visidrive nav",
     )
@@ -416,7 +416,7 @@ def patch_visidrive() -> None:
             <li><a href="terms.html">1. Terms of Service + Disclaimer</a></li>
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>
+            <li><a href="legal.html">Legal</a></li>
             <li><a href="../legal-links.html">Per-App Legal Links</a></li>
             <li><a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></li>
           </ul>""",
@@ -456,7 +456,7 @@ def patch_timeliner() -> None:
     new_footer = (
         '<span><a href="../index.html">MoreLogix Home</a> · <a href="terms.html">1. Terms</a> · '
         '<a href="privacy.html">2. Privacy &amp; Safety</a> · <a href="licenses.html">3. Licenses</a> · '
-        '<a href="legal.html">Legal Hub</a> · <a href="../legal-links.html">Per-App Legal Links</a> · '
+        '<a href="legal.html">Legal</a> · <a href="../legal-links.html">Per-App Legal Links</a> · '
         '<a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>'
     )
     if old_footer in text:
@@ -475,7 +475,7 @@ def patch_timeliner() -> None:
         st_new = (
             '<span><a href="https://morelogix.github.io/">MoreLogix Home</a> · <a href="terms.html">1. Terms</a> · '
             '<a href="privacy.html">2. Privacy &amp; Safety</a> · <a href="licenses.html">3. Licenses</a> · '
-            '<a href="legal.html">Legal Hub</a> · '
+            '<a href="legal.html">Legal</a> · '
             '<a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>'
         )
         if st_old in st:

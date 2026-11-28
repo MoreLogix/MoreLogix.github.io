@@ -75,7 +75,7 @@ def subnav(folder: str, meta: dict, active: str) -> str:
         a("terms.html", "1. Terms of Service", "terms"),
         a("privacy.html", "2. Privacy &amp; Safety", "privacy"),
         a("licenses.html", "3. Open-Source Licenses", "licenses"),
-        a("legal.html", "Legal Hub", "legal"),
+        a("legal.html", "Legal", "legal"),
     ]
     return "\n".join(p for p in parts if p)
 
@@ -115,7 +115,7 @@ def wrap(folder: str, meta: dict, title: str, desc: str, active: str, body_inner
 
     <footer class="mlx-doc-footer">
       <span>© 2026 MoreLogix</span>
-      <span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal Hub</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
+      <span><a href="../index.html">MoreLogix Home</a> · <a href="legal.html">Legal</a> · <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></span>
     </footer>
   </main>
 
@@ -343,7 +343,7 @@ def ensure_legal_hub(folder: str, meta: dict) -> None:
         else "no ad SDK"
     )
     body = f"""
-      <h1>{meta['name']} — Legal Hub</h1>
+      <h1>{meta['name']} — Legal</h1>
       <p>Standalone legal documents for {meta['name']}, in required order. Content on each page comes from that app&rsquo;s existing legal text, reorganized into this structure:</p>
       <ol>
         <li><strong><a href="terms.html">Terms of Service + Disclaimer</a></strong> — licence and mandatory Disclaimer (AS-IS / no professional advice) plus product-specific limits.</li>
@@ -356,7 +356,7 @@ def ensure_legal_hub(folder: str, meta: dict) -> None:
     html = wrap(
         folder,
         meta,
-        f"Legal Hub — {meta['name']} | MoreLogix",
+        f"Legal — {meta['name']} | MoreLogix",
         f"Legal hub for {meta['name']}.",
         "legal",
         body,
@@ -410,22 +410,22 @@ def patch_timeliner_portal() -> None:
             r'<a href="terms\.html">Terms</a>\s*'
             r'<a href="disclaimer\.html">Disclaimer</a>\s*'
             r'<a href="licenses\.html">Licenses</a>\s*'
-            r'<a href="legal\.html">Legal Hub</a>',
+            r'<a href="legal\.html">Legal</a>',
             '<a href="terms.html">Terms of Service</a>\n'
             '        <a href="privacy.html">Privacy &amp; Safety</a>\n'
             '        <a href="licenses.html">Open-Source Licenses</a>\n'
-            '        <a href="legal.html">Legal Hub</a>',
+            '        <a href="legal.html">Legal</a>',
             txt,
         )
         txt = re.sub(
             r'<a href="terms\.html">Terms of Service</a>\s*'
             r'<a href="privacy\.html">Privacy &amp; Safety</a>\s*'
             r'<a href="licenses\.html">Open-Source Licenses</a>\s*'
-            r'<a href="legal\.html">Legal Hub</a>',
+            r'<a href="legal\.html">Legal</a>',
             '<a href="terms.html">Terms of Service</a>\n'
             '        <a href="privacy.html">Privacy &amp; Safety</a>\n'
             '        <a href="licenses.html">Open-Source Licenses</a>\n'
-            '        <a href="legal.html">Legal Hub</a>',
+            '        <a href="legal.html">Legal</a>',
             txt,
         )
         txt = txt.replace(

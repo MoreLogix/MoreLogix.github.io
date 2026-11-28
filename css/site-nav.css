@@ -3,7 +3,7 @@
   background: #0c2f5c;
   color: #e7eef8;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.4;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   position: relative;
@@ -15,10 +15,10 @@
 }
 
 .mlx-topbar-inner {
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 20px;
-  min-height: 46px;
+  min-height: 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,7 +32,7 @@
   color: #ffffff !important;
   text-decoration: none !important;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.04em;
   white-space: nowrap;
   flex-shrink: 0;
@@ -48,29 +48,59 @@
 .mlx-topbar-nav {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 2px;
+  min-width: 0;
 }
 
 .mlx-topbar-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   color: #cfe0f5 !important;
   text-decoration: none !important;
-  padding: 6px 10px;
-  border-radius: 6px;
   font-weight: 600;
-  font-size: 13px;
-  transition: background 0.15s ease, color 0.15s ease;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
+  flex: 0 0 auto;
+  outline: none;
+  box-shadow: none;
+  transform: none;
 }
 
-.mlx-topbar-nav a:hover {
+.mlx-topbar-nav a:hover,
+.mlx-topbar-nav a:focus,
+.mlx-topbar-nav a:focus-visible {
   background: rgba(255, 255, 255, 0.12);
+  border-color: transparent;
   color: #ffffff !important;
+  text-decoration: none !important;
+  outline: none;
+  box-shadow: none;
+  transform: none;
 }
 
-.mlx-topbar-nav a.mlx-active {
+.mlx-topbar-nav a.mlx-active,
+.mlx-topbar-nav a.mlx-active:hover,
+.mlx-topbar-nav a.mlx-active:focus,
+.mlx-topbar-nav a.mlx-active:focus-visible {
   background: #1565c0;
+  border-color: transparent;
   color: #ffffff !important;
+  text-decoration: none !important;
+  outline: none;
+  box-shadow: none;
+  transform: none;
 }
 
 .mlx-topbar-toggle {
@@ -276,6 +306,23 @@
 
 .mlx-doc-footer a:hover {
   text-decoration: underline;
+}
+
+.mlx-site-version {
+  display: inline-block;
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5b6f8c;
+  white-space: nowrap;
+}
+
+.footer-bottom .mlx-site-version,
+.footer-inner .mlx-site-version,
+footer .mlx-site-version {
+  opacity: 0.9;
 }
 
 @media (max-width: 680px) {

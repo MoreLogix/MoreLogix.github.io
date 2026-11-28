@@ -166,6 +166,31 @@
       color: var(--heading);
       line-height: 1.15;
     }
+    .catalog-side h3 a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      animation: catalog-link-pulse 2.8s ease-in-out infinite;
+    }
+    .catalog-side h3 a::after {
+      content: " →";
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .catalog-side h3 a:hover {
+      color: #0d47a1;
+      animation: none;
+      opacity: 1;
+    }
+    @keyframes catalog-link-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .catalog-side h3 a { animation: none; }
+    }
     .catalog-links {
       display: flex;
       flex-wrap: wrap;
@@ -417,18 +442,11 @@
         <article class="catalog-item" id="simpanel">
           <div class="catalog-side">
             <p class="catalog-kind">01 · Simulation</p>
-            <h3>Logix SimPanel</h3>
-            <div class="catalog-links">
-              <a class="p-btn-main" href="simpanel/index.html">Open portal →</a>
-              <a class="p-btn-sub" href="simpanel/terms.html">1. Terms of Service</a>
-              <a class="p-btn-sub" href="simpanel/privacy.html">2. Privacy &amp; Safety</a>
-              <a class="p-btn-sub" href="simpanel/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="simpanel/legal.html">Legal Hub</a>
-            </div>
+            <h3><a href="simpanel/index.html">Logix SimPanel</a></h3>
           </div>
           <div class="catalog-body">
             <p>SimPanel turns spare tablets and secondary monitors into structured cockpit decks. You design layouts in real millimeters, bind controls to simulator variables and events, and operate them as touch panels on your local network.</p>
-            <p>Studio, Station, and Central run offline-first on your PC. Bridges for <strong>MSFS</strong>, <strong>X-Plane</strong>, <strong>GeoFS</strong>, <strong>FlightGear</strong>, and vKey.</p>
+            <p>Studio, Station, and Central run offline-first on your PC. Bridges for <strong>MSFS</strong>, <strong>X-Plane</strong>, <strong>GeoFS</strong>, <strong>FlightGear</strong>, <strong>DCS</strong>, and <strong>vKey</strong> — and many more.</p>
             <h4>What it includes</h4>
             <ul>
               <li>Studio for designing switches, knobs, gauges, glass, and overheads.</li>
@@ -445,15 +463,9 @@
         <article class="catalog-item" id="timeliner">
           <div class="catalog-side">
             <p class="catalog-kind">02 · Planning</p>
-            <h3>Logix Timeliner</h3>
+            <h3><a href="timeliner/index.html">Logix Timeliner</a></h3>
             <div class="catalog-links">
-              <a class="p-btn-main" href="timeliner/index.html">Open portal →</a>
               <a class="p-btn-sub" href="timeliner/app.html" target="_blank" rel="noopener">▶ Launch App</a>
-              <a class="p-btn-sub" href="timeliner/manual.html">Manual</a>
-              <a class="p-btn-sub" href="timeliner/terms.html">1. Terms of Service</a>
-              <a class="p-btn-sub" href="timeliner/privacy.html">2. Privacy &amp; Safety</a>
-              <a class="p-btn-sub" href="timeliner/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="timeliner/legal.html">Legal Hub</a>
             </div>
           </div>
           <div class="catalog-body">
@@ -474,14 +486,7 @@
         <article class="catalog-item" id="notes">
           <div class="catalog-side">
             <p class="catalog-kind">03 · Notes</p>
-            <h3>Logix Notes</h3>
-            <div class="catalog-links">
-              <a class="p-btn-main" href="notes/index.html">Open portal →</a>
-              <a class="p-btn-sub" href="notes/terms.html">1. Terms of Service</a>
-              <a class="p-btn-sub" href="notes/privacy.html">2. Privacy &amp; Safety</a>
-              <a class="p-btn-sub" href="notes/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="notes/legal.html">Legal Hub</a>
-            </div>
+            <h3><a href="notes/index.html">Logix Notes</a></h3>
           </div>
           <div class="catalog-body">
             <p>Android voice and tactile desk-notes app. Capture spoken or typed ideas on a clean desk grid, manage daily agendas, and keep notes private on your device.</p>
@@ -500,14 +505,9 @@
         <article class="catalog-item" id="editor">
           <div class="catalog-side">
             <p class="catalog-kind">04 · Writing</p>
-            <h3>Logix Editor</h3>
+            <h3><a href="text-editor/index.html">Logix Editor</a></h3>
             <div class="catalog-links">
-              <a class="p-btn-main" href="text-editor/index.html">Open portal →</a>
               <a class="p-btn-sub" href="text-editor/user-guide.html">User Guide</a>
-              <a class="p-btn-sub" href="text-editor/terms.html">1. Terms of Service</a>
-              <a class="p-btn-sub" href="text-editor/privacy.html">2. Privacy &amp; Safety</a>
-              <a class="p-btn-sub" href="text-editor/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="text-editor/legal.html">Legal Hub</a>
             </div>
           </div>
           <div class="catalog-body">
@@ -521,14 +521,7 @@
         <article class="catalog-item" id="visidrive">
           <div class="catalog-side">
             <p class="catalog-kind">05 · Desktop</p>
-            <h3>Logix visiDrive</h3>
-            <div class="catalog-links">
-              <a class="p-btn-main" href="visidrive/index.html">Open portal →</a>
-              <a class="p-btn-sub" href="visidrive/terms.html">1. Terms of Service</a>
-              <a class="p-btn-sub" href="visidrive/privacy.html">2. Privacy &amp; Safety</a>
-              <a class="p-btn-sub" href="visidrive/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="visidrive/legal.html">Legal Hub</a>
-            </div>
+            <h3><a href="visidrive/index.html">Logix visiDrive</a></h3>
           </div>
           <div class="catalog-body">
             <p>Maps your drives—folders, files, and sizes—in seconds. Explore disk space with Treemap, Sunburst, Flame Graph, Largest Files, and File Age views in a portable Windows executable.</p>
@@ -547,14 +540,9 @@
         <article class="catalog-item" id="visitune">
           <div class="catalog-side">
             <p class="catalog-kind">06 · Radio &amp; Media</p>
-            <h3>visiTune</h3>
+            <h3><a href="visitune/index.html">visiTune</a></h3>
             <div class="catalog-links">
-              <a class="p-btn-main" href="visitune/index.html">Open portal →</a>
               <a class="p-btn-sub" href="visitune/stations-downloads.html">Stations</a>
-              <a class="p-btn-sub" href="visitune/terms.html">1. Terms of Service</a>
-              <a class="p-btn-sub" href="visitune/privacy.html">2. Privacy &amp; Safety</a>
-              <a class="p-btn-sub" href="visitune/licenses.html">3. Open-Source Licenses</a>
-              <a class="p-btn-sub" href="visitune/legal.html">Legal Hub</a>
             </div>
           </div>
           <div class="catalog-body">
@@ -680,15 +668,9 @@
 
   <footer class="footer">
     <div class="container footer-bottom">
+      <span class="mlx-site-version" data-mlx-version="1.0044">Version 1.0044</span>
       <div>© 2026 MoreLogix</div>
       <div class="footer-links">
-        <a href="simpanel/index.html">SimPanel</a>
-        <a href="timeliner/index.html">Timeliner</a>
-        <a href="notes/index.html">Logix Notes</a>
-        <a href="text-editor/index.html">Logix Editor</a>
-        <a href="visidrive/index.html">visiDrive</a>
-        <a href="visitune/index.html">visiTune</a>
-        <a href="legal-links.html">Per-App Legal Links</a>
         <a href="privacy.html">General Privacy</a>
         <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a>
       </div>

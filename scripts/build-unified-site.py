@@ -578,7 +578,7 @@ def build_legal_hubs():
     # Add visidrive/terms.html (combining Terms of Use + Disclaimer & Safety)
     vd_terms_subnav = [
         ("index.html", "visiDrive Overview", False),
-        ("legal.html", "Legal Hub", False),
+        ("legal.html", "Legal", False),
         ("privacy.html", "Privacy Policy", False),
         ("terms.html", "Terms & Disclaimer", True),
         ("licenses.html", "Licenses", False),
@@ -649,7 +649,7 @@ def build_legal_hubs():
 """
         subnav = [
             ("index.html", f"{app_name} Overview", False),
-            ("legal.html", "Legal Hub", True),
+            ("legal.html", "Legal", True),
             ("privacy.html", "Privacy Policy", False),
             ("terms.html", "Terms of Use", False),
             ("disclaimer.html", "Disclaimer", False),

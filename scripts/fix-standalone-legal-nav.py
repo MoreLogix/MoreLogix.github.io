@@ -6,12 +6,12 @@ ROOT = Path(__file__).resolve().parents[1]
 LEGAL_NAV = """        <li><a href="terms.html">1. Terms of Service</a></li>
         <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
         <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-        <li><a class="nav-btn" href="legal.html">Legal Hub</a></li>"""
+        <li><a href="legal.html">Legal</a></li>"""
 
 LEGAL_FOOTER = """            <li><a href="terms.html">1. Terms of Service + Disclaimer</a></li>
             <li><a href="privacy.html">2. Privacy &amp; Safety</a></li>
             <li><a href="licenses.html">3. Open-Source Licenses</a></li>
-            <li><a href="legal.html">Legal Hub</a></li>"""
+            <li><a href="legal.html">Legal</a></li>"""
 
 
 def must_replace(text: str, old: str, new: str, label: str) -> str:
@@ -42,7 +42,7 @@ def main() -> None:
     )
     t = t.replace(
         'Legal documents are summarized in full below: see <a href="#privacy-summary">Privacy Policy</a>, <a href="#disclaimer">Terms of Use</a>, and <a href="#licensing">Licensing</a>.',
-        'Legal documents: <a href="terms.html">1. Terms of Service</a>, <a href="privacy.html">2. Privacy &amp; Safety</a>, <a href="licenses.html">3. Open-Source Licenses</a>, <a href="legal.html">Legal Hub</a>. Summaries also appear below.',
+        'Legal documents: <a href="terms.html">1. Terms of Service</a>, <a href="privacy.html">2. Privacy &amp; Safety</a>, <a href="licenses.html">3. Open-Source Licenses</a>, <a href="legal.html">Legal</a>. Summaries also appear below.',
     )
     p.write_text(t, encoding="utf-8")
     print("OK notes/standalone.html")
@@ -81,7 +81,7 @@ def main() -> None:
     )
     t = t.replace(
         'Privacy, disclaimer, and licensing terms are on this page: see <a href="#privacy-summary">Privacy policy</a>, <a href="#disclaimer">Disclaimer</a>, and <a href="#licensing">Licensing</a>.',
-        'Legal documents: <a href="terms.html">1. Terms of Service</a>, <a href="privacy.html">2. Privacy &amp; Safety</a>, <a href="licenses.html">3. Open-Source Licenses</a>, <a href="legal.html">Legal Hub</a>. Summaries also appear below.',
+        'Legal documents: <a href="terms.html">1. Terms of Service</a>, <a href="privacy.html">2. Privacy &amp; Safety</a>, <a href="licenses.html">3. Open-Source Licenses</a>, <a href="legal.html">Legal</a>. Summaries also appear below.',
     )
     p.write_text(t, encoding="utf-8")
     print("OK text-editor/standalone.html")
@@ -109,7 +109,7 @@ def main() -> None:
     )
     t = t.replace(
         'Privacy details are on the <a href="privacy.html">visiTune Privacy</a> page.',
-        'Legal documents: <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy &amp; Safety</a>, <a href="licenses.html">Open-Source Licenses</a>, <a href="legal.html">Legal Hub</a>.',
+        'Legal documents: <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy &amp; Safety</a>, <a href="licenses.html">Open-Source Licenses</a>, <a href="legal.html">Legal</a>.',
     )
     p.write_text(t, encoding="utf-8")
     print("OK visitune/standalone.html")
@@ -149,11 +149,11 @@ def main() -> None:
         """        <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy &amp; Safety</a>
         <a href="licenses.html">Open-Source Licenses</a>
-        <a href="legal.html">Legal Hub</a>""",
+        <a href="legal.html">Legal</a>""",
         """        <a href="terms.html">1. Terms of Service</a>
         <a href="privacy.html">2. Privacy &amp; Safety</a>
         <a href="licenses.html">3. Open-Source Licenses</a>
-        <a href="legal.html">Legal Hub</a>""",
+        <a href="legal.html">Legal</a>""",
         "timeliner nav",
     )
     p.write_text(t, encoding="utf-8")
