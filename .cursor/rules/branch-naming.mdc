@@ -1,0 +1,45 @@
+---
+description: MoreLogix git branch naming — description/version.build-ISO-date
+alwaysApply: true
+---
+
+# Branch naming
+
+Format:
+
+```text
+{description}/{version.build}-{YYYY-MM-DD}
+```
+
+- **description** — short kebab-case purpose (`presented`, `visitune-legal-updates`, …)
+- **version.build** — site stamp from `site-version.json` `display` (e.g. `1.0060`)
+- **YYYY-MM-DD** — ISO date of that distribution / present (not a slash date)
+
+## Examples
+
+```text
+presented/1.0045-2026-11-28
+presented/1.0060-2026-11-28
+visitune-legal-updates/1.0060-2026-11-28
+```
+
+## Publish / present
+
+When the user asks to publish / present / put on main:
+
+1. Conclude the build (`site-version.json` `concluded` + stamp).
+2. Create or update `presented/{version.build}-{YYYY-MM-DD}`.
+3. Fast-forward `main` to that tip and push — GitHub Pages publishes from `main`.
+
+## Do
+
+- Use a slash between description and version-date
+- Match the tag’s version+date (tags may add a `v` prefix, e.g. `v1.0060-2026-11-28`)
+
+## Don’t
+
+```text
+visitune-legal-updates-1.0060
+legal-updates
+feature/foo
+```
