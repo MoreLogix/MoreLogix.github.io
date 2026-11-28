@@ -1,5 +1,5 @@
 (function () {
-  var VERSION = "1.0045";
+  var VERSION = "1.0046";
 
   var NAV_ITEMS = [
     { label: "Home", href: "index.html", match: /(^|\/)index\.html$/ },
