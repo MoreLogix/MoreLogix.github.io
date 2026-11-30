@@ -1,4 +1,4 @@
-﻿# MoreLogix website — presented build
+# MoreLogix website — presented build
 
 | Field | Value |
 | --- | --- |
@@ -14,7 +14,7 @@ This file marks the website snapshot that is ready to present. Footer stamps acr
 
 ## What changed in 1.0106
 
-- Added **ComicsKido** and **Bread Sourdough** `legal/` sections (Terms of Service, Privacy & Safety, Open-Source Licenses, Legal Notices, Legal) — Bread content from Logix-Sourdough-Master `legal/`
+- Added **ComicsKido** and **Sourdough Master** `legal/` sections (Terms of Service, Privacy & Safety, Open-Source Licenses, Legal Notices, Legal) — Bread content from Logix-Sourdough-Master `legal/`
 - Wired all five legal links into both product subnavs and footers
 - Added visiTune hero car-dash sample image
 - Updated per-app legal links index
