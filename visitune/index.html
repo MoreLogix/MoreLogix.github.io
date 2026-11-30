@@ -98,7 +98,16 @@
       font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--text-muted);
       max-width: 820px; margin: 0 auto 36px; line-height: 1.6;
     }
-    .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+    .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .hero-preview {
+      max-width: 920px; margin: 0 auto 28px;
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 14px; box-shadow: 0 18px 40px rgba(12, 74, 110, 0.12);
+    }
+    .hero-preview img { width: 100%; display: block; border-radius: 10px; }
+    .hero-preview-caption {
+      text-align: center; font-size: 0.88rem; color: var(--text-muted); margin-top: 12px;
+    }
     .btn-primary, .btn-secondary {
       padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 1rem;
       display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
@@ -326,6 +335,10 @@
       <div class="hero-actions">
         <a href="#snapshots" class="btn-primary">View screen snapshots</a>
         <a href="#about" class="btn-secondary">Explore how it works</a>
+      </div>
+      <div class="hero-preview">
+        <img src="hero-car-dash.jpg" alt="visiTune on a car head unit — radio in the dash">
+        <p class="hero-preview-caption">Sample: visiTune in the car dash — station screen and transport within reach of the driver.</p>
       </div>
       <div class="badges-bar">
         <div class="badge-chip">Live radio streams</div>
@@ -779,7 +792,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-      <span class="mlx-site-version" data-mlx-version="1.0102">Version 1.0102</span>
+      <span class="mlx-site-version" data-mlx-version="1.0106">Version 1.0106</span>
         <div class="footer-legal-notice">
           Android and Android Auto are trademarks of Google LLC. Station names, logos, and program titles belong to their broadcasters and appear here only as they are shown in the app. Provided as is, without warranty.
         </div>

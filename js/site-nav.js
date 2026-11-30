@@ -1,5 +1,5 @@
 (function () {
-  var VERSION = "1.0102";
+  var VERSION = "1.0106";
 
   var NAV_ITEMS = [
     { label: "Home", href: "index.html", match: /(^|\/)index\.html$/ },
@@ -40,7 +40,12 @@
         comicskido: 1,
         "bread-sourdough": 1
       };
-      depth = roots[parts[parts.length - 1]] || (parts.length > 1 ? 1 : 0);
+      // Product legal/ is one level deeper than the product portal.
+      if (parts.length >= 2 && parts[parts.length - 1] === "legal" && roots[parts[parts.length - 2]]) {
+        depth = roots[parts[parts.length - 2]] + 1;
+      } else {
+        depth = roots[parts[parts.length - 1]] || (parts.length > 1 ? 1 : 0);
+      }
     }
     return depth ? "../".repeat(depth) : "";
   }
