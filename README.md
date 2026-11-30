@@ -46,6 +46,8 @@ These pages include the global MoreLogix top menu across all products.
 | Logix Editor | [https://morelogix.github.io/text-editor/](https://morelogix.github.io/text-editor/) |
 | Logix visiDrive | [https://morelogix.github.io/visidrive/](https://morelogix.github.io/visidrive/) |
 | visiTune | [https://morelogix.github.io/visitune/](https://morelogix.github.io/visitune/) |
+| ComicsKido | [https://morelogix.github.io/comicskido/](https://morelogix.github.io/comicskido/) |
+| Sourdough Master | [https://morelogix.github.io/sourdough-master/](https://morelogix.github.io/sourdough-master/) |
 
 ### Extra product pages
 
@@ -140,6 +142,32 @@ Each app has its own distinct legal documents. Use these direct URLs in Google P
 | Legal Notices | [https://morelogix.github.io/visitune/legal-notices.html](https://morelogix.github.io/visitune/legal-notices.html) |
 | Development / Open Source Licenses | [https://morelogix.github.io/visitune/licenses.html](https://morelogix.github.io/visitune/licenses.html) |
 
+### ComicsKido
+
+Legal docs live under `comicskido/legal/` only.
+
+| Document | Live URL |
+| --- | --- |
+| Legal | [https://morelogix.github.io/comicskido/legal/legal.html](https://morelogix.github.io/comicskido/legal/legal.html) |
+| Privacy Policy | [https://morelogix.github.io/comicskido/legal/privacy.html](https://morelogix.github.io/comicskido/legal/privacy.html) |
+| Terms of Use & Disclaimer | [https://morelogix.github.io/comicskido/legal/terms.html](https://morelogix.github.io/comicskido/legal/terms.html) |
+| Standalone Disclaimer | [https://morelogix.github.io/comicskido/legal/disclaimer.html](https://morelogix.github.io/comicskido/legal/disclaimer.html) |
+| Legal Notices | [https://morelogix.github.io/comicskido/legal/legal-notices.html](https://morelogix.github.io/comicskido/legal/legal-notices.html) |
+| Development / Open Source Licenses | [https://morelogix.github.io/comicskido/legal/licenses.html](https://morelogix.github.io/comicskido/legal/licenses.html) |
+
+### Sourdough Master
+
+Legal docs live under `sourdough-master/legal/` only.
+
+| Document | Live URL |
+| --- | --- |
+| Legal | [https://morelogix.github.io/sourdough-master/legal/legal.html](https://morelogix.github.io/sourdough-master/legal/legal.html) |
+| Privacy Policy | [https://morelogix.github.io/sourdough-master/legal/privacy.html](https://morelogix.github.io/sourdough-master/legal/privacy.html) |
+| Terms of Use & Disclaimer | [https://morelogix.github.io/sourdough-master/legal/terms.html](https://morelogix.github.io/sourdough-master/legal/terms.html) |
+| Standalone Disclaimer | [https://morelogix.github.io/sourdough-master/legal/disclaimer.html](https://morelogix.github.io/sourdough-master/legal/disclaimer.html) |
+| Legal Notices | [https://morelogix.github.io/sourdough-master/legal/legal-notices.html](https://morelogix.github.io/sourdough-master/legal/legal-notices.html) |
+| Development / Open Source Licenses | [https://morelogix.github.io/sourdough-master/legal/licenses.html](https://morelogix.github.io/sourdough-master/legal/licenses.html) |
+
 ---
 
 ## What each legal document means
@@ -154,6 +182,10 @@ Each app uses the **same three documents**, in this order (content is the existi
 
 3. **Open-Source Licensing Declaration (`licenses.html`)**  
    Open-source acknowledgments / package lists / license texts only.
+
+4. **Legal Notices (`legal-notices.html`)** — where applicable (SimPanel, visiTune, ComicsKido, Sourdough Master): trademarks, third-party material, and update/removal requests.
+
+ComicsKido and Sourdough Master keep all legal pages under a `legal/` subfolder.
 
 Directory of live URLs: [legal-links.html](https://morelogix.github.io/legal-links.html).
 
