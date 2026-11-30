@@ -1,5 +1,5 @@
 (function () {
-  var VERSION = "1.0060";
+  var VERSION = "1.0101";
 
   var NAV_ITEMS = [
     { label: "Home", href: "index.html", match: /(^|\/)index\.html$/ },
@@ -9,6 +9,8 @@
     { label: "Logix Editor", href: "text-editor/index.html", match: /\/text-editor\// },
     { label: "visiDrive", href: "visidrive/index.html", match: /\/visidrive\// },
     { label: "visiTune", href: "visitune/index.html", match: /\/visitune\// },
+    { label: "ComicsKido", href: "comicskido/index.html", match: /\/comicskido\// },
+    { label: "Bread Sourdough", href: "bread-sourdough/index.html", match: /\/bread-sourdough\// },
     { label: "General Privacy", href: "privacy.html", match: /(^|\/)privacy\.html$/ }
   ];
 
@@ -34,7 +36,9 @@
         notes: 1,
         "text-editor": 1,
         visidrive: 1,
-        visitune: 1
+        visitune: 1,
+        comicskido: 1,
+        "bread-sourdough": 1
       };
       depth = roots[parts[parts.length - 1]] || (parts.length > 1 ? 1 : 0);
     }
@@ -49,6 +53,8 @@
     if (/\/text-editor\//i.test(path)) return "Logix Editor";
     if (/\/visidrive\//i.test(path)) return "visiDrive";
     if (/\/visitune\//i.test(path)) return "visiTune";
+    if (/\/comicskido\//i.test(path)) return "ComicsKido";
+    if (/\/bread-sourdough\//i.test(path)) return "Bread Sourdough";
     if (/(^|\/)privacy\.html$/i.test(path)) return "General Privacy";
     return "Home";
   }
