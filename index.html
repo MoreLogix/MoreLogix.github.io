@@ -601,68 +601,6 @@
       </div>
     </section>
 
-    <section class="section" id="pictures">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">In practice</div>
-          <h2 class="section-title">Where the work shows up</h2>
-          <p class="section-desc">Software on the desk, a plan on screen, and apps on the phone. Select a picture. Tap it to enlarge.</p>
-        </div>
-        <div class="snapshot-tabs" id="snapshotTabs">
-          <button type="button" class="snapshot-tab-btn active" data-tab="software">Software</button>
-          <button type="button" class="snapshot-tab-btn" data-tab="planning">Planning</button>
-          <button type="button" class="snapshot-tab-btn" data-tab="android">Android</button>
-        </div>
-
-        <div id="tab-software" class="snapshot-display-card active">
-          <div class="snapshot-grid-layout">
-            <div class="snapshot-frame" data-title="Software across fields" data-desc="Logix SimPanel, Timeliner, Notes, visiDrive, ComicsKido, Bread Sourdough, Logix Editor, and visiTune—software for many fields." onclick="openLightboxFrom(this)">
-              <img src="assets/home-software.jpg" alt="A monitor showing project-planning software">
-              <div class="snapshot-zoom-tag">Click to enlarge</div>
-            </div>
-            <div class="snapshot-details">
-              <span class="snapshot-badge badge-phone">Software</span>
-              <h3>Applications for different jobs</h3>
-              <p>Simulation, planning, disk visualization, mobile editing, and audio — each app does one job well. Jump to any product in the <a href="#products">Products</a> section above.</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="tab-planning" class="snapshot-display-card">
-          <div class="snapshot-grid-layout">
-            <div class="snapshot-frame" data-title="Logix Timeliner" data-desc="A browser workspace with a task grid, Gantt timeline, and PERT network—projects saved as JSON." onclick="openLightboxFrom(this)">
-              <img src="assets/home-planning.jpg" alt="A desk with a sketched flowchart and a monitor showing a blue timeline">
-              <div class="snapshot-zoom-tag">Click to enlarge</div>
-            </div>
-            <div class="snapshot-details">
-              <span class="snapshot-badge badge-files">Planning</span>
-              <h3>Logix Timeliner</h3>
-              <p>Open the fast-load web app in Chrome or Edge. Drag tasks on the Gantt, zoom from day to year, analyze PERT/CPM critical paths, and export when you need a report.</p>
-              <ul class="snapshot-specs">
-                <li><strong>Grid:</strong> Tasks, dates, flexible durations, progress, and notes.</li>
-                <li><strong>Gantt &amp; PERT:</strong> Drag, resize, and critical-path analysis.</li>
-                <li><strong>Files:</strong> JSON capsule projects plus CSV, XLSX, and PNG snapshots.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div id="tab-android" class="snapshot-display-card">
-          <div class="snapshot-grid-layout">
-            <div class="snapshot-frame" data-title="Mobile and in-pocket tools" data-desc="Logix Notes, Logix Editor, visiTune, ComicsKido, and Bread Sourdough on Android." onclick="openLightboxFrom(this)">
-              <img src="assets/home-android.jpg" alt="An Android phone showing a blue app with a chart and controls">
-              <div class="snapshot-zoom-tag">Click to enlarge</div>
-            </div>
-            <div class="snapshot-details">
-              <span class="snapshot-badge badge-settings">Android</span>
-              <h3>On the phone</h3>
-              <p><strong>Logix Notes</strong>, <strong>Logix Editor</strong>, and <strong>visiTune</strong> cover notes, code editing, and streaming radio on Android. Also in the pocket: <strong>ComicsKido</strong> and <strong>Bread Sourdough</strong>.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="why">
       <div class="container">
         <div class="section-header">
@@ -708,7 +646,7 @@
 
   <footer class="footer">
     <div class="container footer-bottom">
-      <span class="mlx-site-version" data-mlx-version="1.0101">Version 1.0101</span>
+      <span class="mlx-site-version" data-mlx-version="1.0102">Version 1.0102</span>
       <div>© 2026 MoreLogix</div>
       <div class="footer-links">
         <a href="privacy.html">General Privacy</a>
@@ -717,54 +655,6 @@
     </div>
   </footer>
 
-  <div id="lightboxModal" class="modal" onclick="closeLightbox(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-      <img id="lightboxImg" class="modal-img" alt="">
-      <div class="modal-footer">
-        <h4 id="lightboxTitle"></h4>
-        <p id="lightboxDesc"></p>
-      </div>
-    </div>
-  </div>
-
   <script src="js/site-nav.js"></script>
-  <script>
-    function switchSnapshot(id, btn) {
-      var cards = document.querySelectorAll(".snapshot-display-card");
-      var tabs = document.querySelectorAll(".snapshot-tab-btn");
-      for (var i = 0; i < cards.length; i++) cards[i].classList.remove("active");
-      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove("active");
-      var card = document.getElementById("tab-" + id);
-      if (card) card.classList.add("active");
-      if (btn) btn.classList.add("active");
-    }
-    function openLightboxFrom(frame) {
-      var img = frame.querySelector("img");
-      document.getElementById("lightboxImg").src = img.src;
-      document.getElementById("lightboxImg").alt = img.alt;
-      document.getElementById("lightboxTitle").textContent = frame.getAttribute("data-title") || img.alt;
-      document.getElementById("lightboxDesc").textContent = frame.getAttribute("data-desc") || "";
-      document.getElementById("lightboxModal").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-    function closeLightbox(event) {
-      if (event && event.target && event.target.id !== "lightboxModal") return;
-      document.getElementById("lightboxModal").classList.remove("open");
-      document.body.style.overflow = "auto";
-    }
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        document.getElementById("lightboxModal").classList.remove("open");
-        document.body.style.overflow = "auto";
-      }
-    });
-    var tabButtons = document.querySelectorAll(".snapshot-tab-btn");
-    for (var t = 0; t < tabButtons.length; t++) {
-      tabButtons[t].addEventListener("click", function () {
-        switchSnapshot(this.getAttribute("data-tab"), this);
-      });
-    }
-  </script>
 </body>
 </html>
