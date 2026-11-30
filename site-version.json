@@ -2,5 +2,8 @@
   "version": 1,
   "build": 112,
   "display": "1.0112",
-  "updated": "2026-11-30"
+  "updated": "2026-11-30",
+  "concluded": true,
+  "concludedAt": "2026-11-30",
+  "label": "Presented website build - 30 November 2026 - Version 1.0112 (Sourdough Master rename + ComicsKido legal cleanup)"
 }

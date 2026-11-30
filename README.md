@@ -13,8 +13,8 @@ GitHub Pages is configured as **Deploy from a branch → `main` / `/ (root)`**.
 
 | Field | Value |
 | --- | --- |
-| **Date of work** | 28 November 2026 |
-| **Version.build** | **1.0044** |
+| **Date of work** | 30 November 2026 |
+| **Version.build** | **1.0112** |
 | **Status** | Build concluded — this is the presented website |
 | **Details** | See [`BUILD.md`](BUILD.md) and [`site-version.json`](site-version.json) |
 
