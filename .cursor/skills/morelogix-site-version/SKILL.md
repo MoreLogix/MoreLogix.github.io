@@ -65,9 +65,9 @@ python scripts/bump-site-version.py --dry-run path/to/page.html
 
 Shared top menu must stay identical on every page that uses `.mlx-topbar-nav`:
 
-Home · SimPanel · Timeliner · Logix Notes · Logix Editor · visiDrive · visiTune · General Privacy
+Home · SimPanel · Timeliner · Logix Notes · Logix Editor · visiDrive · visiTune · Contact · General Privacy
 
-Do **not** put Per-App Legal Links in the top bar. Keep product legal pages reachable from product subnav / footers only. **General Privacy** (site-wide `privacy.html`) is the last top-nav item on every page.
+Do **not** put Per-App Legal Links in the top bar. Keep product legal pages reachable from product subnav / footers only. **Contact** (`contact/index.html`) comes before **General Privacy**. **General Privacy** (site-wide `privacy.html`) is the last top-nav item on every page.
 
 Legal link **labels** must not use `1.` `2.` `3.` prefixes — labels only (`Terms of Service`, `Privacy & Safety`, `Open-Source Licenses`).
 

@@ -1,0 +1,19 @@
+Paste this into Google Sites:
+
+1. Open your Google Site
+2. Insert → Embed
+3. Choose "Embed code"
+4. Paste the iframe below
+5. Click Next → Insert
+6. Resize the box so the full form is visible (about 640px tall)
+
+--- iframe start ---
+<iframe src="https://morelogix.github.io/google-sites/contact-form.html" title="Contact MoreLogix" width="100%" height="640" style="border:0;border-radius:14px;overflow:hidden;" loading="lazy"></iframe>
+--- iframe end ---
+
+Alternative: Insert → Embed → By URL
+URL: https://morelogix.github.io/google-sites/contact-form.html
+
+Topics covered: Question, Support, Feedback, Special request, Change or remove data, Other.
+Messages are emailed to morelogix1@gmail.com.
+First send: open the confirmation email FormSubmit sends to that inbox and click Activate.

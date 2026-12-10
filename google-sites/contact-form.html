@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact MoreLogix</title>
+  <meta name="description" content="Contact MoreLogix. Messages go to morelogix1@gmail.com.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f2744;
+      --muted: #5a6f8a;
+      --line: #d5e0ef;
+      --field: #f7faff;
+      --accent: #1565c0;
+      --accent-deep: #0d47a1;
+      --ok-bg: #ecfdf5;
+      --ok: #065f46;
+      --err-bg: #fef2f2;
+      --err: #991b1b;
+      --font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .panel {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 8px 4px 4px;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .lede {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 38rem;
+    }
+    form { display: grid; gap: 18px; }
+    .field { display: grid; gap: 7px; }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--field);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position:
+        calc(100% - 18px) calc(50% - 3px),
+        calc(100% - 12px) calc(50% - 3px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 40px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.12);
+    }
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    button[type="submit"] {
+      margin-top: 4px;
+      min-height: 50px;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: #fff;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(21, 101, 192, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    button[type="submit"]:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    button[type="submit"]:disabled { opacity: 0.7; cursor: wait; transform: none; }
+    .status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+    .status.ok {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #a7f3d0;
+    }
+    .status.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid #fecaca;
+    }
+    .note {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .note a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <p class="eyebrow">MoreLogix</p>
+    <h1>Contact us</h1>
+    <p class="lede">Questions, support, feedback, special requests, or change/remove data previously sent to support.</p>
+
+    <form id="mlx-contact" action="https://formsubmit.co/ajax/morelogix1@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="MoreLogix contact (Google Site)">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name">
+      </div>
+
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" required>
+          <option value="" disabled selected>Choose one</option>
+          <option>Question</option>
+          <option>Support</option>
+          <option>Feedback</option>
+          <option>Special request</option>
+          <option>Change or remove data</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Write your message…"></textarea>
+      </div>
+
+      <button type="submit" id="send-btn">Send message</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <p class="note">Or email <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a></p>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("mlx-contact");
+      var btn = document.getElementById("send-btn");
+      var status = document.getElementById("status");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        status.className = "status";
+        status.textContent = "";
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+
+        fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Send failed");
+            return res.json();
+          })
+          .then(function () {
+            form.reset();
+            status.className = "status ok";
+            status.textContent = "Message sent. We will reply to your email.";
+          })
+          .catch(function () {
+            status.className = "status err";
+            status.textContent = "Could not send. Please email morelogix1@gmail.com.";
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = "Send message";
+          });
+      });
+    })();
+  </script>
+
+  <div class="mlx-site-version-wrap"><span class="mlx-site-version" data-mlx-version="1.0072">Version 1.0072</span></div>
+</body>
+</html>
