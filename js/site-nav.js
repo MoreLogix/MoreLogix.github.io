@@ -1,5 +1,5 @@
 (function () {
-  var VERSION = "1.0112";
+  var VERSION = "1.0113";
 
   var NAV_ITEMS = [
     { label: "Home", href: "index.html", match: /(^|\/)index\.html$/ },
@@ -11,6 +11,7 @@
     { label: "visiTune", href: "visitune/index.html", match: /\/visitune\// },
     { label: "ComicsKido", href: "comicskido/index.html", match: /\/comicskido\// },
     { label: "Sourdough Master", href: "sourdough-master/index.html", match: /\/sourdough-master\// },
+    { label: "Contact", href: "contact/index.html", match: /\/contact\// },
     { label: "General Privacy", href: "privacy.html", match: /(^|\/)privacy\.html$/ }
   ];
 
@@ -38,7 +39,9 @@
         visidrive: 1,
         visitune: 1,
         comicskido: 1,
-        "sourdough-master": 1
+        "sourdough-master": 1,
+        contact: 1,
+        "google-sites": 1
       };
       // Product legal/ is one level deeper than the product portal.
       if (parts.length >= 2 && parts[parts.length - 1] === "legal" && roots[parts[parts.length - 2]]) {
@@ -60,6 +63,7 @@
     if (/\/visitune\//i.test(path)) return "visiTune";
     if (/\/comicskido\//i.test(path)) return "ComicsKido";
     if (/\/sourdough-master\//i.test(path)) return "Sourdough Master";
+    if (/\/contact\//i.test(path)) return "Contact";
     if (/(^|\/)privacy\.html$/i.test(path)) return "General Privacy";
     return "Home";
   }

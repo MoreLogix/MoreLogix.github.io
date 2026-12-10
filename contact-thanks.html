@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message sent · MoreLogix</title>
+  <meta name="description" content="Your message to MoreLogix was sent.">
+  <link rel="icon" href="assets/morelogix-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site-nav.css">
+  <style>
+    :root {
+      --bg-dark: #e7eef8;
+      --bg-page: #f4f7fc;
+      --border-color: #c9d7ee;
+      --border-strong: #8eafd8;
+      --text-main: #10233f;
+      --text-muted: #5b6f8c;
+      --heading: #0c2f5c;
+      --accent: #1565c0;
+      --accent-deep: #0d47a1;
+      --accent-emerald: #059669;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      margin: 0;
+      background: linear-gradient(165deg, #d5e4f6 0%, var(--bg-dark) 28%, var(--bg-page) 62%, #eef3fa 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #1e88e5; text-decoration: underline; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-strong);
+      padding: 6px 16px; border-radius: 9999px;
+      font-size: 0.85rem; color: var(--accent); font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-pill-dot {
+      width: 8px; height: 8px; background: var(--accent-emerald); border-radius: 50%;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800;
+      letter-spacing: -0.03em; color: var(--heading); margin-bottom: 14px;
+    }
+    .hero-desc {
+      color: var(--text-muted); max-width: 560px; margin: 0 auto 28px;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 13px 26px; border-radius: 9px; font-weight: 600; font-size: 0.98rem;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+      color: #fff !important; text-decoration: none !important;
+      box-shadow: 0 4px 20px rgba(21, 101, 192, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border-strong);
+      color: var(--heading) !important; text-decoration: none !important;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .footer {
+      border-top: 1px solid var(--border-color); padding: 32px 0;
+      background: rgba(255, 255, 255, 0.65); font-size: 0.9rem; color: var(--text-muted);
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="mlx-topbar">
+    <div class="mlx-topbar-inner">
+      <a class="mlx-topbar-brand" href="index.html">
+        <img src="assets/morelogix-logo.svg" alt="MoreLogix logo">
+        <span>MORELOGIX</span>
+      </a>
+      <button type="button" class="mlx-topbar-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+      <nav class="mlx-topbar-nav" aria-label="MoreLogix Sites">
+        <a href="index.html">Home</a>
+        <a href="simpanel/index.html">SimPanel</a>
+        <a href="timeliner/index.html">Timeliner</a>
+        <a href="notes/index.html">Logix Notes</a>
+        <a href="text-editor/index.html">Logix Editor</a>
+        <a href="visidrive/index.html">visiDrive</a>
+        <a href="visitune/index.html">visiTune</a>
+        <a href="contact/index.html" class="mlx-active">Contact</a>
+        <a href="privacy.html">General Privacy</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          <span>Contact</span>
+        </div>
+        <h1 class="hero-title">Message sent</h1>
+        <p class="hero-desc">Thanks — your note is on its way to morelogix1@gmail.com. We will reply to the email you provided.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="index.html">Back to home</a>
+          <a class="btn-secondary" href="contact/index.html">Send another</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span class="mlx-site-version" data-mlx-version="1.0113">Version 1.0113</span>
+      <div>© 2026 MoreLogix</div>
+      <div class="footer-links">
+        <a href="contact/index.html">Contact</a>
+        <a href="privacy.html">General Privacy</a>
+        <a href="mailto:morelogix1@gmail.com">morelogix1@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site-nav.js"></script>
+</body>
+</html>
